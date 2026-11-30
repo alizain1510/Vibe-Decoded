@@ -54,7 +54,7 @@ flowchart LR
 
 ## Tech stack
 
-- **Backend:** Python 3.11+, FastAPI, the `ast` standard library module, radon (cyclomatic complexity), networkx (graphs), boto3 (Amazon Bedrock and S3), pytest
+- **Backend:** Python 3.12+ (3.13 recommended), FastAPI, the `ast` standard library module, radon (cyclomatic complexity), networkx (graphs), boto3 (Amazon Bedrock and S3), pytest
 - **Frontend:** React, Vite, TypeScript, CodeMirror 6 (code viewer with line decorations), Cytoscape.js (map), plain CSS with design tokens
 - **AWS:** Amazon Bedrock (Converse API, Amazon Nova Lite by default), optional Amazon S3 for storage
 
@@ -121,7 +121,7 @@ All project code was written during the hackathon. These open-source libraries a
 
 ## Run it locally
 
-Requirements: Python 3.11 or newer, Node.js 20.19 or newer (22 recommended), and Git.
+Requirements: Python 3.12 or newer (3.13 recommended), Node.js 20.19 or newer (22 recommended), and Git.
 
 ```bash
 git clone <this repository> vibe-decoded

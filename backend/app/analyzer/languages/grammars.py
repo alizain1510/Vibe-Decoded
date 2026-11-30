@@ -16,6 +16,7 @@ import threading
 from typing import Any
 
 GRAMMAR_DIR_ENV = "TREE_SITTER_GRAMMAR_DIR"
+DOCKER_GRAMMAR_DIR = "/opt/grammars"  # where the Dockerfile installs them
 
 _lock = threading.Lock()
 _configured = False
@@ -35,7 +36,11 @@ def _pack() -> Any | None:
         return None
     with _lock:
         if not _configured:
-            cache_dir = os.getenv(GRAMMAR_DIR_ENV)
+            # A blank setting (common when a host copies .env.example) must not hide the grammars
+            # the Docker image installed, so fall back to the image's folder when it exists.
+            cache_dir = (os.getenv(GRAMMAR_DIR_ENV) or "").strip()
+            if not cache_dir and os.path.isdir(DOCKER_GRAMMAR_DIR):
+                cache_dir = DOCKER_GRAMMAR_DIR
             if cache_dir:
                 from tree_sitter_language_pack.options import PackConfig
 

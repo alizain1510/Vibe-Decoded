@@ -26,7 +26,7 @@ ENV TREE_SITTER_GRAMMAR_DIR=/opt/grammars
 RUN cd backend && python -m app.analyzer.languages.setup
 COPY --from=frontend /app/frontend/dist frontend/dist
 # /data is the data folder; backend/data is the app's fallback if DATA_DIR is set blank by the host.
-RUN useradd --create-home --uid 10001 app && mkdir -p /data /app/backend/data && chown app /data /app/backend/data
+RUN useradd --create-home --uid 10001 app && mkdir -p /data /app/backend/data && chown app /data /app/backend/data && chown -R app /opt/grammars
 USER app
 WORKDIR /app/backend
 EXPOSE 8000

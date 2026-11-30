@@ -7,7 +7,9 @@ const SECTIONS = [
   { id: "readme", label: "README section", hint: "What the project does and how it starts." },
   { id: "description", label: "Description for a report", hint: "One factual paragraph you can paste into a report." },
   { id: "architecture", label: "Architecture overview", hint: "Files, imports between them, classes, and libraries." },
+  { id: "files", label: "Files and their purpose", hint: "Each file's role, size, and a one-line purpose." },
   { id: "concepts", label: "Concepts summary", hint: "Data structures, object-oriented concepts, and algorithms with lines." },
+  { id: "security", label: "Security summary", hint: "Tests run, findings by severity, and the top findings with lines." },
   { id: "appendix", label: "Line reference appendix", hint: "Every function and class with its file and lines." },
 ];
 

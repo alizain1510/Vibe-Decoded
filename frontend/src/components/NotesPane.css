@@ -1,5 +1,5 @@
 .notes__body {
-  padding: var(--space-5) var(--space-5) var(--space-6);
+  padding: var(--space-4) var(--space-4) var(--space-6);
 }
 
 .notes__empty {
@@ -41,9 +41,12 @@
   gap: var(--space-1);
 }
 
+/* Labels: small, medium weight, secondary; values in ink. */
 .facts dt {
   flex: none;
-  color: var(--ink-soft);
+  color: var(--ink-label);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
 }
 
 .facts dd {

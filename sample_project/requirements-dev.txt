@@ -1,0 +1,3 @@
+# Intentional (dependency pinning): tools for development, without fixed versions.
+pytest
+coverage>=7.0

@@ -11,9 +11,11 @@ from typing import Any
 
 from app import projects
 from app.llm_provider import get_llm
-from app.prompts import LANGUAGES, LEVELS, PROMPT_VERSION, build_explain_prompt, build_overview_prompt
+from app.prompts import (
+    FILE_PROMPT_VERSION, LANGUAGES, LEVELS, PROMPT_VERSION, build_explain_prompt, build_file_prompt, build_overview_prompt,
+)
 from app.storage import NotFound, get_storage
-from app.validator import validate_explanation, validate_overview
+from app.validator import validate_explanation, validate_file_purpose, validate_overview
 
 UNAVAILABLE_MESSAGE = "AI explanations are unavailable. Showing analysis only."
 UNCHECKED_MESSAGE = (
@@ -152,4 +154,76 @@ def explain(project_id: str, node_id: str, level: str, language: str) -> dict[st
     return {**base, **entry, "cached": False}
 
 
-__all__ = ["explain", "NodeNotFound", "NotFound", "UNAVAILABLE_MESSAGE"]
+
+
+# ---- what one file does -------------------------------------------------------------------
+
+
+class FileNotInProject(Exception):
+    pass
+
+
+def _file_request(project_id: str, path: str, level: str, language: str) -> tuple[dict[str, Any], str, str, str]:
+    """(file info, system, user, cache key). The key covers the file's bytes, level, and language."""
+    if level not in LEVELS or language not in LANGUAGES:
+        raise ValueError("Unknown level or language.")
+    info = projects.file_info(project_id).get(path)
+    if info is None:
+        raise FileNotInProject(path)
+    system, user = build_file_prompt(info, projects.load_meta(project_id)["name"], level, language)
+    file_hash = hashlib.sha256(projects.read_source(project_id, path)).hexdigest()
+    digest = hashlib.sha256(f"{FILE_PROMPT_VERSION}\0{path}\0{file_hash}\0{user}".encode("utf-8")).hexdigest()[:24]
+    return info, system, user, f"file:{digest}:{level}:{language}"
+
+
+def _file_checks(project_id: str, info: dict[str, Any]) -> tuple[set[str], list[tuple[int, int]], dict[str, set[int]]]:
+    """What the validator may accept: project files, line ranges in the facts, and counts."""
+    files = {f["path"] for f in projects.load_analysis(project_id)["files"]}
+    ranges = [(x["start_line"], x["end_line"]) for x in info["classes"] + info["functions"] + info["entry_points"]]
+    ranges += [(e["start_line"], e["end_line"]) for e in info["evidence"] if e["start_line"] is not None]
+    ranges += [(n, n) for d in info["depends_on"] for n in d["lines"]]
+    linked = {len(info["depends_on"]), len(info["used_by"]), len(info["depends_on"]) + len(info["used_by"]), len(files)}
+    counts = {
+        "class": {info["class_count"]},
+        "function": {info["standalone_function_count"], info["function_count"]},
+        "method": {info["method_count"]},
+        "file": linked,
+        "module": linked,
+    }
+    return files, ranges, counts
+
+
+def cached_file_purpose(project_id: str, path: str, level: str = "beginner", language: str = "en") -> dict[str, Any] | None:
+    """A validated AI purpose already in the cache, without calling the model."""
+    try:
+        _, _, _, key = _file_request(project_id, path, level, language)
+    except (FileNotInProject, NotFound, ValueError):
+        return None
+    return _cache_get(project_id, key)
+
+
+def explain_file(project_id: str, path: str, level: str, language: str) -> dict[str, Any]:
+    """Purpose, job, and connections of one file, written from its facts and validated.
+    Generated only when asked for (when the file is opened), then cached."""
+    info, system, user, key = _file_request(project_id, path, level, language)
+    base = {"path": path, "level": level, "language": language, "role": info["role"],
+            "role_label": info["role_label"], "fallback_purpose": info["purpose"]}
+
+    cached = _cache_get(project_id, key)
+    if cached is not None:
+        return {**base, **cached, "cached": True}
+
+    result = get_llm().complete(system, user)
+    if not result.ok:
+        return _unavailable(base, result.reason)
+
+    files, ranges, counts = _file_checks(project_id, info)
+    checked = validate_file_purpose(result.text or "", user, files, ranges, counts)
+    if checked is None:
+        return _unavailable(base, "unchecked", UNCHECKED_MESSAGE)
+    entry = {"status": "ok", "model_id": result.model_id, **checked.to_dict()}
+    _cache_put(project_id, key, entry)
+    return {**base, **entry, "cached": False}
+
+
+__all__ = ["explain", "explain_file", "cached_file_purpose", "FileNotInProject", "NodeNotFound", "NotFound", "UNAVAILABLE_MESSAGE"]

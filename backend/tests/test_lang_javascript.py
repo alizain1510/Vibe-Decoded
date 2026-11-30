@@ -115,7 +115,10 @@ def test_js_calls_imports_health(js):
     assert [lib["name"] for lib in js["external_libraries"]] == ["express", "react"]
     assert all(e.get("approximate") for e in js["graph"]["edges"] if e["kind"] == "calls")
     health = sorted((f["details"]["concept"], f["file"], f["start_line"], f["end_line"]) for f in js["findings"] if f["kind"] == "health")
-    assert health == [("empty_catch", "lib/cart.js", 63, 64), ("hardcoded_secret", "lib/cart.js", 2, 2)]
+    assert health == []  # secrets and empty catch blocks are reported by the Security tab now
+    moved = sorted((f["test_id"], f["file"], f["start_line"], f["end_line"]) for f in js["security"]["findings"]
+                   if f["test_id"] in ("hardcoded_secrets", "error_handling"))
+    assert moved == [("error_handling", "lib/cart.js", 63, 64), ("hardcoded_secrets", "lib/cart.js", 2, 2)]
 
 
 def test_ts_functions_classes_decorators(ts):

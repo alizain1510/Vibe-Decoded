@@ -2,6 +2,9 @@
 .env
 .env.*
 !.env.example
+# Intentional, made-up .env files used by the security tests and the sample project
+!backend/tests/fixtures/security/**/.env
+!sample_project/.env
 .env.example 
 
 # Stored project data (uploads and analysis results)

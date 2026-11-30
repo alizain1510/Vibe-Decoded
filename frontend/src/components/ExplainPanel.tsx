@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api, ApiError, type Explanation, type Finding, type Language, type Level } from "../api";
 import { useWorkspace } from "../state/workspace";
 import { ReferenceChip } from "./ReferenceChip";
@@ -41,6 +41,14 @@ export function ExplainPanel({ node }: { node: Finding }) {
     }
     rerender((n) => n + 1);
   }
+
+  // After the first "Explain", switching the level or language fetches that version right away
+  // (instantly when it was fetched before), instead of leaving the panel empty until the button is pressed again.
+  const explainedBefore = [...results.keys()].some((k) => k.startsWith(`${projectId}|${node.id}|`));
+  useEffect(() => {
+    if (explainedBefore && !results.has(key)) void run();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
   const result = entry?.state === "done" ? entry.result : null;
   const ok = result?.status === "ok" ? result : null;

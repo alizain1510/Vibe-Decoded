@@ -4,8 +4,9 @@ Safety rules:
 - The archive is never extracted with `extractall`. Each member path is validated and
   written by hand, inside the destination folder only (zip-slip and path traversal).
 - Absolute paths, drive letters, and `..` reject the whole archive.
-- Symlinks, directories, vendor folders (venv, node_modules, .git, ...), and non-Python files
-  are skipped. Only `.py` files are kept.
+- Symlinks, directories, vendor folders (venv, node_modules, .git, ...), and files in unsupported
+  languages are skipped. Source files are kept, plus the config files the security tests read
+  (.env, .gitignore, requirements*.txt, package.json, Dockerfile, CI files); those are not counted as source.
 - Caps: upload size, number of Python files, size of each file, total extracted size.
   Sizes are enforced while reading, so a forged header cannot cause a zip bomb.
 - GitHub: only https://github.com/<owner>/<repo> URLs; the archive is downloaded over HTTPS
@@ -26,6 +27,7 @@ from typing import Callable
 from urllib.parse import urlparse
 
 from app.analyzer.parser import SKIP_DIRS
+from app.analyzer.security import is_config_file
 
 WINDOWS_RESERVED = {"con", "prn", "aux", "nul", *(f"com{i}" for i in range(1, 10)), *(f"lpt{i}" for i in range(1, 10))}
 BAD_CHARS = re.compile(r'[<>:"|?*\x00-\x1f]')
@@ -145,7 +147,7 @@ def extract_zip(data: bytes, dest: Path, limits: Limits, skipped: list[str] | No
             continue
         if not _usable(parts) or any(tuple(parts[: len(root)]) == root for root in venv_roots if root):
             continue
-        if parts[-1] in extras:
+        if parts[-1] in extras or is_config_file("/".join(parts)):  # read by adapters or the security tests
             extra_members.append((parts, info))
             continue
         if Path(parts[-1]).suffix.lower() not in extensions:

@@ -92,6 +92,7 @@ def get_summary(project_id: str) -> dict[str, Any]:
         "project": {k: meta[k] for k in ("id", "name", "source", "url", "created_at")},
         "summary": analysis["summary"],
         "files": analysis["files"],
+        "file_info": projects.file_info(project_id),
         "parse_errors": analysis["parse_errors"],
         "external_libraries": analysis["external_libraries"],
         "skipped_dirs": analysis["skipped_dirs"],

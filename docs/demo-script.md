@@ -11,7 +11,7 @@ Show the upload screen: the heading, the drop area, the GitHub field.
 ## 0:20 to 1:50. Live
 
 1. **Load (0:20).** Click **Try the sample project**.
-   > "This is a messy, AI-style library manager: six files, 47 functions, nine classes. Those counts come from Python's own parser, not from a model."
+   > "This is a messy, AI-style library manager: seven files, 55 functions, nine classes. Those counts come from Python's own parser, not from a model."
    Point at the Overview: the summary paragraph, entry points, totals.
 
 2. **Click a chip (0:35).** In the functions table, click the chip `search.py 6-32`.
@@ -24,9 +24,11 @@ Show the upload screen: the heading, the drop area, the GitHub field.
    Click one step's chip to show it lands on the right lines. Switch Language to **Roman Urdu** and click again.
    > "Same explanation, in Roman Urdu, for students who think in Urdu."
 
-4. **Health (1:20).** Open **Health**.
-   > "Health finds real problems with line numbers: a hardcoded API key, a bare except, a function with complexity 15, duplicated code, unused functions."
-   Click the **Hardcoded secret** chip `config.py 10`.
+4. **Health and Security (1:20).** Open **Health**.
+   > "Health finds real problems with line numbers: a bare except, a function with complexity 15, duplicated code, unused functions."
+   Open **Security**.
+   > "Thirteen named static security tests, each Passed, a number of issues, or Not run. Every finding has a severity, a confidence, a CWE, and exact lines. The sample's admin tools are deliberately unsafe so there is something to find."
+   Click the **Hardcoded secret** chip `config.py 10`: the key is masked everywhere in the app.
 
 5. **Practice (1:35).** Open **Practice**, keep `search.py`, click **Start practice**. Type a short answer and click **Check answer**.
    > "And this is the viva. Questions come from the student's own functions, the answer is graded against the code, and each module gets an understanding score."

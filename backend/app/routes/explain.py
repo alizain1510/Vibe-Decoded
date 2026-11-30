@@ -33,3 +33,20 @@ def explain(project_id: str, body: ExplainRequest) -> dict[str, Any]:
         )
     except NotFound:
         raise HTTPException(404, "This project was not found. It may have been removed; upload the project again.")
+
+
+class FilePurposeRequest(BaseModel):
+    path: str = Field(min_length=1, max_length=1000)
+    level: Literal["beginner", "exam", "interviewer"] = "beginner"
+    language: Literal["en", "roman_urdu"] = "en"
+
+
+@router.post("/{project_id}/file-purpose")
+def file_purpose(project_id: str, body: FilePurposeRequest) -> dict[str, Any]:
+    """What one file does. Generated when a file is opened; falls back to analysis when the AI is unavailable."""
+    try:
+        return explain_service.explain_file(project_id, body.path, body.level, body.language)
+    except explain_service.FileNotInProject:
+        raise HTTPException(404, f"No file named {body.path[:120]} in this project. Pick a file from the project tree.")
+    except NotFound:
+        raise HTTPException(404, "This project was not found. It may have been removed; upload the project again.")

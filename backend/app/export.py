@@ -13,7 +13,7 @@ from typing import Any
 from app import explain as explain_service
 from app import projects
 
-SECTIONS = ("readme", "description", "architecture", "concepts", "appendix")
+SECTIONS = ("readme", "description", "architecture", "files", "concepts", "security", "appendix")
 
 CONCEPT_LABELS = {
     "structure": ("Data structures", {
@@ -154,6 +154,64 @@ def section_architecture(analysis: dict[str, Any]) -> list[str]:
     return out + [""]
 
 
+def section_files(project_id: str) -> list[str]:
+    """Role and purpose per file. The purpose is the validated AI sentence when one was already
+    written (files opened in the app); otherwise the sentence built from the analysis."""
+    info = projects.file_info(project_id)
+    out = [
+        "## Files", "",
+        "| File | Role | Lines | Functions | Classes |", "|---|---|---|---|---|",
+    ]
+    for path, f in sorted(info.items()):
+        out.append(f"| `{_md_cell(path)}` | {f['role_label']} | {f['lines']} | {f['function_count']} | {f['class_count']} |")
+    out += ["", "### What each file does", ""]
+    ai = 0
+    for path, f in sorted(info.items()):
+        try:
+            cached = explain_service.cached_file_purpose(project_id, path)
+        except Exception:  # the export must never fail because of the AI layer
+            cached = None
+        purpose = f["purpose"]
+        if cached and cached.get("status") == "ok":
+            purpose = cached["purpose"]
+            ai += 1
+        out.append(f"- `{path}` ({f['role_label'].lower()}): {_md_cell(purpose)}")
+    note = "Roles come from static analysis evidence."
+    if ai:
+        note += f" {plural(ai, 'purpose line was', 'purpose lines were')} written by AI from the analysis and checked; the rest come from the analysis."
+    else:
+        note += " Purpose lines come from the analysis."
+    return out + ["", f"_{note}_", ""]
+
+
+SEVERITY_LABELS = {"critical": "Critical", "high": "High", "medium": "Medium", "low": "Low", "info": "Info"}
+TOP_FINDINGS = 10
+
+
+def section_security(project_id: str) -> list[str]:
+    """Tests run, counts by severity, and the top findings with line references (no secret values: snippets are left out)."""
+    report = projects.security_report(project_id)
+    tests, findings = report["tests"], report["findings"]
+    ran = [t for t in tests if t["status"] != "not_run"]
+    out = ["## Security summary", "", f"_{report['note']}_", "",
+           f"{len(ran)} of {len(tests)} static security tests ran; {plural(len(findings), 'finding', 'findings')} in total.", "",
+           "| Severity | Findings |", "|---|---|"]
+    out += [f"| {label} | {report['counts'].get(key, 0)} |" for key, label in SEVERITY_LABELS.items()]
+    out += ["", "### Tests", "", "| Test | Result |", "|---|---|"]
+    for t in tests:
+        result = "Passed" if t["status"] == "passed" else plural(t["issues"], "issue", "issues") if t["status"] == "issues" else f"Not run: {t['reason']}"
+        out.append(f"| {_md_cell(t['name'])} | {_md_cell(result)} |")
+    out += ["", "### Top findings", ""]
+    if not findings:
+        out.append("- No findings. That does not prove the code is secure; static checks cannot find every issue.")
+    for f in findings[:TOP_FINDINGS]:
+        out.append(f"- **{SEVERITY_LABELS[f['severity']]}** ({f['confidence']} confidence): {f['title']} in {ref(f['file'], f['start_line'], f['end_line'])}. "
+                   f"{f['test_name']}, {f['cwe']}. Fix: {f['fix']}")
+    if len(findings) > TOP_FINDINGS:
+        out += ["", f"_{len(findings) - TOP_FINDINGS} more findings are listed in the Security tab._"]
+    return out + [""]
+
+
 def section_concepts(analysis: dict[str, Any]) -> list[str]:
     out = ["## Concepts", ""]
     for kind, (title, labels) in CONCEPT_LABELS.items():
@@ -196,8 +254,12 @@ def build_markdown(project_id: str, sections: list[str] | None = None) -> str:
             lines += section_description(name, analysis)
         elif s == "architecture":
             lines += section_architecture(analysis)
+        elif s == "files":
+            lines += section_files(project_id)
         elif s == "concepts":
             lines += section_concepts(analysis)
+        elif s == "security":
+            lines += section_security(project_id)
         elif s == "appendix":
             lines += section_appendix(analysis)
     if "readme" not in wanted:

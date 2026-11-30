@@ -19,11 +19,13 @@ def by_check(issues, check):
     return [(f["file"], f["start_line"], f["end_line"], f["details"]["severity"]) for f in issues[0] if f["details"]["concept"] == check]
 
 
-def test_hardcoded_secrets(issues):
+def test_hardcoded_secrets_moved_to_security(issues):
+    # Health no longer lists secrets; the Security tab's "Hardcoded secrets" test reports the same lines.
     # TOKEN_URL (a URL), PASSWORD (from the environment), and a concatenated string are not flagged.
-    assert by_check(issues, "hardcoded_secret") == [("messy.py", 7, 7, "high"), ("messy.py", 14, 14, "high")]
-    first = next(f for f in issues[0] if f["details"]["concept"] == "hardcoded_secret")
-    assert "abcd1234" not in first["details"]["explanation"]  # the secret itself is never repeated
+    assert by_check(issues, "hardcoded_secret") == []
+    secrets = [f for f in issues[1]["security"]["findings"] if f["test_id"] == "hardcoded_secrets"]
+    assert [(f["file"], f["start_line"], f["end_line"]) for f in secrets] == [("messy.py", 7, 7), ("messy.py", 14, 14)]
+    assert all("abcd1234" not in f["snippet"] + f["explanation"] for f in secrets)  # the secret itself is never repeated
 
 
 def test_bare_except(issues):
@@ -69,14 +71,15 @@ def test_every_issue_is_explained_and_counted(issues):
     for f in issues[0]:
         d = f["details"]
         assert d["title"] and d["explanation"] and d["fix"] and 1 <= f["start_line"] <= f["end_line"]
-    assert issues[1]["summary"]["health"] == {"high": 2, "medium": 3, "low": 4}
+    assert issues[1]["summary"]["health"] == {"high": 0, "medium": 3, "low": 4}  # secrets and empty catch blocks are reported by the Security tab now
 
 
 def test_sample_project_issues():
     result = analyze_project(FIXTURES.parents[2] / "sample_project")
-    got = sorted((f["details"]["concept"], f["file"], f["start_line"]) for f in result["findings"] if f["kind"] == "health")
+    # admin.py holds the intentional security examples (checked in test_security.py); the rest is the original sample.
+    got = sorted((f["details"]["concept"], f["file"], f["start_line"]) for f in result["findings"]
+                 if f["kind"] == "health" and f["file"] != "admin.py")
     assert got == sorted([
-        ("hardcoded_secret", "config.py", 10),
         ("unused_import", "config.py", 3),
         ("unused_function", "config.py", 16),
         ("bare_except", "library.py", 92),

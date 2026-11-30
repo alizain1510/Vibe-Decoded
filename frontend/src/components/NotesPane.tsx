@@ -1,6 +1,8 @@
+import { useState } from "react";
 import type { ClassDetails, Finding, FunctionDetails, Param } from "../api";
 import { useWorkspace } from "../state/workspace";
 import { ExplainPanel } from "./ExplainPanel";
+import { FilePurpose } from "./FilePurpose";
 import { ReferenceChip } from "./ReferenceChip";
 import "./NotesPane.css";
 
@@ -270,9 +272,11 @@ function ClassFacts({ cls }: { cls: Finding }) {
   );
 }
 
-export function NotesPane() {
-  const { selectedId, byId } = useWorkspace();
+export function NotesPane({ onHide }: { onHide?: () => void } = {}) {
+  const { selectedId, byId, activeFile, summary } = useWorkspace();
   const selected = selectedId ? byId.get(selectedId) : undefined;
+  const fileInfo = activeFile ? summary?.file_info?.[activeFile] : undefined;
+  const [purposeOpen, setPurposeOpen] = useState(true);
 
   return (
     <aside className="pane notes" aria-labelledby="notes-heading">
@@ -280,8 +284,17 @@ export function NotesPane() {
         <h2 className="pane__title" id="notes-heading">
           Notes
         </h2>
+        {onHide && (
+          <button type="button" className="pane-control" onClick={onHide} aria-label="Hide notes">
+            Hide
+          </button>
+        )}
       </div>
-      <div className="pane__body notes__body" aria-live="polite">
+      <div className="pane__body notes__body">
+        {fileInfo && (
+          <FilePurpose key={fileInfo.path} info={fileInfo} open={purposeOpen} onToggle={() => setPurposeOpen((v) => !v)} />
+        )}
+        <div aria-live="polite">
         {!selected && (
           <p className="notes__empty">
             Select a function or class in the project tree or the table to see its facts here.
@@ -289,6 +302,7 @@ export function NotesPane() {
         )}
         {selected?.kind === "function" && <FunctionFacts fn={selected} />}
         {selected?.kind === "class" && <ClassFacts cls={selected} />}
+        </div>
       </div>
     </aside>
   );

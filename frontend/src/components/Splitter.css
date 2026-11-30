@@ -1,0 +1,92 @@
+/* An 8px hit area that looks like the 1px pane rule; hover and keyboard focus turn it into a 3px teal line. */
+.splitter {
+  position: relative;
+  flex: none;
+  background: var(--sheet);
+}
+
+/* Keyboard focus: the shared focus ring around the hit area, plus the 3px teal line below. */
+.splitter:focus-visible {
+  outline-offset: 0;
+}
+
+.splitter--columns {
+  width: var(--splitter-hit);
+}
+
+.splitter--rows {
+  height: var(--splitter-hit);
+}
+
+.splitter::before {
+  content: "";
+  position: absolute;
+  background: var(--rule-pane);
+}
+
+.splitter--columns::before {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 0.5px);
+  width: 1px;
+}
+
+.splitter--rows::before {
+  left: 0;
+  right: 0;
+  top: calc(50% - 0.5px);
+  height: 1px;
+}
+
+/* A short grip mark in the middle, dark enough to find (3:1 against the panes). */
+.splitter__grip {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 1px;
+  background: var(--rule-strong);
+  transform: translate(-50%, -50%);
+}
+
+.splitter--columns .splitter__grip {
+  width: 3px;
+  height: 24px;
+}
+
+.splitter--rows .splitter__grip {
+  width: 24px;
+  height: 3px;
+}
+
+.splitter:hover::before,
+.splitter[data-separator="hover"]::before,
+.splitter[data-separator="focus"]::before,
+.splitter[data-separator="active"]::before,
+.splitter:focus-visible::before {
+  background: var(--accent);
+}
+
+.splitter--columns:hover::before,
+.splitter--columns[data-separator="hover"]::before,
+.splitter--columns[data-separator="focus"]::before,
+.splitter--columns[data-separator="active"]::before,
+.splitter--columns:focus-visible::before {
+  left: calc(50% - 1.5px);
+  width: 3px;
+}
+
+.splitter--rows:hover::before,
+.splitter--rows[data-separator="hover"]::before,
+.splitter--rows[data-separator="focus"]::before,
+.splitter--rows[data-separator="active"]::before,
+.splitter--rows:focus-visible::before {
+  top: calc(50% - 1.5px);
+  height: 3px;
+}
+
+.splitter:hover .splitter__grip,
+.splitter[data-separator="focus"] .splitter__grip,
+.splitter[data-separator="active"] .splitter__grip,
+.splitter:focus-visible .splitter__grip {
+  background: var(--accent);
+}

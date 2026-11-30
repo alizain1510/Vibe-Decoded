@@ -22,7 +22,8 @@ AI assistants now write a large share of student projects. In the viva, many stu
 - **Map:** an interactive graph of files, classes, and functions with call, import, and inheritance edges, plus a keyboard-friendly list view.
 - **Concepts:** data structures with the role they play (stack, queue, cache, visited set, priority queue, tree), OOP concepts (inheritance, overriding, polymorphism, abstraction, encapsulation, composition), and algorithms (recursion, memoization, binary search, sorting, generators), each with a plain definition.
 - **Flow:** the chain of calls from any entry point, with the exact line of every call.
-- **Health:** hardcoded secrets, bare `except`, high complexity, long functions, unused code, duplicated functions, and unguarded file or network calls, sorted by severity with a suggested fix.
+- **Health:** bare `except`, high complexity, long functions, unused code, duplicated functions, and unguarded file or network calls, sorted by severity with a suggested fix.
+- **Security:** 13 named static tests (secrets, committed .env files, injection, unsafe deserialization, weak crypto, insecure configuration, path handling, client-side web risks, auth heuristics, error leakage, dependency pinning, container and CI files, and intra-function taint tracking), each finding with severity, confidence, CWE, OWASP category, exact lines, masked secrets, and a fix; Bandit as an optional cross-check.
 - **Practice:** viva questions written from the student's own functions, answers graded against the code, and an understanding score per module.
 - **Export:** Markdown docs (README section, report-ready description, architecture, concepts, line-reference appendix) and a one-page cheat sheet.
 - **Explain this function:** a plain-language walk-through at beginner, exam-ready, or interviewer level, in English or Roman Urdu, with a verified line chip for every step.

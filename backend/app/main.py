@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app import config
 from app.ingest import IngestError
-from app.routes import explain, health, practice, projects
+from app.routes import explain, health, practice, projects, security
 from app.storage import NotFound
 
 app = FastAPI(title="Vibe Decoded", version="0.1.0")
@@ -60,6 +60,7 @@ app.include_router(health.router)
 app.include_router(projects.router)
 app.include_router(explain.router)
 app.include_router(practice.router)
+app.include_router(security.router)
 
 # Production: serve the built frontend from the same origin (mounted last, so /api wins).
 # In development the Vite dev server serves the frontend and proxies /api here instead.

@@ -260,3 +260,92 @@ def validate_explanation(raw: str, start_line: int, end_line: int) -> ValidatedE
         dropped_citations=dropped,
         checked_range=[start_line, end_line],
     )
+
+
+# ---- file purpose ------------------------------------------------------------------------
+
+FILE_NAME = re.compile(r"(?<![\w`])[\w./-]+\.(?:py|pyi|js|jsx|mjs|cjs|ts|tsx|java|c|h|cc|cpp|cxx|hpp|hh|hxx)\b")
+NOT_FILES = {"node.js", "react.js", "vue.js", "next.js", "express.js", "nuxt.js", "d3.js", "three.js", "chart.js"}
+BACKTICKED = re.compile(r"`([^`\n]{1,120})`")
+MAX_DESCRIPTION_SENTENCES = 3
+
+
+@dataclass
+class ValidatedFilePurpose:
+    purpose: str
+    description: str
+    connections: str
+    removed_sentences: int = 0
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+def _sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]
+
+
+def validate_file_purpose(
+    raw: str,
+    facts_text: str,
+    files: set[str],
+    ranges: list[tuple[int, int]],
+    counts: dict[str, set[int]],
+) -> ValidatedFilePurpose | None:
+    """Check a file purpose against the facts it was written from.
+
+    A sentence is removed when it names a file that is not in the project, puts in backticks a
+    name that is not in the facts, cites a line outside every range in the facts, or states a
+    count that differs from the analysis. Returns None when no purpose sentence survives.
+    """
+    data = extract_json(raw)
+    if data is None:
+        return None
+    basenames = {f.rsplit("/", 1)[-1] for f in files}
+    removed = 0
+
+    def ok(sentence: str) -> bool:
+        for m in LINE_MENTION.finditer(sentence):
+            a = int(m.group(1))
+            b = int(m.group(2)) if m.group(2) else a
+            if not any(s <= a <= b <= e for s, e in ranges):
+                return False
+        for m in FILE_NAME.finditer(sentence):
+            token = m.group(0).strip("./")
+            if token.lower() not in NOT_FILES and token not in files and token not in basenames:
+                return False
+        for m in BACKTICKED.finditer(sentence):
+            name = m.group(1).strip()
+            if name not in facts_text and name not in files and name not in basenames:
+                return False
+        for m in COUNT_CLAIM.finditer(sentence):
+            raw_n = m.group(1).lower()
+            n = int(raw_n) if raw_n.isdigit() else NUMBER_WORDS.get(raw_n)
+            word = m.group(2).lower()
+            noun = "class" if word in ("class", "classes") else word[:-1] if word.endswith("s") else word
+            if noun in counts and n not in counts[noun]:
+                return False
+        return True
+
+    def keep(value: Any, limit: int) -> str:
+        nonlocal removed
+        text = _clean_text(value, MAX_TEXT)
+        if not text:
+            return ""
+        kept = []
+        for sentence in _sentences(text):
+            if ok(sentence):
+                kept.append(sentence)
+            else:
+                removed += 1
+        return " ".join(kept[:limit])
+
+    purpose = keep(data.get("purpose"), 1)
+    if not purpose:
+        return None
+    return ValidatedFilePurpose(
+        purpose=purpose,
+        description=keep(data.get("description"), MAX_DESCRIPTION_SENTENCES),
+        connections=keep(data.get("connections"), 2),
+        removed_sentences=removed,
+    )

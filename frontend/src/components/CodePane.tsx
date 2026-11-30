@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useState } from "react";
+import { forwardRef, useEffect, useState, type CSSProperties } from "react";
 import { api, ApiError } from "../api";
 import { useWorkspace } from "../state/workspace";
 import { CodeViewer } from "./CodeViewer";
@@ -10,10 +10,21 @@ type Props = {
   /** When false only the bar shows, so the view above gets the whole column. */
   open: boolean;
   onToggle: () => void;
+  /** Wide layout only: the view controls in the title bar. */
+  view?: {
+    maximized: boolean;
+    onMaximize: () => void;
+    wrap: boolean;
+    onWrap: () => void;
+    fontSize: number;
+    onFont: (delta: number) => void;
+    minFont: number;
+    maxFont: number;
+  };
 };
 
 /** File path bar plus the CodeMirror viewer for the active file. */
-export const CodePane = forwardRef<HTMLElement, Props>(function CodePane({ open, onToggle }, ref) {
+export const CodePane = forwardRef<HTMLElement, Props>(function CodePane({ open, onToggle, view }, ref) {
   const { projectId, activeFile, highlight, summary } = useWorkspace();
   const [loaded, setLoaded] = useState<Loaded>(null);
 
@@ -45,6 +56,36 @@ export const CodePane = forwardRef<HTMLElement, Props>(function CodePane({ open,
           {activeFile ?? "No file open"}
         </h2>
         <div className="code-pane__actions">
+          {view && open && (
+            <div className="code-pane__view-controls" role="group" aria-label="Code view">
+              <button type="button" className="pane-control" aria-pressed={view.wrap} onClick={view.onWrap}>
+                Wrap lines
+              </button>
+              <button
+                type="button"
+                className="pane-control"
+                aria-label="Smaller code text"
+                title={`Code text ${view.fontSize}px`}
+                disabled={view.fontSize <= view.minFont}
+                onClick={() => view.onFont(-1)}
+              >
+                A-
+              </button>
+              <button
+                type="button"
+                className="pane-control"
+                aria-label="Larger code text"
+                title={`Code text ${view.fontSize}px`}
+                disabled={view.fontSize >= view.maxFont}
+                onClick={() => view.onFont(1)}
+              >
+                A+
+              </button>
+              <button type="button" className="pane-control" aria-pressed={view.maximized} onClick={view.onMaximize}>
+                Maximize
+              </button>
+            </div>
+          )}
           <span className="code-pane__meta" aria-live="polite">
             {mark
               ? mark.start === mark.end
@@ -66,14 +107,16 @@ export const CodePane = forwardRef<HTMLElement, Props>(function CodePane({ open,
         </div>
       </div>
       <div className="code-pane__body" id="code-body" hidden={!open}>
-        {!activeFile && <p className="pane__empty">Pick a file from the project tree to read it here.</p>}
-        {activeFile && !ready && <p className="pane__empty">Loading {activeFile}</p>}
-        {ready && "error" in ready && (
-          <p className="pane__empty pane__error" role="alert">
-            {ready.error}
-          </p>
-        )}
-        {open && ready && "text" in ready && <CodeViewer path={ready.path} text={ready.text} mark={mark} />}
+        <div className="code-pane__code" style={view ? ({ "--text-code": `${view.fontSize}px` } as CSSProperties) : undefined}>
+          {!activeFile && <p className="pane__empty">Pick a file from the project tree to read it here.</p>}
+          {activeFile && !ready && <p className="pane__empty">Loading {activeFile}</p>}
+          {ready && "error" in ready && (
+            <p className="pane__empty pane__error" role="alert">
+              {ready.error}
+            </p>
+          )}
+          {open && ready && "text" in ready && <CodeViewer path={ready.path} text={ready.text} mark={mark} wrap={view?.wrap ?? false} fontSize={view?.fontSize} />}
+        </div>
       </div>
     </section>
   );

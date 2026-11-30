@@ -162,3 +162,108 @@ button:disabled {
   cursor: not-allowed;
   opacity: 0.55;
 }
+
+/* ---- Hierarchy inside content (views and the notes pane) --------------------------------------
+   H1 Newsreader semibold 30, H2 Newsreader semibold 22 with a rule under it and 24px above,
+   H3 IBM Plex Sans semibold 15. Pane title bars are styled separately (Workspace.css). */
+.view h1,
+.notes h1 {
+  font-family: var(--font-serif);
+  font-size: var(--text-30);
+  font-weight: var(--weight-semibold);
+}
+
+.view h2 {
+  margin-top: var(--space-5);
+  padding-bottom: var(--space-2);
+  border-bottom: var(--rule-width) solid var(--rule);
+  font-family: var(--font-serif);
+  font-size: var(--text-22);
+  font-weight: var(--weight-semibold);
+}
+
+.view h2:first-child,
+.view > :first-child h2:first-child {
+  margin-top: 0;
+}
+
+/* A heading that shares a toolbar row with controls (Map, Health, Security) gets no rule under the word alone. */
+.view [class*="toolbar"] h2 {
+  margin-top: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* Lists that start with their own rule do not need a second one right under the heading's rule. */
+.view h2 + ul,
+.view h2 + ol {
+  border-top: 0;
+}
+
+.view h3,
+.notes h4 {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-ui);
+}
+
+/* Field labels and their values: a small secondary label, the value in ink. */
+dt,
+.field-label {
+  color: var(--ink-label);
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--weight-medium);
+}
+
+dd {
+  color: var(--ink);
+}
+
+/* ---- Selected rows in tables and lists: the tab tint plus a 3px teal left rule ----------------- */
+.view table tbody tr > :first-child {
+  padding-left: var(--space-2);
+  border-left: var(--rule-active) solid transparent;
+}
+
+.view table tbody tr[aria-current="true"] {
+  background: var(--accent-tint);
+}
+
+.view table tbody tr[aria-current="true"] > :first-child {
+  border-left-color: var(--accent);
+}
+
+.view li[aria-current="true"] {
+  border-left-color: var(--accent);
+  background: var(--accent-tint);
+}
+
+/* ---- Status colors on existing views: small labels, thin rules, and dots only ------------------
+   Kept here so the view stylesheets stay unchanged. Every color sits next to its text label. */
+.health .issue[data-severity="medium"],
+.security .sec-finding[data-severity="medium"] {
+  border-left-color: var(--warning);
+}
+
+.health .issue[data-severity="medium"] .issue__severity,
+.security .sec-finding[data-severity="medium"] .sec-finding__severity {
+  color: var(--warning);
+}
+
+.security .sec-tests tr[data-status="passed"] .sec-tests__status {
+  color: var(--success);
+  font-weight: var(--weight-medium);
+}
+
+.security .sec-tests tr[data-status="passed"] .sec-tests__status::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: var(--space-2);
+  border-radius: 50%;
+  background: var(--success);
+  vertical-align: middle;
+}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api, ApiError, type Finding, type ProjectOverview, type Summary } from "../api";
 import { ReferenceChip } from "../components/ReferenceChip";
 import { useWorkspace } from "../state/workspace";
+import { FilesTable } from "./FilesTable";
 import { FunctionsTable } from "./FunctionsTable";
 import "./OverviewView.css";
 
@@ -201,6 +202,12 @@ export function OverviewView() {
       <ProjectSummary />
       <EntryPoints />
       <TotalsTable />
+      <section className="overview__section" aria-labelledby="files-heading">
+        <h2 className="view__heading" id="files-heading">
+          Files <span className="view__count">{summary?.files.length ?? 0}</span>
+        </h2>
+        <FilesTable />
+      </section>
       <section className="overview__section" aria-labelledby="functions-heading">
         <h2 className="view__heading" id="functions-heading">
           Functions <span className="view__count">{total}</span>

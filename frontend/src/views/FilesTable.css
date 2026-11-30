@@ -1,0 +1,173 @@
+.files-table__scroll {
+  overflow-x: auto;
+}
+
+.files-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.files-table thead th {
+  color: var(--ink-soft);
+  font-weight: var(--weight-regular);
+  white-space: nowrap;
+}
+
+.files-table th,
+.files-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--rule-width) solid var(--rule);
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.files-table th:first-child,
+.files-table td:first-child {
+  padding-left: 0;
+}
+
+.files-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.files-table tbody th {
+  font-weight: var(--weight-regular);
+}
+
+.files-table tbody tr[aria-current="true"] {
+  background: var(--page);
+}
+
+.files-table__sort {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.files-table__sort:hover {
+  color: var(--ink);
+}
+
+th[aria-sort] .files-table__sort {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+.files-table__file {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.files-table__role {
+  white-space: nowrap;
+}
+
+.files-table__purpose {
+  min-width: 12rem;
+  color: var(--ink-soft);
+}
+
+.files-table__unit {
+  display: none;
+}
+
+.files-table__note {
+  margin-top: var(--space-3);
+  max-width: var(--measure-prose);
+  color: var(--ink-soft);
+}
+
+/* Narrow (the centre pane on most laptops too): each file becomes a ruled block
+   (file and role, purpose, then the counts), so no column is pushed out of view. */
+@container view (max-width: 759px) {
+  .files-table table,
+  .files-table thead,
+  .files-table tbody {
+    display: block;
+  }
+
+  .files-table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: var(--rule-width) solid var(--rule);
+  }
+
+  .files-table thead th {
+    position: static;
+    padding: 0;
+    border: 0;
+  }
+
+  .files-table thead th:nth-child(3) {
+    display: none;
+  }
+
+  .files-table tbody tr {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-areas:
+      "file file role"
+      "purpose purpose purpose"
+      "lines fns classes";
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: var(--rule-width) solid var(--rule);
+  }
+
+  .files-table tbody th,
+  .files-table tbody td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .files-table tbody th {
+    grid-area: file;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .files-table__role {
+    grid-area: role;
+    justify-self: end;
+    color: var(--ink-soft);
+  }
+
+  .files-table__purpose {
+    grid-area: purpose;
+    min-width: 0;
+  }
+
+  .files-table tbody td:nth-child(4) {
+    grid-area: lines;
+  }
+
+  .files-table tbody td:nth-child(5) {
+    grid-area: fns;
+  }
+
+  .files-table tbody td:nth-child(6) {
+    grid-area: classes;
+  }
+
+  .files-table .num {
+    color: var(--ink-soft);
+    text-align: left;
+  }
+
+  .files-table__unit {
+    display: inline;
+  }
+}

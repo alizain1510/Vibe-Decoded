@@ -151,6 +151,7 @@ function stylesheet(): StylesheetJson {
   const sheet = token("--sheet");
   const page = token("--page");
   const accent = token("--accent");
+  const info = token("--info"); // class outlines and import edges
   const mono = token("--font-mono");
   const sans = token("--font-sans");
   return [
@@ -174,7 +175,7 @@ function stylesheet(): StylesheetJson {
     },
     {
       selector: 'node[kind = "class"]',
-      style: { shape: "round-rectangle", "text-valign": "top", "text-halign": "center", "text-margin-y": -3, "font-family": sans, padding: "10px" },
+      style: { shape: "round-rectangle", "text-valign": "top", "text-halign": "center", "text-margin-y": -3, "font-family": sans, padding: "10px", "border-color": info },
     },
     {
       selector: 'node[kind = "file"]',
@@ -204,7 +205,7 @@ function stylesheet(): StylesheetJson {
         opacity: 0.5,
       },
     },
-    { selector: 'edge[kind = "imports"]', style: { "line-style": "dashed" } },
+    { selector: 'edge[kind = "imports"]', style: { "line-style": "dashed", "line-color": info, "target-arrow-color": info } },
     { selector: 'edge[kind = "inherits"]', style: { "line-style": "dotted", "target-arrow-shape": "triangle-tee" } },
     { selector: "edge.near", style: { opacity: 1, width: 1.5, "line-color": ink, "target-arrow-color": ink } },
     { selector: "node.chosen", style: { "border-color": accent, "border-width": 2 } },

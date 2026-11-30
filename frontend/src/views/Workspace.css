@@ -31,26 +31,52 @@
 }
 
 .pane + .pane {
-  border-left: var(--rule-width) solid var(--rule);
+  border-left: var(--rule-width) solid var(--rule-pane);
 }
 
+/* Pane title bar: solid, 40px, a 1px rule under it, the title on the left and pane controls on the right. */
 .pane__bar {
   flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  min-height: var(--control-height);
+  min-height: var(--pane-bar-height);
   padding: 0 var(--space-4);
-  border-bottom: var(--rule-width) solid var(--rule);
+  border-bottom: var(--rule-width) solid var(--rule-pane);
+  background: var(--pane-bar);
 }
 
 .pane__title {
   font-family: var(--font-sans);
-  font-size: var(--text-14);
-  font-weight: var(--weight-regular);
-  color: var(--ink-soft);
+  font-size: var(--text-pane-title);
+  font-weight: var(--weight-semibold);
+  color: var(--ink);
   line-height: var(--leading-ui);
+}
+
+/* Small controls in title bars (Hide, Show, Wrap lines, A-, A+, Maximize). */
+.pane-control {
+  flex: none;
+  min-height: 28px;
+  padding: 0 var(--space-2);
+  border: var(--rule-width) solid var(--rule-pane);
+  border-radius: var(--radius-control);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: var(--text-ui);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.pane-control:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+}
+
+.pane-control[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  font-weight: var(--weight-medium);
 }
 
 .pane__body {
@@ -105,7 +131,7 @@
 }
 
 .view {
-  padding: var(--space-5) var(--space-5) var(--space-6);
+  padding: var(--space-4) var(--space-4) var(--space-6);
 }
 
 .view__heading {
@@ -178,4 +204,53 @@
   .view {
     padding: var(--space-5) var(--space-4);
   }
+}
+
+/* ---- Wide layout (900px and up): three resizable columns; the centre stacks the view over the code ---- */
+.workspace__columns {
+  flex: 1;
+  min-height: 0;
+  background: var(--sheet);
+}
+
+/* react-resizable-panels puts the class on the panel's inner element: make it fill the panel. */
+.ws-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ws-panel > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.workspace__main.workspace__main--split {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.workspace__rows {
+  flex: 1;
+  min-height: 0;
+}
+
+.workspace__main--split .workspace__view {
+  height: 100%;
+  border-bottom: 0;
+}
+
+.workspace__main--split .code-pane {
+  height: 100%;
+}
+
+/* No animation on collapse or resize (the library does not animate unless asked; keep it that way). */
+.workspace__columns [data-panel],
+.workspace__rows [data-panel] {
+  transition: none;
 }

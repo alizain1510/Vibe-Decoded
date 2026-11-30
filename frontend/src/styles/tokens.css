@@ -11,11 +11,16 @@
 
   Rules for anyone editing this file: never add gradients, shadows, glows, or new hues.
   The marker color is reserved for highlighted code lines and chip hover/focus.
+
+  Status colors (info, success, warning, danger) are for small text labels, thin left rules, and
+  small dots only, never large fills, and always sit next to a text label. Contrast checked (WCAG AA):
+  ink-soft on title bar 4.60, ink-soft on page 4.84, label on sheet 7.41, accent on accent-tint 5.40,
+  info 6.88, success 5.05, warning 5.93, danger 6.57 (all on sheet), app bar text 15.94 and 10.08.
 */
 
 :root {
   /* Palette */
-  --page: #edf0f2;
+  --page: #e6ebef; /* fog behind the panes */
   --sheet: #ffffff;
   --ink: #18232d;
   --ink-soft: #5a6772;
@@ -28,22 +33,41 @@
   --selection: rgb(29 107 97 / 0.18); /* text selection in the code viewer (accent at low alpha) */
   --danger: #b42318;
 
+  /* Structure: pane title bars, pane separators, selection, and the app bar */
+  --pane-bar: #dfe6eb;
+  --rule-pane: #b8c2cb; /* 1px lines between panes and under title bars */
+  --accent-tint: #e3f0ee; /* active tab and selected rows */
+  --hover-tint: #eef3f5; /* hover on tabs and rows */
+  --ink-label: #4a5763; /* field labels (Parameters, Called by); values stay in ink */
+  --appbar: #18232d;
+  --appbar-ink: #ffffff;
+  --appbar-ink-soft: #c5cfd7;
+
+  /* Status colors: small labels, thin rules, and dots only */
+  --info: #2f5d8a; /* file roles, class outlines, import edges */
+  --success: #2e7d4f; /* passed tests */
+  --warning: #8a5a00; /* medium severity (text) */
+
   /* Font families */
   --font-serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  /* Type scale: 14 / 17 / 22 / 30 / 40 */
-  --text-14: 14px;
+  /* Type scale: 15 / 17 / 22 / 30 / 40. UI text is never below 15px; the old 14 step is raised to it.
+     Field labels are the one smaller size (13px, medium weight). */
+  --text-ui: 15px;
+  --text-14: var(--text-ui);
+  --text-label: 13px;
+  --text-pane-title: 14px;
   --text-17: 17px;
   --text-22: 22px;
   --text-30: 30px;
   --text-40: 40px;
-  --text-code: 13px;
+  --text-code: 14px; /* the code pane overrides this with the reader's A- / A+ choice (12-20px) */
 
   --leading-ui: 1.45;
   --leading-prose: 1.6;
-  --leading-code: 1.55;
+  --leading-code: 1.6;
   --leading-title: 1.2;
   --measure-prose: 66ch;
 
@@ -66,10 +90,13 @@
   --rule-width: 1px;
   --rule-severity: 4px; /* thicker left rule for Health severity */
   --rule-active: 3px; /* selected row in the project tree */
-  --tab-underline: 2px;
+  --tab-underline: 3px;
+  --splitter-hit: 8px;
+  --rail-width: 36px;
 
   /* Layout */
-  --header-height: 52px;
+  --header-height: 48px;
+  --pane-bar-height: 40px;
   --tabs-height: 44px;
   --pane-tree: 240px;
   --pane-notes: 360px;

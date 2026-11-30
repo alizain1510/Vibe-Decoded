@@ -93,9 +93,9 @@ def test_c_calls_includes_and_health(c):
                     for f in c["findings"] if f["kind"] == "health")
     assert issues == [
         ("duplicate_body", "main.c", 39, 45),
-        ("hardcoded_secret", "list.c", 5, 5),
         ("high_complexity", "main.c", 6, 29),
-    ]
+    ]  # secrets and empty catch blocks are reported by the Security tab now
+    assert [(f["test_id"], f["file"], f["start_line"]) for f in c["security"]["findings"]] == [("hardcoded_secrets", "list.c", 5)]
 
 
 # ---- C++ ------------------------------------------------------------------------------
@@ -187,7 +187,9 @@ def test_cpp_stl_memory_entry_and_health(cpp):
     assert all(lib["stdlib"] for lib in cpp["external_libraries"])
     issues = sorted((f["details"]["concept"], f["file"], f["start_line"], f["end_line"])
                     for f in cpp["findings"] if f["kind"] == "health")
-    assert issues == [("empty_catch", "main.cpp", 79, 80), ("hardcoded_secret", "main.cpp", 13, 13)]
+    assert issues == []  # secrets and empty catch blocks are reported by the Security tab now
+    assert sorted((f["test_id"], f["file"], f["start_line"], f["end_line"]) for f in cpp["security"]["findings"]) == [
+        ("error_handling", "main.cpp", 79, 80), ("hardcoded_secrets", "main.cpp", 13, 13)]
 
 
 # ---- edge cases -----------------------------------------------------------------------

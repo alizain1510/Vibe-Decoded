@@ -62,7 +62,7 @@ export function HealthView() {
 
   let empty = "";
   if (all.length === 0) {
-    empty = "No issues found. The checks cover secrets, error handling, complexity, length, unused code, and duplicates.";
+    empty = "No issues found. The checks cover error handling, complexity, length, unused code, and duplicates. Secrets and swallowed errors are in the Security tab.";
   } else if (fileOnly && scoped.length === 0) {
     empty = "No issues found in this file. Pick another file or show issues for the whole project.";
   } else if (shown.length === 0) {

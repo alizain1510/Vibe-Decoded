@@ -12,19 +12,24 @@ Students increasingly submit projects that an AI assistant wrote for them ("vibe
 
 ## What it does
 
-Upload a project, or try the bundled sample, and get seven views. Every reference in every view is a **line reference chip** (for example `library.py 19-32`); clicking it opens the file and highlights exactly those lines.
+Upload a project, or try the bundled sample, and get eight views. Every reference in every view is a **line reference chip** (for example `library.py 19-32`); clicking it opens the file and highlights exactly those lines.
 
 | View | What it shows |
 |---|---|
-| Overview | What the project does (AI paragraph, checked), entry points, a totals table, and a sortable table of every function |
+| Overview | What the project does (AI paragraph, checked), entry points, a totals table, a sortable Files table (role, purpose, size), and a sortable table of every function |
 | Map | A graph of files, classes, and functions with call, import, and inheritance edges, plus a keyboard-friendly list view |
 | Concepts | Data structures (with roles such as stack, queue, cache, visited set), OOP concepts, and algorithms, each with a plain definition |
 | Flow | The chain of calls from any entry point, with the line of every call, handling recursion |
-| Health | Hardcoded secrets, bare `except`, complexity, length, unused code, duplicates, and unguarded file or network calls, sorted by severity with fixes |
+| Health | Bare `except`, complexity, length, unused code, duplicates, and unguarded file or network calls, sorted by severity with fixes |
+| Security | 13 named static security tests in a plain table (Passed, N issues, or Not run), then every finding with severity, confidence, CWE, OWASP category, the flagged lines, and a fix |
 | Practice | Viva questions written from your own functions, with answers graded against the code and a score per module |
-| Export | Markdown docs (README section, report description, architecture, concepts, line-reference appendix) and a one-page cheat sheet |
+| Export | Markdown docs (README section, report description, architecture, files and their purpose, concepts, security summary, line-reference appendix) and a one-page cheat sheet |
 
 The Notes pane explains any selected function or class at three levels (beginner, exam-ready, interviewer), in English or Roman Urdu.
+
+On screens 900px and wider the panes are resizable: drag any splitter (or focus it and use the arrow keys; double-click resets it), hide the files or notes pane to a thin rail, maximize the code, wrap long lines, and change the code size with A- and A+. The Layout menu in the app bar offers Balanced, Code focus, and Notes focus sizes and Reset layout. Sizes, hidden panes, code size, and wrapping are remembered in the browser (localStorage); narrower screens keep the stacked layout.
+
+Every open file starts with a **Purpose** block above its code: the file's role, a one-sentence purpose, the project files it depends on and is used by, and its key classes and functions as line chips. The role (entry point, API layer, data models, database access, tests, UI and views, configuration, utilities) comes from evidence the analyzer found, such as a `__main__` block, route decorators, dataclasses, SQL strings, or environment reads, and each piece of evidence has its own chip. When the evidence is weak the role is "general" rather than a guess. The purpose sentence is written by the AI from those facts only, when the file is opened, and checked: a sentence that names a file or code name not in the facts, cites a line outside them, or states a wrong count is removed. Without the AI, the block shows a sentence built from the analysis, such as "Defines 8 classes (Person, Member, Librarian and 5 more) with 22 methods. Used by app.py and library.py."
 
 ## How it works: facts from analysis, narrative from AI
 
@@ -53,6 +58,37 @@ flowchart LR
 - **Frontend:** React, Vite, TypeScript, CodeMirror 6 (code viewer with line decorations), Cytoscape.js (map), plain CSS with design tokens
 - **AWS:** Amazon Bedrock (Converse API, Amazon Nova Lite by default), optional Amazon S3 for storage
 
+## Security tests
+
+The Security tab runs a suite of named static checks. Nothing is executed: the tests read source text, Python `ast` trees, and tree-sitter trees. Every finding has a file, a start and end line, the exact source lines (secrets masked to their first 3 characters), a severity (critical, high, medium, low, info), a confidence (high, medium, low), a CWE, an OWASP Top 10 category, a plain explanation, why it matters, a fix, and a defensive safe example. The tab always says: "These are static checks. Results can include false positives and cannot find every issue."
+
+| # | Test | What it checks | Covers |
+|---|---|---|---|
+| 1 | Hardcoded secrets | Key and token formats, private key blocks, passwords in connection strings, password-like assignments, with a randomness check; placeholders and test files get lower confidence | All source and config files |
+| 2 | Committed environment files | `.env`, key files, `.npmrc` and similar that no `.gitignore` in the project excludes | Project files |
+| 3 | Injection | SQL built with f-strings, concatenation, `%`, or `.format()` passed to execute-style calls; shell commands with `shell=True` or non-literal input; `eval`/`exec`/`compile` on non-literals | Python (AST); JavaScript, TypeScript, Java, C, C++ (tree-sitter, direct forms) |
+| 4 | Unsafe deserialization | pickle, marshal, shelve, `yaml.load` without a safe loader, Java `ObjectInputStream`, node-serialize | Python; Java; JavaScript |
+| 5 | Weak cryptography | MD5 or SHA-1 for passwords, DES / 3DES / RC4 / Blowfish, ECB mode, `random` or `Math.random` for tokens, keys and IVs in the code | Python; JavaScript, TypeScript; Java |
+| 6 | Insecure configuration | Debug mode (and on `0.0.0.0`), `verify=False` and other TLS bypasses, wildcard CORS, framework secret keys in the code, CSRF turned off | Python; JavaScript, TypeScript; Java |
+| 7 | Path and file handling | File open, send, and delete calls with paths from request data or route parameters and no path check; tar extraction without a filter; Java zip slip | Python; JavaScript, TypeScript; Java |
+| 8 | Client-side web risks | `innerHTML`, `dangerouslySetInnerHTML`, `document.write`, `eval`, tokens in `localStorage` | JavaScript, TypeScript, JSX, TSX |
+| 9 | Authentication heuristics | Plaintext password storage or comparison, JWT with `none` or a weak literal secret, admin / delete / update routes with no visible auth (a heuristic: low or medium confidence) | Python; JavaScript, TypeScript; routes in every language |
+| 10 | Error handling and information leakage | Exception text or stack traces in responses, empty `except` / `catch` blocks, passwords or tokens in logs | Python; JavaScript, TypeScript, Java, C++ |
+| 11 | Dependency pinning | Unpinned entries in `requirements*.txt` and `package.json` (npm ranges only without a lock file) | Python and npm manifests |
+| 11b | Known vulnerabilities (OSV.dev) | Pinned versions looked up in the OSV.dev database | Python and npm manifests |
+| 12 | Container and CI files | Dockerfiles running as root, `latest` or missing base tags, secrets in `ENV`/`ARG`, `curl \| sh`, privileged containers | Dockerfile, compose, CI files, shell scripts |
+| 13 | Taint-lite | Request data, route parameters, `input()`, or `sys.argv` reaching SQL, shell, eval, deserialization, or file calls without a sanitizer, **inside one function only** | Python; JavaScript, TypeScript (Express) |
+
+How it behaves:
+
+- When two tests flag the same lines, each finding says "Also flagged by" the other, so one problem is not read as two.
+- **Known vulnerabilities uses an external service** and is off by default. Set `SECURITY_OSV_CHECK=1` to send only package names, versions, and ecosystems (never source code) to `https://api.osv.dev` with an 8-second timeout. Turned off or offline, the test shows "Not run".
+- **Bandit cross-check (optional):** when the `bandit` package is installed (it is in `requirements.txt`), it runs on the Python files as an independent check, and our findings on lines Bandit also reports are marked "Also flagged by Bandit". Bandit parses code and never runs it. If it is missing or fails, it is skipped silently; set `SECURITY_BANDIT=0` to turn it off.
+- Opening a finding asks the AI for a plain explanation and a fix for that code. The AI sees the finding's facts and the lines around it with every secret masked; its line references are checked by the same validator as function explanations. Without the AI, the finding's own explanation and fix are shown with "AI explanations are unavailable. Showing analysis only."
+- Uploads keep `.env`, `.gitignore`, `requirements*.txt`, `package.json`, Dockerfiles, CI files, and settings files (YAML, JSON, TOML, INI) for these tests. They are not counted as source files. `.env` and key files are stored with every value masked, so their line references open in the viewer without exposing secrets.
+- Hardcoded secrets and empty `catch` blocks used to be Health checks; they now live only in the Security tab, so nothing is shown twice.
+- `sample_project/admin.py`, `.env`, `Dockerfile`, and `requirements-dev.txt` hold **intentional** examples (each marked with an "Intentional" comment) so every applicable test has something real to find. `backend/tests/fixtures/security/` has a vulnerable and a safe fixture per test, and the tests assert exact line ranges for both.
+
 ## Libraries, APIs, and datasets
 
 All project code was written during the hackathon. These open-source libraries are used as dependencies:
@@ -68,6 +104,7 @@ All project code was written during the hackathon. These open-source libraries a
 | boto3 | 1.44.13 | Apache-2.0 | Amazon Bedrock and S3 |
 | tree-sitter (py-tree-sitter) | 0.27.0 | MIT | Parsing languages other than Python |
 | tree-sitter-language-pack | 1.28.0 | MIT (grammars keep their upstream licenses) | Grammars for tree-sitter, downloaded once by the setup command |
+| Bandit | 1.9.4 | Apache-2.0 | Optional cross-check for the Python security findings (skipped when missing) |
 | pytest | 9.2.0 | MIT | Tests (development only) |
 | httpx | 0.29.0 | BSD-3-Clause | Test client (development only) |
 | React, React DOM | 19.3.1 | MIT | User interface |
@@ -75,11 +112,12 @@ All project code was written during the hackathon. These open-source libraries a
 | TypeScript | 7.0.2 | Apache-2.0 | Type checking |
 | CodeMirror (@codemirror/state, view, language, lang-python), @lezer/highlight | 6.x, 1.2.5 | MIT | Read-only code viewer with highlighted ranges |
 | Cytoscape.js | 3.35.0 | MIT | Map graph |
+| react-resizable-panels | 4.27.0 | MIT | Resizable, collapsible panes and keyboard-accessible splitters |
 | Fontsource: IBM Plex Sans, IBM Plex Mono, Newsreader | 5.3.0 | OFL-1.1 (fonts) | Self-hosted fonts, no external font requests |
 
-**APIs:** Amazon Bedrock Converse API (model `amazon.nova-lite-v1:0` by default). GitHub's public repository archive download (`https://github.com/<owner>/<repo>/archive/...zip`) for GitHub links.
+**APIs:** Amazon Bedrock Converse API (model `amazon.nova-lite-v1:0` by default), or the Google Gemini API (`generateContent`) when `LLM_PROVIDER=gemini`. GitHub's public repository archive download (`https://github.com/<owner>/<repo>/archive/...zip`) for GitHub links. OSV.dev vulnerability API (`https://api.osv.dev/v1/querybatch`), only when `SECURITY_OSV_CHECK=1`, with package names and versions only.
 
-**Datasets:** none. The sample project in `sample_project/` was written for this hackathon and is deliberately messy, with one fake API key (`lm-live-...`, not a real credential) for the Health view to find.
+**Datasets:** none. The sample project in `sample_project/` was written for this hackathon and is deliberately messy, with one fake API key (`lm-live-...`, not a real credential) and a set of clearly marked intentional security weaknesses for the Security tab to find. None of the values are real credentials.
 
 ## Run it locally
 
@@ -144,11 +182,16 @@ All settings are environment variables (see `.env.example`); `.env` is git-ignor
 | `AWS_REGION` | `us-east-1` | Region for Bedrock and S3 |
 | `BEDROCK_MODEL_ID` | `amazon.nova-lite-v1:0` | Model used for all AI text |
 | `LLM_MAX_TOKENS`, `LLM_TEMPERATURE` | `1200`, `0.2` | Per-call caps |
+| `LLM_PROVIDER` | `bedrock` | `bedrock` or `gemini`: which LLM adapter writes the AI text |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | empty, `gemini-3.5-flash-lite` | Google Gemini key (from Google AI Studio) and model, used when `LLM_PROVIDER=gemini` |
+| `GEMINI_API_KEYS` | empty | Optional comma-separated backup keys. When a key is rate-limited (HTTP 429) the next one answers at once and the limited key rests for a minute; a refused key is skipped |
 | `STORAGE_BACKEND` | `local` | `local` or `s3` |
 | `DATA_DIR` | `backend/data` | Local storage folder |
 | `S3_BUCKET`, `S3_PREFIX` | empty, `vibe-decoded/` | S3 location when `STORAGE_BACKEND=s3` |
 | `MAX_UPLOAD_MB`, `MAX_FILES`, `MAX_FILE_KB` | `5`, `150`, `512` | Upload limits |
 | `TREE_SITTER_GRAMMAR_DIR` | pack cache | Folder for tree-sitter grammars (the Docker image uses `/opt/grammars`) |
+| `SECURITY_OSV_CHECK` | `0` | `1` lets the Security tab look up pinned dependency versions on OSV.dev (names and versions only) |
+| `SECURITY_BANDIT` | `1` | `0` turns off the optional Bandit cross-check |
 
 ## Swapping AWS services: the adapter layer
 
@@ -156,7 +199,7 @@ Every cloud call goes through one small module, so changing a service is a one-f
 
 | Adapter | Interface | Today | To swap |
 |---|---|---|---|
-| `backend/app/llm_provider.py` | `complete(system, user) -> LLMResult` | Bedrock Converse | Change `BEDROCK_MODEL_ID` for another Bedrock model, or add a class with the same `complete` method and return it from `get_llm()` |
+| `backend/app/llm_provider.py` | `complete(system, user) -> LLMResult` | Bedrock Converse (default) or Google Gemini | Set `LLM_PROVIDER=gemini` (with `GEMINI_API_KEY`) to switch, change `BEDROCK_MODEL_ID` for another Bedrock model, or add a class with the same `complete` method and return it from `make_provider()` |
 | `backend/app/storage.py` | `save_source`, `read_source`, `save_json`, `load_json`, `exists` | `LocalStorage`, `S3Storage` | Set `STORAGE_BACKEND=s3`, or add a class with these five methods (for example DynamoDB for the JSON documents) and select it in `get_storage()` |
 | `backend/app/speech.py` | `synthesize(text, language) -> bytes or None` | Disabled stub | Implement with Amazon Polly (`synthesize_speech`) and return it from `get_speech()` |
 
@@ -189,7 +232,7 @@ Adding a language means writing one config file.
 | Framework concepts | None | React function and class components (Concepts tab) | Spring routes (Overview and Flow) | None |
 | Complexity | radon | Branch count from the syntax tree (same rule as radon's cyclomatic complexity, not identical numbers) | Branch count from the syntax tree; `default:` labels do not count | Branch count from the syntax tree; `default:` labels do not count |
 | Call graph and Flow | Resolved through imports, exact | Matched by name, marked approximate | Matched by name, marked approximate; `new Circle()` links to the constructor | Matched by name, marked approximate; `Item::describe()` uses its qualifier; `new Circle()` links to the constructor; a call through a pointer to a base class stays unresolved when several classes define the method |
-| Health checks | Secrets, bare `except`, complexity, length, unused functions and imports, duplicates, unguarded file or network calls | Secrets, empty `catch`, complexity, length, duplicates | Secrets, empty `catch`, complexity, length, duplicates | Secrets, empty `catch`, complexity, length, duplicates |
+| Health checks | Bare `except`, complexity, length, unused functions and imports, duplicates, unguarded file or network calls | Complexity, length, duplicates | Complexity, length, duplicates | Complexity, length, duplicates |
 | Code viewer highlighting | Yes | Yes | Yes | Yes |
 
 Not yet covered for JavaScript and TypeScript: unused-code and missing-error-handling checks, type-aware call resolution (calls on objects are matched by method name only), and frameworks other than React and Express. `samples/web-shop/` is a small mixed JavaScript and TypeScript project; zip that folder and upload it to try these features.
@@ -220,11 +263,14 @@ Secrets are never baked into the image: `.dockerignore` excludes `.env`, and all
 |---|---|
 | `POST /api/projects` | Multipart `file` (.zip) or `url` (public GitHub repository) |
 | `POST /api/projects/sample` | Load the bundled sample project |
-| `GET /api/projects/{id}/summary` | Totals, files, libraries, parse errors |
+| `GET /api/projects/{id}/summary` | Totals, files, each file's role and links (`file_info`), libraries, parse errors |
 | `GET /api/projects/{id}/findings?kind=&file=` | Functions, classes, concepts, entry points, health issues |
 | `GET /api/projects/{id}/graph` | Nodes and edges for the Map |
-| `GET /api/projects/{id}/files/{path}` | Original, unmodified source |
+| `GET /api/projects/{id}/files/{path}` | Original, unmodified source (`.env` and key files: values masked) |
 | `POST /api/projects/{id}/explain` | `{node_id, level, language}`; `node_id: "project"` for the project summary |
+| `POST /api/projects/{id}/file-purpose` | `{path, level, language}`: what one file does, checked against its facts |
+| `GET /api/projects/{id}/security` | Every security test (what it checks, languages, Passed / N issues / Not run) and all findings |
+| `POST /api/projects/{id}/security/explain` | `{finding_id, level, language}`: a checked AI explanation and fix for one finding |
 | `GET /api/projects/{id}/flow?entry=&max_depth=` | Call chain from an entry point or function |
 | `POST /api/projects/{id}/practice/questions` and `/practice/grade` | Practice questions and grading |
 | `GET /api/projects/{id}/export?format=markdown|cheatsheet&sections=` | Markdown docs |
@@ -232,7 +278,7 @@ Secrets are never baked into the image: `.dockerignore` excludes `.env`, and all
 ## Security and limits
 
 - Uploaded code is only parsed, never imported or executed.
-- Zip members are validated one by one; `..`, absolute paths, and drive letters reject the whole archive. Symlinks, virtual environments, and `node_modules` are skipped. Only files of a supported language (plus `package.json`) are kept; the rest are listed as skipped.
+- Zip members are validated one by one; `..`, absolute paths, and drive letters reject the whole archive. Symlinks, virtual environments, and `node_modules` are skipped. Only files of a supported language, plus the config files the security tests read, are kept; the rest are listed as skipped.
 - Caps: 5 MB upload, 150 source files, 512 KB per file, enforced while reading so a forged zip header cannot bypass them.
 - GitHub downloads go over HTTPS to github.com and codeload.github.com only; redirects anywhere else are refused. There is no `git clone`, so no hooks run.
 - Raw source is served only for files in the project's manifest, so path traversal cannot reach other files.
@@ -245,6 +291,7 @@ Secrets are never baked into the image: `.dockerignore` excludes `.env`, and all
 - Data structures are counted where they are assigned to a name or attribute; roles are inferred only when usage shows them.
 - There are no user accounts; anyone with a project link can open it. Do not upload private code to a public deployment.
 - Practice scores are kept in the browser.
+- Security tests are static and pattern-based: they can report false positives and miss real problems. Taint-lite follows values inside one function only, and the route-auth check cannot see authentication applied in another file.
 
 ## Roadmap
 
@@ -260,16 +307,17 @@ Secrets are never baked into the image: `.dockerignore` excludes `.env`, and all
 backend/app/
     main.py, config.py
     analyzer/        parser, functions, classes, oop, structures, algorithms, health, graph,
-                     entrypoints, symbols (name resolution), summary, runner
+                     entrypoints, symbols (name resolution), summary, files (file roles), runner
     analyzer/languages/  adapter registry, Python adapter, tree-sitter extractor, configs/ per language
+    analyzer/security/   one module per security test, the engine, redaction, Bandit cross-check
     llm_provider.py  Bedrock adapter        storage.py  local disk and S3 adapter
     speech.py        speech adapter (stub)   prompts.py  grounded prompt templates
     validator.py     citation and count checks
-    explain.py, practice.py, export.py, flow.py, ingest.py, projects.py
+    explain.py, practice.py, export.py, flow.py, ingest.py, projects.py, security_explain.py
     routes/          API routes
 backend/tests/       one test file per detector (fixtures with exact line ranges), validator, API
 frontend/src/        components, views, state, styles/tokens.css, api.ts
-sample_project/      the demo project (Python)
+sample_project/      the demo project (Python), with intentional security examples in admin.py
 samples/web-shop/    a JavaScript and TypeScript sample
 samples/task-board/  a Java sample
 samples/library-cpp/ a C++ sample with one C file

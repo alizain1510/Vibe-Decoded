@@ -177,10 +177,14 @@ def test_java_calls_imports_and_health(java):
                     for f in java["findings"] if f["kind"] == "health")
     assert issues == [
         ("duplicate_body", "Pricing.java", 15, 21),
-        ("empty_catch", "Inventory.java", 45, 46),
-        ("empty_catch", "ProductController.java", 30, 32),  # only a comment inside
-        ("hardcoded_secret", "Inventory.java", 6, 6),
         ("high_complexity", "Pricing.java", 23, 41),
+    ]  # secrets and empty catch blocks are reported by the Security tab now
+    moved = sorted((f["test_id"], f["file"].removeprefix(P), f["start_line"], f["end_line"]) for f in java["security"]["findings"]
+                   if f["test_id"] in ("hardcoded_secrets", "error_handling"))
+    assert moved == [
+        ("error_handling", "Inventory.java", 45, 46),
+        ("error_handling", "ProductController.java", 30, 32),  # only a comment inside
+        ("hardcoded_secrets", "Inventory.java", 6, 6),
     ]
 
 

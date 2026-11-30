@@ -137,7 +137,7 @@ def test_markdown_export_without_model(env):
     for heading in ("# library-manager", "## How it starts", "## Description for a report", "## Architecture",
                     "## Concepts", "## Line reference appendix"):
         assert heading in md
-    assert "library-manager has 6 Python files with 47 functions and 9 classes." in md
+    assert "library-manager has 7 Python files with 55 functions and 9 classes." in md
     assert "| `Library.add_book` | method | `library.py` | 19-32 |" in md
     assert "- self.history (`library.py` line 16): used as a stack" in md
     # Every line reference in the document points inside its file.
@@ -154,5 +154,5 @@ def test_export_sections_and_cheatsheet(env):
     assert client.get(f"/api/projects/{pid}/export", params={"sections": "bogus"}).status_code == 400
     sheet = client.get(f"/api/projects/{pid}/export", params={"format": "cheatsheet"}).text
     assert sheet.startswith("# library-manager: cheat sheet") and "## Key functions" in sheet
-    assert "1 high, 4 medium, and 7 low severity issues" in sheet
+    assert "0 high, 5 medium, and 16 low severity issues" in sheet
     assert client.get(f"/api/projects/{pid}/export", params={"format": "pdf"}).status_code == 422

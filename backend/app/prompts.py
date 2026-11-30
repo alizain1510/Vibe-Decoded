@@ -201,3 +201,102 @@ def build_explain_prompt(
         f"Cite only line numbers between {start} and {shown_end}. Reply with the JSON object only."
     )
     return SYSTEM, user
+
+
+FILE_PROMPT_VERSION = "file-purpose-v1"
+
+FILE_SYSTEM = """You explain what one source file does in a software project, for a student who has to explain it.
+
+Rules:
+1. Use ONLY the facts given. They come from static analysis and are exact. You are not shown the code.
+2. Never invent file names, class names, function names, libraries, counts, or line numbers. Mention only names that appear in the facts, and wrap every code or file name in backticks, for example `app.py` or `Library`.
+3. Cite a line number only if it appears in the facts, and only as "line N" or "lines N-M".
+4. If the purpose is unclear from the facts, say what the file clearly contains and that the rest is not certain.
+5. Reply with ONE JSON object and nothing else, in exactly this shape:
+{"purpose": "one sentence on what this file is for", "description": "2 or 3 sentences on its job in the project", "connections": "1 or 2 sentences on how it connects to the other files it depends on and is used by"}"""
+
+
+def build_file_prompt(info: dict[str, Any], project_name: str, level: str, language: str) -> tuple[str, str]:
+    """Facts for one file: its role and evidence, definitions with lines, and the names of linked files."""
+    def lines(start: int | None, end: int | None) -> list[int] | None:
+        return None if start is None else [start, end if end is not None else start]
+
+    facts = {
+        "project": project_name,
+        "file": info["path"],
+        "lines_in_file": info["lines"],
+        "role": info["role_label"],
+        "role_evidence": [
+            {k: v for k, v in (("evidence", e["text"]), ("lines", lines(e["start_line"], e["end_line"]))) if v is not None}
+            for e in info["evidence"]
+        ],
+        "counts": {
+            "classes": info["class_count"],
+            "standalone_functions": info["standalone_function_count"],
+            "methods": info["method_count"],
+        },
+        "classes": [{"name": c["name"], "lines": [c["start_line"], c["end_line"]]} for c in info["classes"][:25]],
+        "functions": [
+            {"name": f["name"], "kind": "method" if f["is_method"] else "function", "lines": [f["start_line"], f["end_line"]]}
+            for f in info["functions"][:40]
+        ],
+        "entry_points": [{"name": e["name"], "lines": [e["start_line"], e["end_line"]]} for e in info["entry_points"]],
+        "depends_on": [{"file": d["file"], "imported_at_lines": d["lines"]} for d in info["depends_on"]],
+        "used_by": [u["file"] for u in info["used_by"]],
+        "libraries": [lib["name"] for lib in info["libraries"]][:20],
+    }
+    user = (
+        f"Audience: {LEVELS[level]}\n"
+        f"{code_language(info.get('language'))}\n"
+        f"Language: {LANGUAGES[language]}\n\n"
+        f"Facts from static analysis (exact):\n{json.dumps(facts, ensure_ascii=False)}\n\n"
+        "Reply with the JSON object only."
+    )
+    return FILE_SYSTEM, user
+
+
+SECURITY_PROMPT_VERSION = "security-v1"
+
+SECURITY_SYSTEM = """You help a student understand and fix one finding from a static security check of their own code.
+
+Rules:
+1. Explain in plain language what the risk is in THIS code and why it matters here. Be concrete about the names in the code.
+2. Give a fix specific to this code. Keep it defensive: show the safe version. Never write attack payloads, exploit strings, or steps to abuse the weakness.
+3. Use ONLY the facts and the code shown. Cite line numbers only from the numbers at the start of each code line. Never invent line numbers, files, or names.
+4. Secret values in the code are masked with ********. Never guess or reconstruct them.
+5. The check is static and can be wrong. If the code shown suggests it may be a false positive, say so in gotchas.
+6. Reply with ONE JSON object and nothing else, in exactly this shape:
+{"summary": "2-4 sentences: what is risky here and why", "step_by_step": [{"text": "one concrete change", "lines": [start, end]}], "concepts_used": ["short name"], "gotchas": ["one sentence"], "fixed_code": "a short safe version of the flagged lines, or an empty string"}
+7. step_by_step has 1 to 5 changes, each citing the lines it changes. gotchas has at most 3 items."""
+
+
+def build_security_prompt(
+    finding: dict[str, Any], code_lines: list[str], first_line: int, level: str, language: str, code_language_id: str | None
+) -> tuple[str, str]:
+    """Facts for one security finding plus the (secret-masked) code around it, with real line numbers."""
+    facts = {
+        "test": finding["test_name"],
+        "finding": finding["title"],
+        "severity": finding["severity"],
+        "confidence": finding["confidence"],
+        "cwe": finding["cwe"],
+        "owasp": finding["owasp_category"],
+        "file": finding["file"],
+        "flagged_lines": [finding["start_line"], finding["end_line"]],
+        "what_the_check_found": finding["explanation"],
+        "why_it_matters": finding["why_it_matters"],
+        "general_fix": finding["fix"],
+        "also_flagged_by": finding.get("also_flagged_by", []),
+    }
+    if finding.get("flow"):
+        facts["data_flow"] = finding["flow"]
+    last = first_line + len(code_lines) - 1
+    user = (
+        f"Audience: {LEVELS[level]}\n"
+        f"{code_language(code_language_id)}\n"
+        f"Language: {LANGUAGES[language]}\n\n"
+        f"Facts from static analysis (exact):\n{json.dumps(facts, ensure_ascii=False)}\n\n"
+        f"Code of {finding['file']}, lines {first_line}-{last} (secrets masked):\n{number_lines(code_lines, first_line)}\n\n"
+        f"Cite only line numbers between {first_line} and {last}. Reply with the JSON object only."
+    )
+    return SECURITY_SYSTEM, user

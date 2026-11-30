@@ -49,13 +49,19 @@ function outline(findings: Finding[], file: string) {
   }));
 }
 
-export function ProjectTreePane() {
+type PaneProps = {
+  /** Wide layout only: collapse the pane to a rail. */
+  onHide?: () => void;
+};
+
+export function ProjectTreePane({ onHide }: PaneProps = {}) {
   const { summary, findings, activeFile, selectedId, openFile, select } = useWorkspace();
   const [open, setOpen] = useState(false);
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const files = summary?.files ?? [];
   const tree = useMemo(() => buildTree(files), [files]);
   const perFile = summary?.summary.per_file ?? {};
+  const fileInfo = summary?.file_info ?? {};
   const languageLabel = (id: string) => summary?.summary.languages?.[id]?.label ?? id;
   const activeOutline = useMemo(() => (activeFile ? outline(findings, activeFile) : []), [findings, activeFile]);
 
@@ -118,7 +124,15 @@ export function ProjectTreePane() {
             aria-current={isActive ? "true" : undefined}
             onClick={() => openFile(f.path)}
           >
-            <span className="tree__path">{name}</span>
+            <span className="tree__line">
+              <span className="tree__path">{name}</span>
+              {fileInfo[f.path] && (
+                <span className="tree__role">
+                  <span className="visually-hidden">, role: </span>
+                  {fileInfo[f.path].role_label}
+                </span>
+              )}
+            </span>
             <span className="tree__meta">{fileMeta(perFile[f.path], f.language ? languageLabel(f.language) : undefined)}</span>
           </button>
           {isActive && activeOutline.length > 0 && (
@@ -146,6 +160,11 @@ export function ProjectTreePane() {
           Project files
         </h2>
         <span className="tree__count">{files.length}</span>
+        {onHide && (
+          <button type="button" className="pane-control tree__hide" onClick={onHide} aria-label="Hide project files">
+            Hide
+          </button>
+        )}
         <button
           type="button"
           className="tree__toggle"

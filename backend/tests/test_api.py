@@ -47,9 +47,9 @@ def test_upload_analyze_and_query_sample(client):
     assert body["summary"]["totals"] == expected["summary"]["totals"]
 
     summary = client.get(f"/api/projects/{pid}/summary").json()
-    assert summary["summary"]["totals"]["functions"] == 47
+    assert summary["summary"]["totals"]["functions"] == 55
     assert summary["summary"]["totals"]["classes"] == 9
-    assert [f["path"] for f in summary["files"]] == ["app.py", "config.py", "library.py", "models.py", "search.py", "utils.py"]
+    assert [f["path"] for f in summary["files"]] == ["admin.py", "app.py", "config.py", "library.py", "models.py", "search.py", "utils.py"]
 
     classes = client.get(f"/api/projects/{pid}/findings", params={"kind": "class", "file": "models.py"}).json()
     assert [(c["name"], c["start_line"], c["end_line"]) for c in classes["findings"]] == [
@@ -170,4 +170,4 @@ def test_github_url_flow_without_network(client, monkeypatch):
     res = client.post("/api/projects", data={"url": "https://github.com/someone/library-manager"})
     assert res.status_code == 201, res.text
     assert res.json()["name"] == "library-manager"
-    assert res.json()["summary"]["totals"]["functions"] == 47
+    assert res.json()["summary"]["totals"]["functions"] == 55

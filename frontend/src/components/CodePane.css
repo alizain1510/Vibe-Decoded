@@ -3,16 +3,18 @@
   flex-direction: column;
   min-height: 0;
   background: var(--sheet);
+  container: codepane / inline-size;
 }
 
+/* The title is the open file's path, so it stays in the code font (14px semibold), not the reader's A-/A+ size. */
 .code-pane__path {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--font-mono);
-  font-size: var(--text-code);
-  font-weight: var(--weight-medium);
+  font-size: var(--text-pane-title);
+  font-weight: var(--weight-semibold);
   line-height: var(--leading-code);
 }
 
@@ -20,7 +22,13 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
+}
+
+.code-pane__view-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
 .code-pane__meta {
@@ -36,8 +44,16 @@
   display: none;
 }
 
-/* The viewer scrolls inside its own box, horizontally and vertically, never the page. */
+/* The file's purpose on top, then the viewer, which scrolls inside its own box, never the page. */
 .code-pane__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.code-pane__code {
   flex: 1;
   min-height: 0;
   overflow: hidden;
@@ -46,7 +62,45 @@
 @media (max-width: 767px) {
   .code-pane__body {
     flex: none;
+    overflow: visible;
+  }
+
+  .code-pane__code {
+    flex: none;
     height: 60vh;
     height: 60dvh;
+  }
+}
+
+/* A narrow code column drops the line count first, so the controls and the path keep their room. */
+@container codepane (max-width: 640px) {
+  .code-pane__meta {
+    display: none;
+  }
+}
+
+/* A very narrow code column: the path takes its own row and the controls wrap, rather than being cut off.
+   Only while the code is shown (the view controls exist); hidden code keeps a single 40px bar. */
+@container codepane (max-width: 560px) {
+  .code-pane__bar:has(.code-pane__view-controls) {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+    padding-top: var(--space-1);
+    padding-bottom: var(--space-1);
+  }
+
+  .code-pane__bar:has(.code-pane__view-controls) .code-pane__path {
+    flex-basis: 100%;
+  }
+
+  .code-pane__bar:has(.code-pane__view-controls) .code-pane__actions {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: var(--space-1);
+  }
+
+  .code-pane__view-controls {
+    flex-wrap: wrap;
   }
 }

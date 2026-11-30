@@ -1,0 +1,173 @@
+/* "What this file does", at the top of the Notes pane: a rule below it separates it from the
+   selected function or class. Prose in Newsreader, chips for references. */
+.file-purpose {
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+
+.file-purpose__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.file-purpose__title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-ui);
+}
+
+/* Which file this is about, since the notes sit apart from the code. */
+.file-purpose__file {
+  flex-basis: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+}
+
+.file-purpose__role {
+  color: var(--info);
+  font-weight: var(--weight-medium);
+}
+
+.file-purpose__toggle {
+  margin-left: auto;
+  min-height: 32px;
+  white-space: nowrap;
+}
+
+#purpose-body[hidden] {
+  display: none;
+}
+
+.file-purpose__sentence,
+.file-purpose__prose {
+  max-width: var(--measure-prose);
+  margin-top: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--text-17);
+  line-height: var(--leading-prose);
+}
+
+.file-purpose__note {
+  margin-top: var(--space-1);
+  color: var(--ink-soft);
+}
+
+/* Status in the heading row (writing, or AI unavailable), so the block keeps its height while the purpose loads. */
+.file-purpose__status {
+  margin-top: 0;
+}
+
+.file-purpose__status:empty {
+  display: none;
+}
+
+.file-purpose__note--fallback {
+  margin-top: 0;
+  padding-left: var(--space-3);
+  border-left: var(--rule-severity) solid var(--rule);
+}
+
+/* Depends on and Used by side by side when there is room; key items take a full row. */
+.file-purpose__links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-2);
+}
+
+.file-purpose__links > div {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.file-purpose__links > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.file-purpose__links dt {
+  flex: none;
+}
+
+.file-purpose__links dd {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.file-purpose__links dt {
+  color: var(--ink-soft);
+}
+
+.file-purpose__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  min-width: 0;
+  list-style: none;
+}
+
+.file-purpose__chips li {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.file-purpose__none {
+  color: var(--ink-soft);
+}
+
+.file-purpose__more {
+  margin-top: var(--space-2);
+}
+
+.file-purpose__more summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.file-purpose__more summary:hover {
+  color: var(--accent-hover);
+}
+
+.file-purpose__evidence {
+  list-style: none;
+}
+
+.file-purpose__evidence li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-1) 0;
+}
+
+@media (max-width: 767px) {
+  .file-purpose__links > div {
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+}
+
+/* Heading row: "Purpose", the role, and Hide purpose on one line; the file name and status below. */
+.file-purpose__toggle {
+  order: 1;
+}
+
+.file-purpose__file {
+  order: 2;
+}
+
+.file-purpose__status {
+  order: 3;
+  flex-basis: 100%;
+}

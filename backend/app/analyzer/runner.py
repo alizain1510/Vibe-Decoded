@@ -11,11 +11,14 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from app.analyzer.files import decode, describe_files
+from app.analyzer.security import run_security
 from app.analyzer.languages.base import FileRecord, LanguageResult
 from app.analyzer.languages.registry import SETUP_COMMAND, Registry, discover, get_registry, skip
 from app.analyzer.models import ParseError
 from app.analyzer.summary import build_summary
 
+MOVED_TO_SECURITY = {"hardcoded_secret", "empty_catch"}
 KIND_ORDER = {"function": 0, "class": 1, "entry_point": 2, "oop": 3, "structure": 4, "algorithm": 5, "health": 6}
 
 
@@ -65,6 +68,9 @@ def analyze_project(root: Path | str, registry: Registry | None = None) -> dict[
             libraries.append({**lib, "language": lib.get("language", r.language)})
         nodes.extend({**n, "language": n.get("language", r.language)} for n in r.graph_nodes)
         edges.extend(r.graph_edges)
+    # Secrets and swallowed errors are reported by the Security tab (tests 1 and 10), not Health, so the
+    # same lines are never listed twice. The detectors stay; their results are simply not Health findings.
+    findings = [f for f in findings if not (f.kind == "health" and f.details.get("concept") in MOVED_TO_SECURITY)]
     findings.sort(key=lambda f: (f.file, f.start_line, KIND_ORDER.get(f.kind, 9), f.name))
 
     summary = build_summary(_ProjectView(files, errors), findings, libraries)
@@ -72,7 +78,7 @@ def analyze_project(root: Path | str, registry: Registry | None = None) -> dict[
     summary["approximate_calls"] = any(r.language != "python" for r in results if r.files)
 
     skipped_dirs = sorted({*found.skipped_dirs, *(d for r in results for d in r.skipped_dirs)})
-    return {
+    result = {
         "root": root.name,
         "files": [{"path": f.path, "module": f.module, "lines": f.line_count, "language": f.language} for f in files],
         "parse_errors": [e.to_dict() for e in errors],
@@ -84,6 +90,16 @@ def analyze_project(root: Path | str, registry: Registry | None = None) -> dict[
         "external_libraries": libraries,
         "summary": summary,
     }
+    # Roles and links per file, from the findings above plus each file's own text (never run).
+    result["file_info"] = describe_files(result, lambda path: decode((root / path).read_bytes()))
+    # Static security tests over the same files plus config files (.env, Dockerfile, requirements, CI).
+    result["security"] = run_security(root, result)
+    checked = set(result["security"].get("config_files", []))
+    if checked:  # read by the security tests, so not "skipped"
+        kept = [f for f in result["skipped_files"] if f["path"] not in checked]
+        result["skipped_file_count"] -= len(result["skipped_files"]) - len(kept)
+        result["skipped_files"] = kept
+    return result
 
 
 def _language_summary(results: list[LanguageResult], findings: list) -> dict[str, dict[str, Any]]:

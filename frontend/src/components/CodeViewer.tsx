@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { EditorSelection, EditorState, RangeSet, RangeSetBuilder, StateEffect, StateField, type Extension } from "@codemirror/state";
+import { Compartment, EditorSelection, EditorState, RangeSet, RangeSetBuilder, StateEffect, StateField, type Extension } from "@codemirror/state";
 import { Decoration, EditorView, GutterMarker, gutterLineClass, highlightSpecialChars, lineNumbers } from "@codemirror/view";
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 import { languageFor } from "./codeLanguages";
@@ -86,8 +86,11 @@ const theme = EditorView.theme({
   },
 });
 
-function extensions(path: string, label: string): Extension[] {
+const wrapping = new Compartment();
+
+function extensions(path: string, label: string, wrap: boolean): Extension[] {
   return [
+    wrapping.of(wrap ? EditorView.lineWrapping : []),
     lineNumbers(),
     highlightSpecialChars(),
     EditorState.readOnly.of(true),
@@ -107,13 +110,19 @@ type Props = {
   path: string;
   text: string;
   mark: Mark | null;
+  /** Soft-wrap long lines (the code pane's "Wrap lines" toggle). */
+  wrap?: boolean;
+  /** Code font size in px; the size itself comes from the --text-code variable, this triggers a remeasure. */
+  fontSize?: number;
 };
 
 /** Read-only code viewer (language chosen by file extension). Line numbers come straight from the text, which is never reformatted. */
-export function CodeViewer({ path, text, mark }: Props) {
+export function CodeViewer({ path, text, mark, wrap = false, fontSize }: Props) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const fadeTimer = useRef<number | undefined>(undefined);
+  const wrapRef = useRef(wrap);
+  wrapRef.current = wrap;
 
   useEffect(() => {
     const v = new EditorView({ parent: host.current!, state: EditorState.create({ doc: "" }) });
@@ -126,7 +135,7 @@ export function CodeViewer({ path, text, mark }: Props) {
   }, []);
 
   useEffect(() => {
-    view.current?.setState(EditorState.create({ doc: text, extensions: extensions(path, `Code of ${path}`) }));
+    view.current?.setState(EditorState.create({ doc: text, extensions: extensions(path, `Code of ${path}`, wrapRef.current) }));
   }, [path, text]);
 
   useEffect(() => {
@@ -139,7 +148,10 @@ export function CodeViewer({ path, text, mark }: Props) {
     const { start, end } = clampRange(v.state, mark);
     const from = v.state.doc.line(start).from;
     const to = v.state.doc.line(end).to;
-    const visibleLines = v.scrollDOM.clientHeight / Math.max(v.defaultLineHeight, 1);
+    // A freshly created view has not measured itself yet and underestimates its line height,
+    // which would centre a range that does not fit and cut off its first lines. Use the CSS value.
+    const cssLineHeight = parseFloat(getComputedStyle(v.contentDOM).lineHeight) || 0;
+    const visibleLines = v.scrollDOM.clientHeight / Math.max(v.defaultLineHeight, cssLineHeight, 1);
     const fits = end - start + 1 <= visibleLines * 0.85;
     // Marks are whole lines, so show them from column 0: align the line start with a margin wider
     // than the content, which CodeMirror clamps to scrollLeft 0. The default ("nearest") would chase
@@ -158,6 +170,15 @@ export function CodeViewer({ path, text, mark }: Props) {
     window.clearTimeout(fadeTimer.current);
     fadeTimer.current = window.setTimeout(() => v.dom.classList.remove("vd-fresh"), 260);
   }, [mark, text]);
+
+  useEffect(() => {
+    view.current?.dispatch({ effects: wrapping.reconfigure(wrap ? EditorView.lineWrapping : []) });
+  }, [wrap]);
+
+  // A new font size changes every line's height: measure again so the gutter and scrolling stay right.
+  useEffect(() => {
+    view.current?.requestMeasure();
+  }, [fontSize]);
 
   return <div className="code-viewer" ref={host} />;
 }

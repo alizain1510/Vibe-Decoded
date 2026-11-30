@@ -1,10 +1,17 @@
+import os
 from pathlib import Path
 
 import pytest
 
 from app.analyzer.runner import analyze_project
 
+# Bandit is an optional cross-check that takes seconds per run; its own tests turn it back on.
+os.environ.setdefault("SECURITY_BANDIT", "0")
+
 FIXTURES = Path(__file__).parent / "fixtures"
+
+# Fixture projects are inputs to the analyzer, never test modules (file_roles has a test_*.py on purpose).
+collect_ignore_glob = ["fixtures/*"]
 BASIC = FIXTURES / "basic_project"
 
 

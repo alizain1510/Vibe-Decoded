@@ -87,7 +87,7 @@ def test_overview_endpoint_grounds_validates_and_caches(env):
     assert body["key_parts"][0]["lines"] == [53, 63] and body["key_parts"][0]["verified"]
     system, user = fake.calls[0]
     assert "Never invent file names" in system
-    assert '"functions": 47' in user and '"app.py"' in user and '"main_block"' in user
+    assert '"functions": 55' in user and '"app.py"' in user and '"main_block"' in user
     assert client.post(url, json={"node_id": "project"}).json()["cached"] is True
     assert len(fake.calls) == 1
 

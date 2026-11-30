@@ -1,0 +1,298 @@
+/* Security tab: a plain test table, then findings with text labels and a thicker left rule (never color alone). */
+.security__note {
+  max-width: var(--measure-prose);
+  padding-left: var(--space-3);
+  border-left: var(--rule-severity) solid var(--rule);
+  color: var(--ink);
+}
+
+.security__section {
+  margin-top: var(--space-6);
+}
+
+.security__heading {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-22);
+}
+
+.security__soft {
+  max-width: var(--measure-prose);
+  margin: var(--space-3) 0;
+  color: var(--ink-soft);
+}
+
+/* ---- tests table ---------------------------------------------------------------------------------------- */
+.sec-tests table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sec-tests th,
+.sec-tests td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--rule-width) solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sec-tests th:first-child,
+.sec-tests td:first-child {
+  padding-left: 0;
+}
+
+.sec-tests thead th {
+  color: var(--ink-soft);
+  font-weight: var(--weight-regular);
+  white-space: nowrap;
+}
+
+.sec-tests tbody th {
+  width: 26%;
+  font-weight: var(--weight-medium);
+}
+
+.sec-tests tbody tr[aria-current="true"] {
+  background: var(--page);
+}
+
+.sec-tests__pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.sec-tests__pick:hover {
+  color: var(--accent-hover);
+}
+
+.sec-tests__checks,
+.sec-tests__meta,
+.sec-tests__status {
+  display: block;
+}
+
+.sec-tests__meta {
+  margin-top: var(--space-1);
+  color: var(--ink-soft);
+}
+
+.sec-tests__result {
+  width: 22%;
+}
+
+.sec-tests tr[data-status="issues"] .sec-tests__status {
+  font-weight: var(--weight-medium);
+}
+
+/* ---- filters ---------------------------------------------------------------------------------------------- */
+.security__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-4);
+}
+
+.security__filters label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 12rem;
+  color: var(--ink-soft);
+}
+
+/* ---- findings -------------------------------------------------------------------------------------------- */
+.sec-finding {
+  padding: var(--space-4);
+  border-top: var(--rule-width) solid var(--rule);
+  border-left: var(--rule-severity) solid var(--rule);
+}
+
+.sec-finding:last-child {
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+
+.sec-finding[data-severity="critical"],
+.sec-finding[data-severity="high"] {
+  border-left-color: var(--danger);
+}
+
+.sec-finding[data-severity="medium"] {
+  border-left-color: var(--ink);
+}
+
+.sec-finding__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.sec-finding__labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  flex-basis: 100%;
+}
+
+.sec-finding__severity {
+  font-weight: var(--weight-medium);
+}
+
+.sec-finding[data-severity="critical"] .sec-finding__severity,
+.sec-finding[data-severity="high"] .sec-finding__severity {
+  color: var(--danger);
+}
+
+.sec-finding__confidence {
+  color: var(--ink-soft);
+}
+
+.sec-finding__title {
+  flex: 1 1 12rem;
+  margin: 0;
+  font-size: var(--text-17);
+  font-weight: var(--weight-medium);
+}
+
+.sec-finding__meta {
+  margin-top: var(--space-1);
+  color: var(--ink-soft);
+}
+
+.sec-finding__toggle {
+  min-height: 32px;
+  margin-top: var(--space-1);
+}
+
+.sec-finding__label {
+  margin-top: var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: var(--weight-medium);
+}
+
+.sec-finding__prose {
+  max-width: var(--measure-prose);
+  margin-top: var(--space-1);
+  font-family: var(--font-serif);
+  font-size: var(--text-17);
+  line-height: var(--leading-prose);
+}
+
+.sec-finding__text {
+  max-width: var(--measure-prose);
+  margin-top: var(--space-1);
+}
+
+.sec-finding__soft {
+  max-width: var(--measure-prose);
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+}
+
+.sec-finding__fallback {
+  margin-top: var(--space-2);
+  padding-left: var(--space-3);
+  border-left: var(--rule-severity) solid var(--rule);
+}
+
+/* Code: the flagged lines with their real numbers, and safe examples. Both scroll inside themselves. */
+.sec-finding__snippet,
+.sec-finding__code {
+  max-width: 100%;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  overflow-x: auto;
+  border: var(--rule-width) solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--page);
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--leading-code);
+}
+
+.sec-finding__line {
+  display: block;
+  white-space: pre;
+}
+
+.sec-finding__num {
+  display: inline-block;
+  margin-right: var(--space-3);
+  color: var(--ink-soft);
+  user-select: none;
+}
+
+.sec-finding__ai {
+  margin-top: var(--space-4);
+  padding-top: var(--space-2);
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+.sec-finding__steps,
+.sec-finding__gotchas {
+  max-width: var(--measure-prose);
+  margin-top: var(--space-2);
+  padding-left: var(--space-5);
+}
+
+.sec-finding__steps li,
+.sec-finding__gotchas li {
+  margin-top: var(--space-1);
+}
+
+.sec-finding__steps .ref-chip {
+  margin-left: var(--space-2);
+}
+
+/* Narrow: the test table becomes ruled blocks (name and result on top, what it checks below). */
+@container view (max-width: 559px) {
+  .sec-tests table,
+  .sec-tests thead,
+  .sec-tests tbody {
+    display: block;
+  }
+
+  .sec-tests thead {
+    display: none;
+  }
+
+  .sec-tests tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name result"
+      "checks checks";
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: var(--rule-width) solid var(--rule);
+  }
+
+  .sec-tests tbody th,
+  .sec-tests tbody td {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .sec-tests tbody th {
+    grid-area: name;
+  }
+
+  .sec-tests tbody td:nth-child(2) {
+    grid-area: checks;
+  }
+
+  .sec-tests__result {
+    grid-area: result;
+    text-align: right;
+  }
+
+  .sec-finding {
+    padding: var(--space-3);
+  }
+}

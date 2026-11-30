@@ -1,4 +1,4 @@
-"""LLM adapter: Amazon Bedrock Converse API through boto3.
+"""LLM adapter: Amazon Bedrock Converse API through boto3 (default), or Google Gemini (LLM_PROVIDER=gemini).
 
 This is the only module that talks to the model. Swapping the model or the service is a
 change here (or in config): callers only see `complete(system, user) -> LLMResult`.
@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import os
 import random
+import threading
 import time
 from dataclasses import dataclass, field
 from typing import Any, Callable, Protocol
@@ -180,6 +181,221 @@ def _response_text(response: dict[str, Any]) -> str | None:
     return text.strip() or None
 
 
+# ---- Google Gemini (alternative provider) ----------------------------------------------
+
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+GEMINI_RETRYABLE_STATUS = {429, 500, 502, 503, 504}
+
+
+class GeminiProvider:
+    """Gemini through its REST API (no extra package). Same contract as BedrockProvider:
+    `complete()` never raises and returns a typed unavailable result on any failure.
+
+    Several API keys can be given (GEMINI_API_KEYS). Requests use one key until it hits its rate
+    limit (HTTP 429) or is rejected (401/403); then the next key takes over at once. A rate-limited
+    key rests for `cooldown` seconds before it is tried again; a rejected key is skipped until restart.
+
+    Only the prompt is sent (analysis facts and, for explanations, code with secrets masked).
+    Keys travel in a header, never in the URL, and are never logged.
+    """
+
+    def __init__(
+        self,
+        model_id: str,
+        api_key: str | list[str] | tuple[str, ...],
+        max_tokens: int,
+        temperature: float,
+        max_attempts: int = 3,
+        base_delay: float = 0.8,
+        sleep: Callable[[float], None] = time.sleep,
+        opener: Callable[..., Any] | None = None,
+        timeout: float = 45.0,
+        cooldown: float = 60.0,
+        clock: Callable[[], float] = time.monotonic,
+    ):
+        self.model_id = model_id
+        keys = [api_key] if isinstance(api_key, str) else list(api_key)
+        self.api_keys = list(dict.fromkeys(k.strip() for k in keys if k and k.strip()))
+        self.max_tokens = max_tokens
+        self.temperature = temperature
+        self.max_attempts = max(1, max_attempts)
+        self.base_delay = base_delay
+        self._sleep = sleep
+        self._opener = opener
+        self.timeout = timeout
+        self.cooldown = cooldown
+        self._clock = clock
+        self._active = 0  # index of the key in use
+        self._resting_until: dict[int, float] = {}  # rate-limited keys
+        self._rejected: set[int] = set()  # keys the API refused (bad or revoked)
+        self._lock = threading.Lock()
+
+    @property
+    def api_key(self) -> str:
+        return self.api_keys[self._active] if self.api_keys else ""
+
+    def _request_body(self, system: str, user: str, max_tokens: int | None) -> dict[str, Any]:
+        generation: dict[str, Any] = {
+            "temperature": self.temperature,
+            "maxOutputTokens": min(max_tokens or self.max_tokens, self.max_tokens),
+        }
+        # Every app prompt asks for one JSON object; JSON mode makes Gemini return exactly that.
+        if "JSON" in system:
+            generation["responseMimeType"] = "application/json"
+        # Models "think" before answering and that counts against the output cap; these are short,
+        # grounded tasks, so thinking is kept to a minimum. Gemini 2.x Flash takes a token budget (0 turns
+        # it off); Gemini 3 and later reject that and take a level instead.
+        thinking = _thinking_config(self.model_id)
+        if thinking:
+            generation["thinkingConfig"] = thinking
+        return {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [{"role": "user", "parts": [{"text": user}]}],
+            "generationConfig": generation,
+        }
+
+    def _usable_keys(self) -> list[int]:
+        """Key indexes to try, starting with the one in use; resting and rejected keys are left out."""
+        now = self._clock()
+        with self._lock:
+            order = [(self._active + i) % len(self.api_keys) for i in range(len(self.api_keys))]
+            return [i for i in order if i not in self._rejected and self._resting_until.get(i, 0) <= now]
+
+    def _rest(self, index: int) -> None:
+        with self._lock:
+            self._resting_until[index] = self._clock() + self.cooldown
+
+    def _reject(self, index: int) -> None:
+        with self._lock:
+            self._rejected.add(index)
+
+    def _use(self, index: int) -> None:
+        with self._lock:
+            self._active = index
+            self._resting_until.pop(index, None)
+
+    def complete(self, system: str, user: str, max_tokens: int | None = None) -> LLMResult:
+        if not self.api_keys:
+            return LLMResult.unavailable("no_credentials", "No GEMINI_API_KEY is set.", self.model_id)
+        import json
+
+        body = json.dumps(self._request_body(system, user, max_tokens)).encode("utf-8")
+        keys = self._usable_keys()
+        if not keys:
+            reason = "access_denied" if len(self._rejected) == len(self.api_keys) else "throttled"
+            return LLMResult.unavailable(reason, "Every Gemini key is rate-limited or was refused.", self.model_id)
+        last = LLMResult.unavailable("model_error", None, self.model_id)
+        for index in keys:
+            result, status = self._call_with_key(index, body)
+            if result.ok:
+                self._use(index)
+                return result
+            last = result
+            if status == 429:
+                self._rest(index)  # over its limit: let the next key take over now
+                continue
+            if status in (401, 403):
+                self._reject(index)  # bad or revoked key: skip it from now on
+                continue
+            return result  # anything else (bad request, network, empty answer) is not about the key
+        if len(keys) > 1:
+            last.detail = f"All {len(keys)} Gemini keys failed; last: {last.detail}"
+        return last
+
+    def _call_with_key(self, index: int, body: bytes) -> tuple[LLMResult, int | None]:
+        """One key, with retries for temporary server and network errors. Returns (result, HTTP status)."""
+        import json
+        import urllib.error
+        import urllib.request
+        from urllib.parse import quote
+
+        url = GEMINI_URL.format(model=quote(self.model_id, safe=""))
+        open_url = self._opener or urllib.request.urlopen
+        key = self.api_keys[index]
+        last_reason, last_detail, last_status = "model_error", None, None
+        for attempt in range(1, self.max_attempts + 1):
+            request = urllib.request.Request(
+                url, data=body, method="POST",
+                headers={"Content-Type": "application/json", "x-goog-api-key": key, "User-Agent": "vibe-decoded"},
+            )
+            try:
+                with open_url(request, timeout=self.timeout) as response:
+                    data = json.loads(response.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                last_status = exc.code
+                last_detail = f"HTTP {exc.code}: {_gemini_error(exc)}"
+                if exc.code == 429:
+                    if len(self.api_keys) > 1:  # another key can answer right away
+                        return LLMResult.unavailable("throttled", last_detail, self.model_id, attempt), 429
+                    last_reason = "throttled"
+                elif exc.code in GEMINI_RETRYABLE_STATUS:
+                    last_reason = "model_error"
+                else:
+                    reason = "access_denied" if exc.code in (401, 403) else "model_error"
+                    return LLMResult.unavailable(reason, last_detail, self.model_id, attempt), exc.code
+                if attempt < self.max_attempts:
+                    self._sleep(self.base_delay * (2 ** (attempt - 1)) + random.uniform(0, 0.25))
+                    continue
+                return LLMResult.unavailable(last_reason, last_detail, self.model_id, attempt), last_status
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                last_reason, last_detail, last_status = "network", type(exc).__name__, None
+                if attempt < self.max_attempts:
+                    self._sleep(self.base_delay * (2 ** (attempt - 1)) + random.uniform(0, 0.25))
+                    continue
+                return LLMResult.unavailable(last_reason, last_detail, self.model_id, attempt), None
+            except ValueError:
+                return LLMResult.unavailable("model_error", "The response was not JSON.", self.model_id, attempt), None
+            text = _gemini_text(data)
+            if not text:
+                reason = (data.get("promptFeedback") or {}).get("blockReason") or _finish_reason(data) or "no text"
+                return LLMResult.unavailable("empty", f"The model returned no text ({reason}).", self.model_id, attempt), None
+            usage = data.get("usageMetadata") or {}
+            return LLMResult(
+                ok=True, text=text, model_id=self.model_id, attempts=attempt,
+                usage={"inputTokens": usage.get("promptTokenCount"), "outputTokens": usage.get("candidatesTokenCount")},
+            ), 200
+        return LLMResult.unavailable(last_reason, last_detail, self.model_id, self.max_attempts), last_status
+
+
+def _thinking_config(model_id: str) -> dict[str, Any] | None:
+    import re
+
+    m = re.match(r"gemini-(\d+)", model_id)
+    major = int(m.group(1)) if m else None
+    if major is not None and major >= 3:
+        return {"thinkingLevel": "low"}
+    if major == 2 and "flash" in model_id:
+        return {"thinkingBudget": 0}
+    return None
+
+
+def _gemini_text(data: dict[str, Any]) -> str | None:
+    try:
+        parts = data["candidates"][0]["content"]["parts"]
+    except (KeyError, IndexError, TypeError):
+        return None
+    text = "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
+    return text.strip() or None
+
+
+def _finish_reason(data: dict[str, Any]) -> str | None:
+    try:
+        return data["candidates"][0].get("finishReason")
+    except (KeyError, IndexError, TypeError, AttributeError):
+        return None
+
+
+def _gemini_error(exc: Any) -> str:
+    """Google's short error message (status and text), without echoing the request."""
+    try:
+        import json
+
+        err = json.loads(exc.read().decode("utf-8")).get("error", {})
+        return f"{err.get('status', '')} {err.get('message', '')}".strip()[:200]
+    except Exception:
+        return getattr(exc, "reason", "") or "error"
+
+
 # ---- factory ------------------------------------------------------------------------
 
 _override: LLMProvider | None = None
@@ -191,9 +407,16 @@ def get_llm() -> LLMProvider:
     if _override is not None:
         return _override
     if _default is None:
-        s = config.settings
-        _default = BedrockProvider(s.bedrock_model_id, s.aws_region, s.llm_max_tokens, s.llm_temperature)
+        _default = make_provider()
     return _default
+
+
+def make_provider() -> LLMProvider:
+    """The provider named by LLM_PROVIDER: "bedrock" (default) or "gemini"."""
+    s = config.settings
+    if s.llm_provider == "gemini":
+        return GeminiProvider(s.gemini_model, list(s.gemini_api_keys), s.llm_max_tokens, s.llm_temperature)
+    return BedrockProvider(s.bedrock_model_id, s.aws_region, s.llm_max_tokens, s.llm_temperature)
 
 
 def set_llm(provider: LLMProvider | None) -> None:
@@ -203,8 +426,10 @@ def set_llm(provider: LLMProvider | None) -> None:
 
 
 if __name__ == "__main__":
-    result = get_llm().complete("Reply with the single word: ready", "Are you there?", max_tokens=10)
+    llm = get_llm()
+    name = "Gemini" if isinstance(llm, GeminiProvider) else "Bedrock"
+    result = llm.complete("Reply with the single word: ready", "Are you there?", max_tokens=200)
     if result.ok:
-        print(f"Bedrock is reachable with {result.model_id}: {result.text!r}")
+        print(f"{name} is reachable with {result.model_id}: {result.text!r}")
     else:
-        print(f"Bedrock is unavailable ({result.reason}): {result.detail}")
+        print(f"{name} is unavailable ({result.reason}): {result.detail}")

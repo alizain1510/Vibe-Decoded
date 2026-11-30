@@ -186,10 +186,11 @@ def test_generic_health_checks(js_registry, tmp_path):
                     for f in result["findings"] if f["kind"] == "health")
     assert health == [
         ("duplicate_body", 50, 56, "medium"),
-        ("empty_catch", 26, 27, "medium"),
-        ("hardcoded_secret", 4, 4, "high"),
         ("high_complexity", 30, 40, "medium"),
-    ]
+    ]  # secrets and empty catch blocks are reported by the Security tab now
+    moved = sorted((f["test_id"], f["start_line"], f["end_line"]) for f in result["security"]["findings"]
+                   if f["test_id"] in ("hardcoded_secrets", "error_handling"))
+    assert moved == [("error_handling", 26, 27), ("hardcoded_secrets", 4, 4)]
     dup = next(f for f in result["findings"] if f["details"].get("concept") == "duplicate_body")
     assert (dup["details"]["related"][0]["name"], dup["details"]["related"][0]["start_line"]) == ("total", 42)
 

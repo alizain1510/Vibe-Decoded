@@ -1,0 +1,25 @@
+.pane-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-1) 0 var(--space-3);
+  background: var(--pane-bar);
+}
+
+/* The rail is narrower than the word, so the button is set vertically like the pane name. */
+.pane-rail__show {
+  min-width: 0;
+  padding: var(--space-2) 0;
+  width: 28px;
+  writing-mode: vertical-rl;
+}
+
+.pane-rail__name {
+  writing-mode: vertical-rl;
+  color: var(--ink);
+  font-size: var(--text-pane-title);
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}

@@ -7,3 +7,5 @@ radon==6.0.1
 boto3==1.44.13
 tree-sitter==0.27.0
 tree-sitter-language-pack==1.28.0
+# Optional: an independent cross-check for the Security tests (skipped when missing).
+bandit==1.9.4

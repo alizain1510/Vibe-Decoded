@@ -85,6 +85,40 @@ export type ClassDetails = {
 
 export type ProjectFile = { path: string; module: string | null; lines: number; language: string };
 
+export type FileRole = "entry_point" | "api" | "models" | "database" | "tests" | "ui" | "config" | "utilities" | "general" | "other";
+
+type Range = { start_line: number; end_line: number };
+
+/** Role, links, and the analysis-only purpose of one file (deterministic, from static analysis). */
+export type FileInfo = {
+  path: string;
+  language: string;
+  lines: number;
+  role: FileRole;
+  role_label: string;
+  evidence: { role: FileRole; text: string; start_line: number | null; end_line: number | null }[];
+  also_matches: { role: FileRole; role_label: string }[];
+  classes: ({ id: string; name: string; type_kind: string } & Range)[];
+  functions: ({ id: string; name: string; is_method: boolean } & Range)[];
+  class_count: number;
+  function_count: number;
+  method_count: number;
+  standalone_function_count: number;
+  key_items: ({ id: string; kind: Kind; name: string } & Range)[];
+  constants: string[];
+  depends_on: { file: string; lines: number[] }[];
+  used_by: { file: string; lines: number[] }[];
+  libraries: { name: string; stdlib: boolean }[];
+  entry_points: ({ id: string; name: string; concept: string } & Range)[];
+  purpose: string;
+};
+
+type FilePurposeBase = { path: string; level: Level; language: Language; role: FileRole; role_label: string; fallback_purpose: string; cached: boolean };
+
+export type FilePurpose =
+  | (FilePurposeBase & { status: "ok"; model_id: string; purpose: string; description: string; connections: string; removed_sentences: number })
+  | (FilePurposeBase & { status: "unavailable"; reason: string; message: string });
+
 export type Totals = Record<string, number>;
 
 export type Summary = {
@@ -98,6 +132,7 @@ export type Summary = {
     approximate_calls: boolean;
   };
   files: ProjectFile[];
+  file_info: Record<string, FileInfo>;
   parse_errors: { file: string; line: number | null; message: string }[];
   external_libraries: { name: string; stdlib: boolean; files: string[] }[];
   skipped_dirs: string[];
@@ -196,6 +231,74 @@ export type Explanation =
       dropped_citations: number;
     })
   | (ExplanationBase & { status: "unavailable"; reason: string; message: string });
+
+export type SecuritySeverity = "critical" | "high" | "medium" | "low" | "info";
+export type SecurityConfidence = "high" | "medium" | "low";
+
+export type SecurityTest = {
+  id: string;
+  name: string;
+  checks: string;
+  languages: string;
+  note: string | null;
+  status: "passed" | "issues" | "not_run";
+  issues: number;
+  reason: string | null;
+};
+
+export type SecurityFinding = {
+  id: string;
+  test_id: string;
+  test_name: string;
+  title: string;
+  severity: SecuritySeverity;
+  confidence: SecurityConfidence;
+  cwe: string;
+  owasp_category: string;
+  file: string;
+  start_line: number;
+  end_line: number;
+  snippet: string;
+  explanation: string;
+  why_it_matters: string;
+  fix: string;
+  safe_example: string;
+  also_flagged_by: string[];
+  flow?: { source_line: number; source: string; sink_line: number; sink: string };
+};
+
+export type SecurityReport = {
+  note: string;
+  tests: SecurityTest[];
+  findings: SecurityFinding[];
+  counts: Record<SecuritySeverity, number>;
+  bandit: { results: number; matched: number } | null;
+  config_files: string[];
+};
+
+type SecurityExplanationBase = {
+  finding_id: string;
+  level: Level;
+  language: Language;
+  start_line: number;
+  end_line: number;
+  cached: boolean;
+  fallback: { explanation: string; why_it_matters: string; fix: string; safe_example: string };
+};
+
+export type SecurityExplanation =
+  | (SecurityExplanationBase & {
+      status: "ok";
+      model_id: string;
+      summary: string;
+      summary_verified: boolean;
+      steps: ExplanationStep[];
+      gotchas: string[];
+      dropped_citations: number;
+      fixed_code: string;
+      shown_lines: [number, number];
+    })
+  | (SecurityExplanationBase & { status: "unavailable"; reason: string; message: string });
 
 export type ProjectOverview =
   | {
@@ -323,6 +426,24 @@ export const api = {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ node_id: "project", level, language }),
+    }),
+
+  /** What one file does, written by the AI from the file's facts and checked. Asked for when a file is opened. */
+  filePurpose: (id: string, path: string, level: Level = "beginner", language: Language = "en") =>
+    request<FilePurpose>(`/api/projects/${encodeURIComponent(id)}/file-purpose`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ path, level, language }),
+    }),
+
+  security: (id: string) => request<SecurityReport>(`/api/projects/${encodeURIComponent(id)}/security`),
+
+  /** A checked AI explanation and fix for one security finding; asked for when the finding is opened. */
+  explainFinding: (id: string, findingId: string, level: Level = "beginner", language: Language = "en") =>
+    request<SecurityExplanation>(`/api/projects/${encodeURIComponent(id)}/security/explain`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ finding_id: findingId, level, language }),
     }),
 
   explain: (id: string, nodeId: string, level: Level, language: Language) =>

@@ -1,0 +1,157 @@
+/* Header stays in view while the view scrolls. */
+.fn-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--sheet);
+}
+
+.fn-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.fn-table th,
+.fn-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--rule-width) solid var(--rule);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.fn-table th:first-child,
+.fn-table td:first-child {
+  padding-left: 0;
+}
+
+.fn-table thead th {
+  color: var(--ink-soft);
+  font-weight: var(--weight-regular);
+  white-space: nowrap;
+}
+
+.fn-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fn-table tbody th {
+  font-weight: var(--weight-regular);
+}
+
+.fn-table tbody tr[aria-current="true"] {
+  background: var(--page);
+}
+
+.fn-table__sort {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.fn-table__sort:hover {
+  color: var(--ink);
+}
+
+th[aria-sort] .fn-table__sort {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+.fn-table__name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+
+.fn-table__cx-label {
+  display: none;
+}
+
+.fn-table code {
+  color: var(--ink);
+}
+
+.fn-table__none {
+  color: var(--ink-soft);
+}
+
+.fn-table__more {
+  margin-top: var(--space-4);
+}
+
+/* Narrow screens: each row becomes a ruled block (name and complexity, chip, parameters). */
+@container view (max-width: 559px) {
+  .fn-table table,
+  .fn-table thead,
+  .fn-table tbody {
+    display: block;
+  }
+
+  .fn-table thead tr {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: var(--rule-width) solid var(--rule);
+  }
+
+  .fn-table thead th {
+    position: static;
+    padding: 0;
+    border: 0;
+  }
+
+  .fn-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name cx"
+      "chip chip"
+      "params params";
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: var(--rule-width) solid var(--rule);
+  }
+
+  .fn-table tbody th,
+  .fn-table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .fn-table tbody th {
+    grid-area: name;
+  }
+
+  .fn-table tbody td:nth-child(2) {
+    grid-area: chip;
+  }
+
+  .fn-table tbody td:nth-child(3) {
+    grid-area: params;
+  }
+
+  .fn-table tbody td.num {
+    grid-area: cx;
+    color: var(--ink-soft);
+  }
+
+  .fn-table__name {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .fn-table__cx-label {
+    display: inline;
+  }
+}

@@ -1,0 +1,127 @@
+.health__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.health__heading {
+  margin: 0 var(--space-2) 0 0;
+}
+
+.health__filters {
+  display: flex;
+  border: var(--rule-width) solid var(--rule);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+}
+
+.health__filter {
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  border: 0;
+  background: var(--sheet);
+  color: var(--ink);
+}
+
+.health__filters .health__filter + .health__filter {
+  border-left: var(--rule-width) solid var(--rule);
+}
+
+.health__filter[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--sheet);
+}
+
+.health__filter:focus-visible {
+  outline-offset: -3px;
+}
+
+.health__filter-count {
+  opacity: 0.8;
+}
+
+.health__file {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border: var(--rule-width) solid var(--rule);
+  border-radius: var(--radius-control);
+}
+
+.health__count {
+  margin: var(--space-3) 0;
+  color: var(--ink-soft);
+}
+
+/* Each issue: severity as a text label plus a thicker left rule (never color alone). */
+.issue {
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-4);
+  border-top: var(--rule-width) solid var(--rule);
+  border-left: var(--rule-severity) solid var(--rule);
+}
+
+.issue:last-child {
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+
+.issue[data-severity="high"] {
+  border-left-color: var(--danger);
+}
+
+.issue[data-severity="medium"] {
+  border-left-color: var(--ink);
+}
+
+.issue__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+}
+
+.issue__severity {
+  flex: none;
+  font-weight: var(--weight-medium);
+  color: var(--ink);
+}
+
+.issue[data-severity="high"] .issue__severity {
+  color: var(--danger);
+}
+
+.issue__title {
+  flex: 1 1 12rem;
+  margin: 0;
+  font-size: var(--text-22);
+}
+
+.issue__explanation {
+  max-width: var(--measure-prose);
+  margin-top: var(--space-2);
+  font-family: var(--font-serif);
+  font-size: var(--text-17);
+  line-height: var(--leading-prose);
+}
+
+.issue__fix {
+  max-width: var(--measure-prose);
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+}
+
+.issue__related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  color: var(--ink-soft);
+}
+
+.issue__related-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}

@@ -1,0 +1,8 @@
+{
+  "name": "web-shop",
+  "version": "0.1.0",
+  "description": "A small, deliberately messy JavaScript and TypeScript shop for trying Vibe Decoded.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.0", "react": "^18.3.0" }
+}

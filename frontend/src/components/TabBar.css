@@ -1,0 +1,48 @@
+.tab-bar {
+  border-bottom: var(--rule-width) solid var(--rule);
+  background: var(--sheet);
+}
+
+/* On narrow screens the row scrolls inside itself, never the page. */
+.tab-bar__list {
+  display: flex;
+  gap: var(--space-5);
+  height: var(--tabs-height);
+  padding: 0 var(--space-5);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tab-bar__list::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-bar__tab {
+  flex: none;
+  padding: 0 var(--space-1);
+  border: 0;
+  border-bottom: var(--tab-underline) solid transparent;
+  background: none;
+  color: var(--ink-soft);
+  font-size: var(--text-14);
+}
+
+.tab-bar__tab:hover {
+  color: var(--ink);
+}
+
+.tab-bar__tab[aria-selected="true"] {
+  border-bottom-color: var(--accent);
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+}
+
+.tab-bar__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (max-width: 767px) {
+  .tab-bar__list {
+    padding: 0 var(--space-4);
+  }
+}

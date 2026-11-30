@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed-variant":"#544600","secondary-fixed-dim":"#bbc8d5","on-secondary-fixed":"#101d26","on-surface-variant":"#3f4946","error":"#ba1a1a","on-secondary-fixed-variant":"#3c4853","surface-bright":"#f7f9ff","surface-container":"#e4effd","primary-fixed":"#a7f0e3","surface-container-lowest":"#ffffff","surface-container-low":"#ecf4ff","primary-container":"#1d6b61","surface-container-high":"#dee9f7","on-secondary":"#ffffff","background":"#f7f9ff","on-surface":"#121d26","on-primary-fixed":"#00201c","secondary-container":"#d4e1ee","on-primary":"#ffffff","on-background":"#121d26","surface":"#f7f9ff","tertiary":"#6e5d14","tertiary-fixed":"#f9e28c","tertiary-fixed-dim":"#dcc673","primary-fixed-dim":"#8cd4c7","on-error":"#ffffff","error-container":"#ffdad6","tertiary-container":"#bfab5b","surface-container-highest":"#d8e4f2","surface-tint":"#1b695f","on-primary-fixed-variant":"#005048","on-tertiary-fixed":"#221b00","primary":"#005249","secondary-fixed":"#d7e4f1","on-tertiary":"#ffffff","outline":"#6f7977","outline-variant":"#bec9c5","on-error-container":"#93000a","surface-dim":"#d0dbe9","inverse-on-surface":"#e7f2ff","on-tertiary-container":"#4c3f00","inverse-primary":"#8cd4c7","on-secondary-container":"#57646f","on-primary-container":"#a0e9dc","surface-variant":"#d8e4f2","secondary":"#53606b","inverse-surface":"#27323c"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2rem","space-xs":"0.25rem",margin:"1.5rem","space-md":"1rem","space-lg":"1.5rem",gutter:"1rem","space-sm":"0.5rem"},fontFamily:{"body-sm":["Newsreader"],"ui-label-lg":["IBM Plex Sans"],"body-md":["Newsreader"],"code-md":["JetBrains Mono"],"headline-lg-mobile":["Newsreader"],"headline-xl-mobile":["Newsreader"],"ui-label-sm":["IBM Plex Sans"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"ui-label-md":["IBM Plex Sans"],"headline-xl":["Newsreader"],"body-lg":["Newsreader"],"headline-md":["Newsreader"],"code-sm":["JetBrains Mono"]},fontSize:{"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"ui-label-lg":["15px",{lineHeight:"20px",fontWeight:"500"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"code-md":["13px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["24px",{lineHeight:"32px",fontWeight:"400"}],"headline-xl-mobile":["28px",{lineHeight:"36px",fontWeight:"400"}],"ui-label-sm":["11px",{lineHeight:"16px",fontWeight:"400"}],"headline-lg":["28px",{lineHeight:"36px",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"500"}],"ui-label-md":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",fontWeight:"500"}],"code-sm":["11px",{lineHeight:"16px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-ui-label-md text-ui-label-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-40 bg-surface-dim border-b border-outline-variant"><div class="h-12 w-full px-margin flex items-center justify-between border-b border-outline-variant"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">Vibe Decoded</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-sm py-space-xs rounded border border-outline-variant"><span class="font-ui-label-sm text-ui-label-sm text-secondary">Project:</span><span class="font-code-sm text-code-sm text-on-surface font-medium">library-manager</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm text-secondary font-code-sm text-code-sm"><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">6 files</span><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">24 functions</span><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">4 classes</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="h-10 w-full px-margin flex items-center justify-between bg-surface-container-lowest"><nav class="flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-primary-container text-on-surface font-medium"><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="overview" href="#">Overview</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="map" href="#">Map</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="concepts" href="#">Concepts</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="flow" href="#">Flow</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="health" href="#">Health</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="practice" href="#">Practice</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="export" href="#">Export</a></nav><div class="flex items-center gap-space-sm font-code-sm text-code-sm text-secondary"><span class="inline-block w-2 h-2 rounded-full bg-primary-container"></span><span>Analysis verified</span></div></div></header><main class="w-full pt-[88px] min-h-screen bg-surface"><div class="flex flex-col w-full">
+<div class="w-full px-margin py-space-sm bg-surface-container-low border-b border-outline-variant flex items-center justify-between" id="summary-strip">
+<div class="font-code-sm text-code-sm text-secondary" id="summary-text">
+      Files: 6 | Functions: 24 | Classes: 4 | Inheritance chains: 2 | Dictionaries: 7 | Entry points: 1
+    </div>
+<button class="rounded border border-outline-variant bg-surface-container-lowest px-space-sm py-space-xs font-ui-label-sm text-ui-label-sm text-on-surface hover:border-outline transition-colors" id="toggle-summary-btn" type="button">
+      Hide summary
+    </button>
+</div>
+<div class="flex w-full bg-surface-container-lowest">
+<aside class="w-[240px] shrink-0 border-r border-outline-variant bg-surface-container-lowest flex flex-col">
+<div class="px-space-md py-space-sm border-b border-outline-variant flex items-center justify-between">
+<span class="font-ui-label-md text-ui-label-md font-medium text-on-surface">Project files (6)</span>
+</div>
+<ul class="flex flex-col divide-y divide-outline-variant">
+<li>
+<button class="w-full text-left px-space-md py-space-sm hover:bg-surface-container-low flex items-center justify-between transition-colors" type="button">
+<span class="font-code-sm text-code-sm text-on-surface">app.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-secondary">4 funcs</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left px-space-md py-space-sm hover:bg-surface-container-low flex items-center justify-between transition-colors" type="button">
+<span class="font-code-sm text-code-sm text-on-surface">config.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-secondary">1 func</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left px-space-md py-space-sm bg-primary-fixed/30 border-l-2 border-primary-container flex items-center justify-between" type="button">
+<span class="font-code-sm text-code-sm text-on-surface font-medium">library.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-secondary">7 funcs</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left px-space-md py-space-sm hover:bg-surface-container-low flex items-center justify-between transition-colors" type="button">
+<span class="font-code-sm text-code-sm text-on-surface">models.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-secondary">5 funcs, 4 cls</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left px-space-md py-space-sm hover:bg-surface-container-low flex items-center justify-between transition-colors" type="button">
+<span class="font-code-sm text-code-sm text-on-surface">search.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-secondary">3 funcs</span>
+</button>
+</li>
+<li>
+<button class="w-full text-left px-space-md py-space-sm hover:bg-surface-container-low flex items-center justify-between transition-colors" type="button">
+<span class="font-code-sm text-code-sm text-on-surface">utils.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-secondary">4 funcs</span>
+</button>
+</li>
+</ul>
+</aside>
+<section class="flex-1 min-w-0 bg-surface-container-lowest flex flex-col">
+<div class="px-space-lg py-space-sm border-b border-outline-variant flex items-center gap-space-md">
+<label class="font-ui-label-md text-ui-label-md text-secondary" for="entry-select">Start from</label>
+<select class="rounded border border-outline-variant bg-surface-container-lowest px-space-sm py-space-xs font-code-sm text-code-sm text-on-surface focus:outline-none focus:border-primary-container" id="entry-select">
+<option value="main">main (app.py)</option>
+<option value="add_book">Library.add_book (library.py)</option>
+<option value="search">search_catalog (search.py)</option>
+</select>
+</div>
+<div class="relative flex flex-col divide-y divide-outline-variant">
+<div class="absolute left-[31px] top-6 bottom-6 w-px bg-outline-variant pointer-events-none"></div>
+<button class="step-row w-full text-left px-space-lg py-space-md hover:bg-surface-container-low flex items-start gap-space-md transition-colors" data-step="1" type="button">
+<span class="relative z-10 w-6 h-6 shrink-0 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center font-code-sm text-code-sm text-secondary">1</span>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-ui-label-lg text-ui-label-lg font-semibold text-on-surface">main</span>
+<span class="rounded border border-outline-variant bg-surface-container-lowest hover:bg-tertiary-fixed px-space-xs py-0.5 font-code-sm text-code-sm text-on-surface transition-colors">app.py 20-34</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">Starts the program and reads the user's command</p>
+</div>
+</button>
+<button class="step-row w-full text-left px-space-lg py-space-md bg-primary-fixed/20 flex items-start gap-space-md transition-colors" data-step="2" type="button">
+<span class="relative z-10 w-6 h-6 shrink-0 rounded-full bg-primary-container border border-primary-container flex items-center justify-center font-code-sm text-code-sm text-on-primary">2</span>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-ui-label-lg text-ui-label-lg font-semibold text-on-surface">Library.add_book</span>
+<span class="rounded border border-outline-variant bg-surface-container-lowest hover:bg-tertiary-fixed px-space-xs py-0.5 font-code-sm text-code-sm text-on-surface transition-colors">library.py 42-87</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">Adds a book to the catalog</p>
+</div>
+</button>
+<button class="step-row w-full text-left px-space-lg py-space-md hover:bg-surface-container-low flex items-start gap-space-md transition-colors" data-step="3" type="button">
+<span class="relative z-10 w-6 h-6 shrink-0 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center font-code-sm text-code-sm text-secondary">3</span>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-ui-label-lg text-ui-label-lg font-semibold text-on-surface">validate_isbn</span>
+<span class="rounded border border-outline-variant bg-surface-container-lowest hover:bg-tertiary-fixed px-space-xs py-0.5 font-code-sm text-code-sm text-on-surface transition-colors">utils.py 15-29</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">Checks that the ISBN is valid</p>
+</div>
+</button>
+<button class="step-row w-full text-left px-space-lg py-space-md hover:bg-surface-container-low flex items-start gap-space-md transition-colors" data-step="4" type="button">
+<span class="relative z-10 w-6 h-6 shrink-0 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center font-code-sm text-code-sm text-secondary">4</span>
+<div class="flex-1 min-w-0 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between gap-space-sm">
+<span class="font-ui-label-lg text-ui-label-lg font-semibold text-on-surface">save_catalog</span>
+<span class="rounded border border-outline-variant bg-surface-container-lowest hover:bg-tertiary-fixed px-space-xs py-0.5 font-code-sm text-code-sm text-on-surface transition-colors">library.py 120-138</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary">Writes the catalog to disk</p>
+</div>
+</button>
+</div>
+</section>
+<aside class="w-[360px] shrink-0 border-l border-outline-variant bg-surface-container-lowest flex flex-col">
+<div class="px-space-md py-space-sm border-b border-outline-variant flex items-center justify-between">
+<span class="font-code-sm text-code-sm font-medium text-on-surface" id="code-filename">library.py</span>
+<span class="rounded border border-outline-variant bg-surface-container-lowest hover:bg-tertiary-fixed px-space-xs py-0.5 font-code-sm text-code-sm text-on-surface transition-colors" id="code-chip">library.py 42-87</span>
+</div>
+<div class="flex-1 overflow-x-auto py-space-sm font-code-md text-code-md text-on-surface" id="code-viewer">
+<div class="flex">
+<span class="w-10 shrink-0 pr-space-sm text-right text-secondary border-r border-outline-variant select-none">42</span>
+<pre class="pl-space-sm pr-space-md">def add_book(self, title: str, author: str, isbn: str, copies: int = 1):</pre>
+</div>
+<div class="flex">
+<span class="w-10 shrink-0 pr-space-sm text-right text-secondary border-r border-outline-variant select-none">43</span>
+<pre class="pl-space-sm pr-space-md">    if not title or not author:</pre>
+</div>
+<div class="flex bg-tertiary-fixed">
+<span class="w-10 shrink-0 pr-space-sm text-right text-on-tertiary-fixed border-r border-outline-variant select-none">44</span>
+<pre class="pl-space-sm pr-space-md text-on-tertiary-fixed">        raise ValueError("Title and author are required")</pre>
+</div>
+<div class="flex bg-tertiary-fixed">
+<span class="w-10 shrink-0 pr-space-sm text-right text-on-tertiary-fixed border-r border-outline-variant select-none">45</span>
+<pre class="pl-space-sm pr-space-md text-on-tertiary-fixed">    if not validate_isbn(isbn):</pre>
+</div>
+<div class="flex bg-tertiary-fixed">
+<span class="w-10 shrink-0 pr-space-sm text-right text-on-tertiary-fixed border-r border-outline-variant select-none">46</span>
+<pre class="pl-space-sm pr-space-md text-on-tertiary-fixed">        raise ValueError(f"Invalid ISBN: {isbn}")</pre>
+</div>
+<div class="flex bg-tertiary-fixed">
+<span class="w-10 shrink-0 pr-space-sm text-right text-on-tertiary-fixed border-r border-outline-variant select-none">47</span>
+<pre class="pl-space-sm pr-space-md text-on-tertiary-fixed">    book = Book(title=title, author=author, isbn=isbn, copies=copies)</pre>
+</div>
+<div class="flex bg-tertiary-fixed">
+<span class="w-10 shrink-0 pr-space-sm text-right text-on-tertiary-fixed border-r border-outline-variant select-none">48</span>
+<pre class="pl-space-sm pr-space-md text-on-tertiary-fixed">    self.catalog[isbn] = book</pre>
+</div>
+<div class="flex">
+<span class="w-10 shrink-0 pr-space-sm text-right text-secondary border-r border-outline-variant select-none">49</span>
+<pre class="pl-space-sm pr-space-md">    self.save_catalog()</pre>
+</div>
+<div class="flex">
+<span class="w-10 shrink-0 pr-space-sm text-right text-secondary border-r border-outline-variant select-none">50</span>
+<pre class="pl-space-sm pr-space-md">    return book</pre>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<script>
+  (function () {
+    var toggleBtn = document.getElementById('toggle-summary-btn');
+    var summaryText = document.getElementById('summary-text');
+    var isHidden = false;
+    if (toggleBtn && summaryText) {
+      toggleBtn.addEventListener('click', function () {
+        isHidden = !isHidden;
+        summaryText.style.display = isHidden ? 'none' : 'block';
+        toggleBtn.textContent = isHidden ? 'Show summary' : 'Hide summary';
+      });
+    }
+
+    var stepRows = document.querySelectorAll('.step-row');
+    stepRows.forEach(function (row) {
+      row.addEventListener('click', function () {
+        stepRows.forEach(function (r) {
+          r.classList.remove('bg-primary-fixed/20');
+          r.classList.add('hover:bg-surface-container-low');
+          var badge = r.querySelector('span');
+          if (badge) {
+            badge.classList.remove('bg-primary-container', 'border-primary-container', 'text-on-primary');
+            badge.classList.add('bg-surface-container-lowest', 'border-outline-variant', 'text-secondary');
+          }
+        });
+        row.classList.add('bg-primary-fixed/20');
+        row.classList.remove('hover:bg-surface-container-low');
+        var activeBadge = row.querySelector('span');
+        if (activeBadge) {
+          activeBadge.classList.add('bg-primary-container', 'border-primary-container', 'text-on-primary');
+          activeBadge.classList.remove('bg-surface-container-lowest', 'border-outline-variant', 'text-secondary');
+        }
+      });
+    });
+  })();
+</script></main></body></html>

@@ -1,0 +1,26 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.env.example 
+
+# Stored project data (uploads and analysis results)
+backend/data/
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / frontend
+node_modules/
+frontend/dist/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

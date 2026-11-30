@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed-variant":"#544600","secondary-fixed-dim":"#bbc8d5","on-secondary-fixed":"#101d26","on-surface-variant":"#3f4946","error":"#ba1a1a","on-secondary-fixed-variant":"#3c4853","surface-bright":"#f7f9ff","surface-container":"#e4effd","primary-fixed":"#a7f0e3","surface-container-lowest":"#ffffff","surface-container-low":"#ecf4ff","primary-container":"#1d6b61","surface-container-high":"#dee9f7","on-secondary":"#ffffff","background":"#f7f9ff","on-surface":"#121d26","on-primary-fixed":"#00201c","secondary-container":"#d4e1ee","on-primary":"#ffffff","on-background":"#121d26","surface":"#f7f9ff","tertiary":"#6e5d14","tertiary-fixed":"#f9e28c","tertiary-fixed-dim":"#dcc673","primary-fixed-dim":"#8cd4c7","on-error":"#ffffff","error-container":"#ffdad6","tertiary-container":"#bfab5b","surface-container-highest":"#d8e4f2","surface-tint":"#1b695f","on-primary-fixed-variant":"#005048","on-tertiary-fixed":"#221b00","primary":"#005249","secondary-fixed":"#d7e4f1","on-tertiary":"#ffffff","outline":"#6f7977","outline-variant":"#bec9c5","on-error-container":"#93000a","surface-dim":"#d0dbe9","inverse-on-surface":"#e7f2ff","on-tertiary-container":"#4c3f00","inverse-primary":"#8cd4c7","on-secondary-container":"#57646f","on-primary-container":"#a0e9dc","surface-variant":"#d8e4f2","secondary":"#53606b","inverse-surface":"#27323c"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2rem","space-xs":"0.25rem",margin:"1.5rem","space-md":"1rem","space-lg":"1.5rem",gutter:"1rem","space-sm":"0.5rem"},fontFamily:{"body-sm":["Newsreader"],"ui-label-lg":["IBM Plex Sans"],"body-md":["Newsreader"],"code-md":["JetBrains Mono"],"headline-lg-mobile":["Newsreader"],"headline-xl-mobile":["Newsreader"],"ui-label-sm":["IBM Plex Sans"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"ui-label-md":["IBM Plex Sans"],"headline-xl":["Newsreader"],"body-lg":["Newsreader"],"headline-md":["Newsreader"],"code-sm":["JetBrains Mono"]},fontSize:{"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"ui-label-lg":["15px",{lineHeight:"20px",fontWeight:"500"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"code-md":["13px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["24px",{lineHeight:"32px",fontWeight:"400"}],"headline-xl-mobile":["28px",{lineHeight:"36px",fontWeight:"400"}],"ui-label-sm":["11px",{lineHeight:"16px",fontWeight:"400"}],"headline-lg":["28px",{lineHeight:"36px",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"500"}],"ui-label-md":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",fontWeight:"500"}],"code-sm":["11px",{lineHeight:"16px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-ui-label-md text-ui-label-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-40 bg-surface-dim border-b border-outline-variant"><div class="h-12 w-full px-margin flex items-center justify-between border-b border-outline-variant"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">Vibe Decoded</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-sm py-space-xs rounded border border-outline-variant"><span class="font-ui-label-sm text-ui-label-sm text-secondary">Project:</span><span class="font-code-sm text-code-sm text-on-surface font-medium">library-manager</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm text-secondary font-code-sm text-code-sm"><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">6 files</span><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">24 functions</span><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">4 classes</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="h-10 w-full px-margin flex items-center justify-between bg-surface-container-lowest"><nav class="flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-primary-container text-on-surface font-medium"><a aria-current="page" class="inline-flex items-center h-full px-space-xs transition-colors border-b-2 border-primary-container text-on-surface font-medium" data-path="overview" href="#">Overview</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="map" href="#">Map</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="concepts" href="#">Concepts</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="flow" href="#">Flow</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="health" href="#">Health</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="practice" href="#">Practice</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="export" href="#">Export</a></nav><div class="flex items-center gap-space-sm font-code-sm text-code-sm text-secondary"><span class="inline-block w-2 h-2 rounded-full bg-primary-container"></span><span>Analysis verified</span></div></div></header><main class="w-full pt-[88px] min-h-screen bg-surface"><div class="flex flex-col w-full bg-[#EDF0F2] text-[#18232D]">
+<!-- Collapsible Totals Summary Strip -->
+<section class="w-full bg-[#FFFFFF] border-b border-[#D0D7DD]">
+<div class="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-between">
+<table class="border-collapse font-ui-label-sm text-ui-label-sm text-[#5A6772]">
+<tbody>
+<tr class="divide-x divide-[#D0D7DD]">
+<td class="pr-4 py-0.5">
+<span class="text-[#5A6772]">Files:</span>
+<span class="font-code-sm text-code-sm text-[#18232D] ml-1 font-medium">6</span>
+</td>
+<td class="px-4 py-0.5">
+<span class="text-[#5A6772]">Functions:</span>
+<span class="font-code-sm text-code-sm text-[#18232D] ml-1 font-medium">24</span>
+</td>
+<td class="px-4 py-0.5">
+<span class="text-[#5A6772]">Classes:</span>
+<span class="font-code-sm text-code-sm text-[#18232D] ml-1 font-medium">4</span>
+</td>
+<td class="px-4 py-0.5">
+<span class="text-[#5A6772]">Inheritance chains:</span>
+<span class="font-code-sm text-code-sm text-[#18232D] ml-1 font-medium">2</span>
+</td>
+<td class="px-4 py-0.5">
+<span class="text-[#5A6772]">Dictionaries:</span>
+<span class="font-code-sm text-code-sm text-[#18232D] ml-1 font-medium">7</span>
+</td>
+<td class="pl-4 py-0.5">
+<span class="text-[#5A6772]">Entry points:</span>
+<span class="font-code-sm text-code-sm text-[#18232D] ml-1 font-medium">1</span>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="flex items-center gap-3">
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">Static symbol index complete</span>
+<button class="text-[#5A6772] hover:text-[#18232D] text-xs font-ui-label-sm px-2 py-0.5 border border-[#D0D7DD] rounded-[4px] bg-[#FFFFFF] transition-colors" type="button">Collapse</button>
+</div>
+</div>
+</section>
+<!-- Three-Pane Main Layout -->
+<div class="w-full max-w-[1440px] mx-auto flex flex-row items-stretch min-h-[calc(100vh-130px)]">
+<!-- LEFT PANE: Project Files (240px) -->
+<aside class="w-[240px] flex-shrink-0 bg-[#FFFFFF] border-r border-[#D0D7DD] flex flex-col">
+<div class="h-10 px-4 flex items-center justify-between border-b border-[#D0D7DD] bg-[#FFFFFF]">
+<span class="font-ui-label-md text-ui-label-md text-[#5A6772]">Project files</span>
+<span class="font-code-sm text-code-sm text-[#5A6772]">6 total</span>
+</div>
+<nav class="flex flex-col w-full py-1">
+<!-- File: app.py -->
+<a class="px-4 py-2.5 flex items-center justify-between hover:bg-[#F7F9FA] transition-colors border-l-[3px] border-transparent" href="#">
+<span class="font-code-md text-code-md text-[#18232D]">app.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">4 funcs</span>
+</a>
+<!-- File: config.py -->
+<a class="px-4 py-2.5 flex items-center justify-between hover:bg-[#F7F9FA] transition-colors border-l-[3px] border-transparent" href="#">
+<span class="font-code-md text-code-md text-[#18232D]">config.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">1 func</span>
+</a>
+<!-- File: library.py (SELECTED) -->
+<a class="px-4 py-2.5 flex items-center justify-between bg-[#EBF4F3] border-l-[3px] border-[#1D6B61]" href="#">
+<span class="font-code-md text-code-md text-[#18232D] font-medium">library.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#1D6B61] font-medium">7 funcs</span>
+</a>
+<!-- File: models.py -->
+<a class="px-4 py-2.5 flex items-center justify-between hover:bg-[#F7F9FA] transition-colors border-l-[3px] border-transparent" href="#">
+<span class="font-code-md text-code-md text-[#18232D]">models.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">5 funcs, 4 classes</span>
+</a>
+<!-- File: search.py -->
+<a class="px-4 py-2.5 flex items-center justify-between hover:bg-[#F7F9FA] transition-colors border-l-[3px] border-transparent" href="#">
+<span class="font-code-md text-code-md text-[#18232D]">search.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">3 funcs</span>
+</a>
+<!-- File: utils.py -->
+<a class="px-4 py-2.5 flex items-center justify-between hover:bg-[#F7F9FA] transition-colors border-l-[3px] border-transparent" href="#">
+<span class="font-code-md text-code-md text-[#18232D]">utils.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">4 funcs</span>
+</a>
+</nav>
+<div class="mt-auto p-4 border-t border-[#D0D7DD]">
+<div class="text-[#5A6772] font-ui-label-sm text-ui-label-sm space-y-1">
+<div>Repository: local-git</div>
+<div>Encoding: UTF-8 (LF)</div>
+<div>Syntax: Python 3.11</div>
+</div>
+</div>
+</aside>
+<!-- CENTER PANE: Code Viewer (Fluid) -->
+<main class="flex-1 bg-[#FFFFFF] flex flex-col min-w-0">
+<!-- File Path Bar -->
+<div class="h-10 px-4 flex items-center justify-between border-b border-[#D0D7DD] bg-[#FFFFFF]">
+<div class="flex items-center gap-2">
+<span class="font-code-md text-code-md text-[#18232D] font-medium">library.py</span>
+<span class="text-[#5A6772] font-ui-label-sm text-ui-label-sm">Lines 42-70 of 148</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="border border-[#D0D7DD] rounded-[4px] px-2 py-0.5 font-code-sm text-code-sm text-[#18232D] bg-[#FFFFFF]">Class Library</span>
+<span class="border border-[#D0D7DD] rounded-[4px] px-2 py-0.5 font-code-sm text-code-sm text-[#18232D] bg-[#FFFFFF]">def add_book</span>
+</div>
+</div>
+<!-- Code Buffer -->
+<div class="w-full overflow-x-auto select-text font-code-md text-code-md leading-[1.6]">
+<div class="inline-block min-w-full">
+<!-- Line 42 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">42</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">    <span class="text-[#1D6B61] font-medium">def</span> <span class="text-[#18232D] font-medium">add_book</span>(<span class="text-[#5A6772]">self</span>, title: <span class="text-[#1D6B61]">str</span>, author: <span class="text-[#1D6B61]">str</span>, isbn: <span class="text-[#1D6B61]">str</span>, copies: <span class="text-[#1D6B61]">int</span> = <span class="text-[#18232D]">1</span>) -&gt; <span class="text-[#1D6B61]">dict</span>:</pre>
+</div>
+<!-- Line 43 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">43</span>
+<pre class="px-4 py-0.5 text-[#5A6772] whitespace-pre font-code-md">        <span class="italic font-body-sm text-body-sm text-[#5A6772]">"""Register a book in the catalog with validation."""</span></pre>
+</div>
+<!-- Line 44 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">44</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">        <span class="text-[#1D6B61] font-medium">if not</span> validate_isbn(isbn):</pre>
+</div>
+<!-- Line 45 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">45</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">            <span class="text-[#B42318] font-medium">raise</span> <span class="text-[#B42318]">ValueError</span>(<span class="text-[#5A6772]">f"Invalid ISBN: {isbn}"</span>)</pre>
+</div>
+<!-- Line 46 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">46</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md"></pre>
+</div>
+<!-- Line 47 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">47</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">        normalized_isbn = isbn.replace(<span class="text-[#5A6772]">"-"</span>, <span class="text-[#5A6772]">""</span>).strip()</pre>
+</div>
+<!-- Line 48 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">48</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md"></pre>
+</div>
+<!-- Line 49 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">49</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">        <span class="text-[#1D6B61] font-medium">if</span> normalized_isbn <span class="text-[#1D6B61] font-medium">in</span> <span class="text-[#5A6772]">self</span>.books:</pre>
+</div>
+<!-- Line 50 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">50</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">            <span class="text-[#5A6772]">self</span>.books[normalized_isbn][<span class="text-[#5A6772]">"copies"</span>] += copies</pre>
+</div>
+<!-- Line 51 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">51</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">            <span class="text-[#5A6772]">self</span>.save_catalog()</pre>
+</div>
+<!-- Line 52 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">52</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">            <span class="text-[#1D6B61] font-medium">return</span> <span class="text-[#5A6772]">self</span>.books[normalized_isbn]</pre>
+</div>
+<!-- Line 53 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">53</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md"></pre>
+</div>
+<!-- Line 54 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">54</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">        <span class="text-[#1D6B61] font-medium">try</span>:</pre>
+</div>
+<!-- HIGHLIGHTED CODE SECTION: Lines 55-61 in Marker Yellow (#F7E08A) -->
+<!-- Line 55 -->
+<div class="flex flex-row bg-[#F7E08A]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#18232D] font-semibold border-r border-[#D0D7DD] select-none flex-shrink-0">55</span>
+<pre class="px-4 py-0.5 text-[#18232D] font-medium whitespace-pre font-code-md">            record = {</pre>
+</div>
+<!-- Line 56 -->
+<div class="flex flex-row bg-[#F7E08A]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#18232D] font-semibold border-r border-[#D0D7DD] select-none flex-shrink-0">56</span>
+<pre class="px-4 py-0.5 text-[#18232D] font-medium whitespace-pre font-code-md">                <span class="text-[#18232D]">"title"</span>: title.strip(),</pre>
+</div>
+<!-- Line 57 -->
+<div class="flex flex-row bg-[#F7E08A]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#18232D] font-semibold border-r border-[#D0D7DD] select-none flex-shrink-0">57</span>
+<pre class="px-4 py-0.5 text-[#18232D] font-medium whitespace-pre font-code-md">                <span class="text-[#18232D]">"author"</span>: author.strip(),</pre>
+</div>
+<!-- Line 58 -->
+<div class="flex flex-row bg-[#F7E08A]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#18232D] font-semibold border-r border-[#D0D7DD] select-none flex-shrink-0">58</span>
+<pre class="px-4 py-0.5 text-[#18232D] font-medium whitespace-pre font-code-md">                <span class="text-[#18232D]">"isbn"</span>: normalized_isbn,</pre>
+</div>
+<!-- Line 59 -->
+<div class="flex flex-row bg-[#F7E08A]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#18232D] font-semibold border-r border-[#D0D7DD] select-none flex-shrink-0">59</span>
+<pre class="px-4 py-0.5 text-[#18232D] font-medium whitespace-pre font-code-md">                <span class="text-[#18232D]">"copies"</span>: <span class="text-[#1D6B61]">int</span>(copies),</pre>
+</div>
+<!-- Line 60 -->
+<div class="flex flex-row bg-[#F7E08A]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#18232D] font-semibold border-r border-[#D0D7DD] select-none flex-shrink-0">60</span>
+<pre class="px-4 py-0.5 text-[#18232D] font-medium whitespace-pre font-code-md">                <span class="text-[#18232D]">"added_at"</span>: <span class="text-[#5A6772]">self</span>._timestamp()</pre>
+</div>
+<!-- Line 61 -->
+<div class="flex flex-row bg-[#F7E08A]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#18232D] font-semibold border-r border-[#D0D7DD] select-none flex-shrink-0">61</span>
+<pre class="px-4 py-0.5 text-[#18232D] font-medium whitespace-pre font-code-md">            }</pre>
+</div>
+<!-- Line 62 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">62</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">            <span class="text-[#5A6772]">self</span>.books[normalized_isbn] = record</pre>
+</div>
+<!-- Line 63 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">63</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">            <span class="text-[#5A6772]">self</span>.catalog_index[title.lower()] = normalized_isbn</pre>
+</div>
+<!-- Line 64 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">64</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">            <span class="text-[#5A6772]">self</span>.save_catalog()</pre>
+</div>
+<!-- Line 65 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">65</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">        <span class="text-[#1D6B61] font-medium">except</span> (<span class="text-[#B42318]">TypeError</span>, <span class="text-[#B42318]">ValueError</span>) <span class="text-[#1D6B61] font-medium">as</span> err:</pre>
+</div>
+<!-- Line 66 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">66</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">            <span class="text-[#5A6772]">self</span>.logger.error(<span class="text-[#5A6772]">f"Catalog insertion failed for {isbn}: {err}"</span>)</pre>
+</div>
+<!-- Line 67 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">67</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">            <span class="text-[#B42318] font-medium">raise</span></pre>
+</div>
+<!-- Line 68 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">68</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md"></pre>
+</div>
+<!-- Line 69 -->
+<div class="flex flex-row hover:bg-[#F7F9FA]">
+<span class="w-14 px-3 py-0.5 text-right font-code-md text-code-md text-[#8C9BA5] border-r border-[#E2E8F0] select-none flex-shrink-0">69</span>
+<pre class="px-4 py-0.5 text-[#18232D] whitespace-pre font-code-md">        <span class="text-[#1D6B61] font-medium">return</span> record</pre>
+</div>
+</div>
+</div>
+</main>
+<!-- RIGHT PANE: Method Notes & Critical Explanation (360px) -->
+<aside class="w-[360px] flex-shrink-0 bg-[#FFFFFF] border-l border-[#D0D7DD] flex flex-col">
+<!-- Title Bar -->
+<div class="px-5 py-4 border-b border-[#D0D7DD]">
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772] block">Method inspector</span>
+<h1 class="font-headline-lg text-headline-lg text-[#18232D] font-normal mt-0.5">add_book</h1>
+</div>
+<!-- Facts List -->
+<div class="divide-y divide-[#D0D7DD] border-b border-[#D0D7DD] font-ui-label-sm text-ui-label-sm">
+<div class="px-5 py-2.5 flex items-center justify-between">
+<span class="text-[#5A6772]">Class</span>
+<span class="font-code-sm text-code-sm text-[#18232D] font-medium">Library</span>
+</div>
+<div class="px-5 py-2.5 flex items-center justify-between">
+<span class="text-[#5A6772]">Lines</span>
+<button class="border border-[#D0D7DD] bg-[#FFFFFF] hover:bg-[#F7E08A] rounded-[4px] px-2 py-0.5 font-code-sm text-code-sm text-[#18232D] transition-colors cursor-pointer" type="button">
+            library.py 42-87
+          </button>
+</div>
+<div class="px-5 py-2.5 flex flex-col gap-1">
+<span class="text-[#5A6772]">Parameters</span>
+<span class="font-code-sm text-code-sm text-[#18232D]">title, author, isbn, copies</span>
+</div>
+<div class="px-5 py-2.5 flex flex-col gap-1.5">
+<span class="text-[#5A6772]">Calls</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="border border-[#D0D7DD] bg-[#FFFFFF] hover:bg-[#F7E08A] rounded-[4px] px-2 py-0.5 font-code-sm text-code-sm text-[#18232D] transition-colors cursor-pointer text-left" type="button">
+              validate_isbn utils.py 15-29
+            </button>
+<button class="border border-[#D0D7DD] bg-[#FFFFFF] hover:bg-[#F7E08A] rounded-[4px] px-2 py-0.5 font-code-sm text-code-sm text-[#18232D] transition-colors cursor-pointer text-left" type="button">
+              save_catalog library.py 120-138
+            </button>
+</div>
+</div>
+<div class="px-5 py-2.5 flex items-center justify-between">
+<span class="text-[#5A6772]">Called by</span>
+<button class="border border-[#D0D7DD] bg-[#FFFFFF] hover:bg-[#F7E08A] rounded-[4px] px-2 py-0.5 font-code-sm text-code-sm text-[#18232D] transition-colors cursor-pointer" type="button">
+            main app.py 20-34
+          </button>
+</div>
+</div>
+<!-- Action & Selector Row -->
+<div class="p-5 border-b border-[#D0D7DD] space-y-3">
+<button class="w-full bg-[#1D6B61] text-[#FFFFFF] font-ui-label-md text-ui-label-md px-3 py-2 rounded-[4px] border border-[#1D6B61] hover:bg-[#005249] transition-colors" type="button">
+          Explain this function
+        </button>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block font-ui-label-sm text-ui-label-sm text-[#5A6772] mb-1">Target depth</label>
+<select class="w-full border border-[#D0D7DD] rounded-[4px] bg-[#FFFFFF] px-2 py-1 font-ui-label-md text-ui-label-md text-[#18232D] focus:outline-none focus:border-[#1D6B61]">
+<option selected="">Beginner</option>
+<option>Intermediate</option>
+<option>Architect</option>
+</select>
+</div>
+<div>
+<label class="block font-ui-label-sm text-ui-label-sm text-[#5A6772] mb-1">Output language</label>
+<select class="w-full border border-[#D0D7DD] rounded-[4px] bg-[#FFFFFF] px-2 py-1 font-ui-label-md text-ui-label-md text-[#18232D] focus:outline-none focus:border-[#1D6B61]">
+<option selected="">English</option>
+<option>Spanish</option>
+<option>German</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Explanation Prose Section -->
+<div class="p-5 flex-1 overflow-y-auto">
+<h2 class="font-ui-label-md text-ui-label-md text-[#5A6772] mb-3">Explanation</h2>
+<div class="space-y-4">
+<p class="font-body-md text-body-md text-[#18232D] leading-[1.65]">
+            This method adds a new book to the catalog. It first checks the ISBN (
+            <button class="inline-block border border-[#D0D7DD] bg-[#FFFFFF] hover:bg-[#F7E08A] rounded-[4px] px-1.5 py-0.5 font-code-sm text-code-sm text-[#18232D] transition-colors cursor-pointer align-baseline" type="button">library.py 44-48</button>
+            ), then stores the book in a dictionary keyed by ISBN so lookups are instant (
+            <button class="inline-block border border-[#D0D7DD] bg-[#F7E08A] rounded-[4px] px-1.5 py-0.5 font-code-sm text-code-sm text-[#18232D] font-medium align-baseline" type="button">library.py 55-61</button>
+            ).
+          </p>
+<p class="font-body-md text-body-md text-[#18232D] leading-[1.65]">
+            If the ISBN is already present, the copy count is updated without creating a duplicate record (
+            <button class="inline-block border border-[#D0D7DD] bg-[#FFFFFF] hover:bg-[#F7E08A] rounded-[4px] px-1.5 py-0.5 font-code-sm text-code-sm text-[#18232D] transition-colors cursor-pointer align-baseline" type="button">library.py 49-52</button>
+            ). All mutations persist immediately via the storage layer.
+          </p>
+</div>
+<div class="mt-6 pt-4 border-t border-[#D0D7DD]">
+<div class="font-ui-label-sm text-ui-label-sm text-[#5A6772] space-y-1">
+<div>Complexity: O(1) average lookup</div>
+<div>Side effects: write catalog to disk</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div></main></body></html>

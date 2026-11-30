@@ -1,0 +1,45 @@
+.code-viewer {
+  height: 100%;
+  min-height: 0;
+}
+
+.code-viewer .cm-editor {
+  height: 100%;
+}
+
+/* Visible focus the moment the code receives keyboard focus (CodeMirror's own class arrives a frame later). */
+.code-viewer .cm-editor:focus-within {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+/* Marked range: the highlighter pen. Full-width band with crisp edges. */
+.code-viewer .cm-marked {
+  background-color: var(--marker-60);
+}
+
+.code-viewer .cm-marked-gutter {
+  background-color: var(--marker-60);
+  color: var(--ink);
+  font-weight: var(--weight-semibold);
+}
+
+.code-viewer .vd-fresh .cm-marked,
+.code-viewer .vd-fresh .cm-marked-gutter,
+.code-viewer .vd-fresh.cm-editor .cm-marked,
+.code-viewer .vd-fresh.cm-editor .cm-marked-gutter {
+  animation: vd-marker-in var(--motion-marker) var(--motion-ease);
+}
+
+@keyframes vd-marker-in {
+  from {
+    background-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-viewer .cm-marked,
+  .code-viewer .cm-marked-gutter {
+    animation: none !important;
+  }
+}

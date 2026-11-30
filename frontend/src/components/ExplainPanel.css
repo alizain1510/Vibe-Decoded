@@ -1,0 +1,112 @@
+.explain {
+  margin-top: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+
+.explain__button {
+  width: 100%;
+}
+
+.explain__options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.explain__options label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--ink-soft);
+}
+
+.explain__options select {
+  width: 100%;
+  color: var(--ink);
+}
+
+.explain__status,
+.explain__unavailable {
+  margin-top: var(--space-4);
+  color: var(--ink-soft);
+}
+
+.explain__unavailable {
+  padding-left: var(--space-3);
+  border-left: var(--rule-severity) solid var(--rule);
+  color: var(--ink);
+}
+
+.explain__error {
+  margin-top: var(--space-4);
+  padding-left: var(--space-3);
+  border-left: var(--rule-severity) solid var(--danger);
+  color: var(--danger);
+}
+
+.explain__body {
+  margin-top: var(--space-5);
+}
+
+.explain__heading,
+.explain__subheading {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: var(--weight-regular);
+}
+
+.explain__subheading {
+  margin-top: var(--space-4);
+}
+
+/* Explanation prose: Newsreader 17/1.6, about 66 characters per line. */
+.explain__summary,
+.explain__steps p,
+.explain__list,
+.explain__gotchas {
+  max-width: var(--measure-prose);
+  font-family: var(--font-serif);
+  font-size: var(--text-17);
+  line-height: var(--leading-prose);
+}
+
+.explain__steps {
+  margin-top: var(--space-4);
+  padding-left: var(--space-5);
+}
+
+.explain__steps li {
+  margin-bottom: var(--space-3);
+}
+
+.explain__steps li::marker {
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+}
+
+.explain__steps .ref-chip {
+  margin-top: var(--space-1);
+}
+
+.explain__gotchas {
+  padding-left: var(--space-5);
+}
+
+.explain__note {
+  margin-top: var(--space-1);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+}
+
+.explain__footer {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: var(--rule-width) solid var(--rule);
+  color: var(--ink-soft);
+}

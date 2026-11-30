@@ -1,0 +1,80 @@
+.export__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin-top: var(--space-4);
+}
+
+.export__fieldset {
+  flex: 1 1 16rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.export__fieldset:disabled {
+  opacity: 0.55;
+}
+
+.export__fieldset legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-weight: var(--weight-medium);
+}
+
+.export__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-top: var(--rule-width) solid var(--rule);
+}
+
+.export__choice input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.export__hint {
+  display: block;
+  color: var(--ink-soft);
+}
+
+.export__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.export__done {
+  color: var(--accent);
+}
+
+.export__preview {
+  margin-top: var(--space-5);
+}
+
+.export__preview-heading {
+  margin: 0 0 var(--space-2);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: var(--weight-regular);
+}
+
+.export__markdown {
+  max-height: 28rem;
+  margin: 0;
+  padding: var(--space-4);
+  overflow: auto;
+  border: var(--rule-width) solid var(--rule);
+  background: var(--page);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.export__markdown:focus-visible {
+  outline-offset: -2px;
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary": "#ffffff", "primary-container": "#1d6b61", "inverse-primary": "#8cd4c7", "error-container": "#ffdad6", "tertiary-fixed": "#f9e28c", "on-tertiary-fixed-variant": "#544600", "on-secondary": "#ffffff", "inverse-surface": "#27323c", "on-secondary-container": "#57646f", "surface-container-high": "#dee9f7", "outline-variant": "#bec9c5", "secondary-container": "#d4e1ee", "surface-container-lowest": "#ffffff", "primary-fixed": "#a7f0e3", "inverse-on-surface": "#e7f2ff", "surface-container-low": "#ecf4ff", "on-secondary-fixed-variant": "#3c4853", "surface-dim": "#d0dbe9", "on-tertiary-fixed": "#221b00", "on-primary-container": "#a0e9dc", "on-error-container": "#93000a", "tertiary-container": "#bfab5b", "surface": "#f7f9ff", "secondary-fixed": "#d7e4f1", "on-surface-variant": "#3f4946", "surface-variant": "#d8e4f2", "on-secondary-fixed": "#101d26", "on-tertiary-container": "#4c3f00", "surface-container-highest": "#d8e4f2", "secondary-fixed-dim": "#bbc8d5", "outline": "#6f7977", "on-primary-fixed": "#00201c", "on-primary": "#ffffff", "error": "#ba1a1a", "tertiary": "#6e5d14", "surface-tint": "#1b695f", "secondary": "#53606b", "on-surface": "#121d26", "on-primary-fixed-variant": "#005048", "on-background": "#121d26", "surface-bright": "#f7f9ff", "primary-fixed-dim": "#8cd4c7", "on-error": "#ffffff", "background": "#f7f9ff", "surface-container": "#e4effd", "primary": "#005249", "tertiary-fixed-dim": "#dcc673" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin": "1.5rem", "gutter": "1rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "space-md": "1rem", "space-xl": "2rem", "space-xs": "0.25rem" }, "fontFamily": { "headline-xl": ["Newsreader"], "code-sm": ["JetBrains Mono"], "ui-label-sm": ["IBM Plex Sans"], "headline-sm": ["Newsreader"], "body-lg": ["Newsreader"], "body-md": ["Newsreader"], "body-sm": ["Newsreader"], "headline-xl-mobile": ["Newsreader"], "headline-lg": ["Newsreader"], "code-md": ["JetBrains Mono"], "ui-label-lg": ["IBM Plex Sans"], "ui-label-md": ["IBM Plex Sans"], "headline-lg-mobile": ["Newsreader"], "headline-md": ["Newsreader"] }, "fontSize": { "headline-xl": ["36px", {"lineHeight": "44px", "fontWeight": "400"}], "code-sm": ["11px", {"lineHeight": "16px", "fontWeight": "400"}], "ui-label-sm": ["11px", {"lineHeight": "16px", "fontWeight": "400"}], "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "500"}], "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}], "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "headline-xl-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "400"}], "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "400"}], "code-md": ["13px", {"lineHeight": "20px", "fontWeight": "400"}], "ui-label-lg": ["15px", {"lineHeight": "20px", "fontWeight": "500"}], "ui-label-md": ["13px", {"lineHeight": "18px", "fontWeight": "400"}], "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "400"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "500"}] } } } }</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-14 px-2 flex items-center justify-between gap-1"><div class="flex items-center gap-1 min-w-0"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary transition-colors shrink-0" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface truncate font-normal tracking-tight">Library Manager</h1></div><div class="flex items-center gap-2 shrink-0 pr-2"><div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-primary font-ui-label-sm text-ui-label-sm"><span class="material-symbols-outlined text-[13px] text-primary">verified</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-14 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full text-on-surface">
+<!-- Project Context Bar -->
+<section class="w-full bg-surface-container-low px-4 py-3 flex items-center justify-between border-b border-outline-variant">
+<div class="min-w-0 pr-2">
+<div class="flex items-center gap-1.5">
+<span class="font-code-sm text-code-sm text-primary font-medium">pkg</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface truncate">library-manager</h2>
+</div>
+<p class="font-code-sm text-code-sm text-secondary truncate mt-0.5">6 files · 24 funcs · Python 3.11</p>
+</div>
+<button class="shrink-0 px-2.5 py-1 bg-surface-container-lowest text-on-surface border border-outline-variant rounded font-ui-label-sm text-ui-label-sm hover:border-secondary transition-colors flex items-center gap-1.5" id="openDrawerBtn" type="button">
+<span class="material-symbols-outlined text-[14px] text-secondary">folder_open</span>
+      Files
+    </button>
+</section>
+<!-- Horizontal Academic Tab Row -->
+<nav aria-label="Investigation panes" class="w-full bg-surface border-b border-outline-variant overflow-x-auto flex items-center no-scrollbar px-2">
+<div class="flex space-x-1 py-1.5 shrink-0">
+<button class="px-2.5 py-1 text-primary border-b-2 border-primary font-ui-label-sm text-ui-label-sm whitespace-nowrap bg-surface-container-low">Overview</button>
+<button class="px-2.5 py-1 text-secondary font-ui-label-sm text-ui-label-sm hover:text-on-surface whitespace-nowrap">Map</button>
+<button class="px-2.5 py-1 text-secondary font-ui-label-sm text-ui-label-sm hover:text-on-surface whitespace-nowrap">Concepts</button>
+<button class="px-2.5 py-1 text-secondary font-ui-label-sm text-ui-label-sm hover:text-on-surface whitespace-nowrap">Flow</button>
+<button class="px-2.5 py-1 text-secondary font-ui-label-sm text-ui-label-sm hover:text-on-surface whitespace-nowrap">Health</button>
+<button class="px-2.5 py-1 text-secondary font-ui-label-sm text-ui-label-sm hover:text-on-surface whitespace-nowrap">Practice</button>
+<button class="px-2.5 py-1 text-secondary font-ui-label-sm text-ui-label-sm hover:text-on-surface whitespace-nowrap">Export</button>
+</div>
+</nav>
+<!-- Main Scholarly Notes Canvas -->
+<div class="w-full px-4 py-4 space-y-4 bg-surface-container-lowest">
+<!-- Header Block -->
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="font-code-sm text-code-sm text-secondary">sym:def</span>
+<span class="text-outline-variant">/</span>
+<span class="font-code-sm text-code-sm text-primary">public</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">Library.add_book</h3>
+</div>
+<!-- Line Reference & Integrity Chips -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="inline-flex items-center px-1.5 py-0.5 bg-surface-container-low text-on-surface border border-outline-variant rounded font-code-sm text-code-sm">
+        library.py:42-87
+      </span>
+<span class="inline-flex items-center px-1.5 py-0.5 bg-surface-container-lowest text-secondary border border-outline-variant rounded font-ui-label-sm text-ui-label-sm">
+        in-memory dict
+      </span>
+<span class="inline-flex items-center px-1.5 py-0.5 bg-surface-container-lowest text-primary border border-primary rounded font-ui-label-sm text-ui-label-sm">
+        ast verified
+      </span>
+</div>
+<!-- Primary Action: View Code -->
+<div class="pt-1">
+<button class="w-full py-2 bg-primary text-on-primary rounded font-ui-label-md text-ui-label-md tracking-tight hover:opacity-95 transition-opacity flex items-center justify-center gap-1.5" id="openCodeBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">code</span>
+        View code (lines 42–56)
+      </button>
+</div>
+<!-- Verified Structural Assertions -->
+<section class="border-t border-outline-variant pt-3 space-y-2">
+<p class="font-ui-label-sm text-ui-label-sm text-secondary tracking-tight">VERIFIED FACTS</p>
+<div class="divide-y divide-outline-variant border-y border-outline-variant bg-surface-container-lowest">
+<div class="py-2 flex items-start gap-2">
+<span class="font-code-sm text-code-sm text-secondary shrink-0 select-none">01</span>
+<p class="font-body-sm text-body-sm text-on-surface">Mutates catalog dictionary using ISBN as hash key (O(1) insertion).</p>
+</div>
+<div class="py-2 flex items-start gap-2">
+<span class="font-code-sm text-code-sm text-secondary shrink-0 select-none">02</span>
+<p class="font-body-sm text-body-sm text-on-surface">Calls <code class="font-code-sm text-code-sm bg-surface-container px-1 py-0.2 rounded text-on-surface">utils.validate_isbn</code> prior to dictionary record allocation.</p>
+</div>
+<div class="py-2 flex items-start gap-2">
+<span class="font-code-sm text-code-sm text-secondary shrink-0 select-none">03</span>
+<p class="font-body-sm text-body-sm text-on-surface">Triggers disk-flush persistence via <code class="font-code-sm text-code-sm bg-surface-container px-1 py-0.2 rounded text-on-surface">self.save_catalog()</code>.</p>
+</div>
+<div class="py-2 flex items-start gap-2">
+<span class="font-code-sm text-code-sm text-secondary shrink-0 select-none">04</span>
+<p class="font-body-sm text-body-sm text-on-surface">Strict argument types: <span class="font-code-sm text-code-sm text-secondary">title: str</span>, <span class="font-code-sm text-code-sm text-secondary">author: str</span>, <span class="font-code-sm text-code-sm text-secondary">isbn: str</span>.</p>
+</div>
+</div>
+</section>
+<!-- Scholarly Analytical Commentary -->
+<section class="border-t border-outline-variant pt-3 space-y-1.5">
+<p class="font-ui-label-sm text-ui-label-sm text-secondary tracking-tight">PHILOLOGICAL ANALYSIS</p>
+<blockquote class="font-body-md text-body-md text-on-surface italic pl-3 border-l-2 border-primary">
+        Execution tracing isolates an in-memory document lending registry. Catalog mutations decouple persistence routines across explicit module boundaries, ensuring atomic serialization without runtime side effects.
+      </blockquote>
+</section>
+<!-- Inferred Concepts & Line Citations -->
+<section class="border-t border-outline-variant pt-3 pb-2 space-y-2">
+<p class="font-ui-label-sm text-ui-label-sm text-secondary tracking-tight">INFERRED CONCEPTS</p>
+<div class="space-y-1.5">
+<div class="flex items-center justify-between p-2 bg-surface-container-low border border-outline-variant rounded">
+<span class="font-ui-label-sm text-ui-label-sm text-on-surface">Dictionary lookup</span>
+<span class="font-code-sm text-code-sm bg-surface-container-lowest text-primary border border-outline-variant px-1.5 py-0.5 rounded">library.py:55-61</span>
+</div>
+<div class="flex items-center justify-between p-2 bg-surface-container-low border border-outline-variant rounded">
+<span class="font-ui-label-sm text-ui-label-sm text-on-surface">Validation guard</span>
+<span class="font-code-sm text-code-sm bg-surface-container-lowest text-primary border border-outline-variant px-1.5 py-0.5 rounded">utils.py:15-29</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Interactive Slide-Over File Drawer (Hidden by default) -->
+<aside aria-hidden="true" class="fixed inset-0 z-50 bg-inverse-surface/30 hidden flex justify-end" id="fileDrawer">
+<div class="w-72 max-w-[85vw] bg-surface-container-lowest h-full border-l border-outline-variant flex flex-col justify-between">
+<div>
+<div class="p-3 border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<div>
+<span class="font-ui-label-sm text-ui-label-sm text-secondary">TREE VIEW</span>
+<p class="font-headline-sm text-headline-sm text-on-surface">Repository Index</p>
+</div>
+<button aria-label="Close file tree" class="p-1 text-on-surface hover:text-primary transition-colors" id="closeDrawerBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="p-2 divide-y divide-outline-variant">
+<div class="py-2 px-2 flex items-center justify-between font-code-sm text-code-sm text-secondary hover:bg-surface-container cursor-pointer">
+<span class="text-on-surface">app.py</span>
+<span>4 funcs</span>
+</div>
+<div class="py-2 px-2 flex items-center justify-between font-code-sm text-code-sm text-secondary hover:bg-surface-container cursor-pointer">
+<span class="text-on-surface">config.py</span>
+<span>1 func</span>
+</div>
+<div class="py-2 px-2 flex items-center justify-between font-code-sm text-code-sm bg-surface-container text-primary font-medium">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">arrow_right</span>
+              library.py
+            </span>
+<span>7 funcs</span>
+</div>
+<div class="py-2 px-2 flex items-center justify-between font-code-sm text-code-sm text-secondary hover:bg-surface-container cursor-pointer">
+<span class="text-on-surface">models.py</span>
+<span>5 funcs, 4 cls</span>
+</div>
+<div class="py-2 px-2 flex items-center justify-between font-code-sm text-code-sm text-secondary hover:bg-surface-container cursor-pointer">
+<span class="text-on-surface">search.py</span>
+<span>3 funcs</span>
+</div>
+<div class="py-2 px-2 flex items-center justify-between font-code-sm text-code-sm text-secondary hover:bg-surface-container cursor-pointer">
+<span class="text-on-surface">utils.py</span>
+<span>4 funcs</span>
+</div>
+</div>
+</div>
+<div class="p-3 border-t border-outline-variant bg-surface-container-low font-code-sm text-code-sm text-secondary flex items-center justify-between">
+<span>local-git:main</span>
+<span>UTF-8 LF</span>
+</div>
+</div>
+</aside>
+<!-- Full-Screen Scholarly Code Viewer Overlay -->
+<div aria-labelledby="codeViewerHeading" aria-modal="true" class="fixed inset-0 z-50 bg-surface hidden flex flex-col" id="codeViewerModal" role="dialog">
+<!-- Code Viewer Top Bar -->
+<header class="w-full h-12 bg-surface-container-low border-b border-outline-variant px-3 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-code-sm text-code-sm text-secondary">source</span>
+<span class="text-outline-variant">/</span>
+<h4 class="font-code-sm text-code-sm text-on-surface font-medium truncate" id="codeViewerHeading">library.py:42-50</h4>
+</div>
+<button class="px-2 py-1 bg-surface-container-lowest border border-outline-variant text-on-surface rounded font-ui-label-sm text-ui-label-sm hover:border-secondary" id="closeCodeBtn" type="button">
+        Close
+      </button>
+</header>
+<!-- Metadata Strip -->
+<div class="bg-surface px-3 py-1.5 border-b border-outline-variant flex items-center justify-between font-code-sm text-code-sm text-secondary shrink-0">
+<span>def add_book(...)</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-1 rounded">Lines 47–49 active</span>
+</div>
+<!-- Code Surface with Gutters and Horizontal Pan -->
+<div class="flex-1 w-full bg-surface-container-lowest overflow-y-auto">
+<div class="w-full overflow-x-auto">
+<table class="w-full border-collapse font-code-sm text-code-sm leading-5">
+<tbody>
+<tr class="hover:bg-surface-container-low">
+<td class="w-9 py-0.5 pr-2 pl-3 text-right text-secondary select-none border-r border-outline-variant">42</td>
+<td class="py-0.5 px-3 whitespace-pre text-on-surface"><span class="text-primary font-medium">def</span> <span class="font-medium text-on-surface">add_book</span>(self, title: <span class="text-secondary">str</span>, author: <span class="text-secondary">str</span>, isbn: <span class="text-secondary">str</span>) -&gt; <span class="text-secondary">bool</span>:</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="w-9 py-0.5 pr-2 pl-3 text-right text-secondary select-none border-r border-outline-variant">43</td>
+<td class="py-0.5 px-3 whitespace-pre text-on-surface"> <span class="text-primary font-medium">if not</span> title <span class="text-primary font-medium">or not</span> author:</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="w-9 py-0.5 pr-2 pl-3 text-right text-secondary select-none border-r border-outline-variant">44</td>
+<td class="py-0.5 px-3 whitespace-pre text-on-surface"> <span class="text-primary font-medium">raise</span> ValueError(<span class="text-tertiary">"Title and author are required"</span>)</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="w-9 py-0.5 pr-2 pl-3 text-right text-secondary select-none border-r border-outline-variant">45</td>
+<td class="py-0.5 px-3 whitespace-pre text-on-surface"> <span class="text-primary font-medium">if not</span> validate_isbn(isbn):</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="w-9 py-0.5 pr-2 pl-3 text-right text-secondary select-none border-r border-outline-variant">46</td>
+<td class="py-0.5 px-3 whitespace-pre text-on-surface"> <span class="text-primary font-medium">raise</span> ValueError(<span class="text-tertiary">"Invalid ISBN: checksum failure"</span>)</td>
+</tr>
+<!-- Highlighted Range (47-49) in pure marker yellow tint -->
+<tr class="bg-tertiary-fixed/40">
+<td class="w-9 py-0.5 pr-2 pl-3 text-right text-on-surface font-medium select-none border-r border-outline-variant">47</td>
+<td class="py-0.5 px-3 whitespace-pre text-on-surface">    book = Book(title=title, author=author, isbn=isbn)</td>
+</tr>
+<tr class="bg-tertiary-fixed/40">
+<td class="w-9 py-0.5 pr-2 pl-3 text-right text-on-surface font-medium select-none border-r border-outline-variant">48</td>
+<td class="py-0.5 px-3 whitespace-pre text-on-surface">    self.catalog[isbn] = book</td>
+</tr>
+<tr class="bg-tertiary-fixed/40">
+<td class="w-9 py-0.5 pr-2 pl-3 text-right text-on-surface font-medium select-none border-r border-outline-variant">49</td>
+<td class="py-0.5 px-3 whitespace-pre text-on-surface">    self.save_catalog()</td>
+</tr>
+<tr class="hover:bg-surface-container-low">
+<td class="w-9 py-0.5 pr-2 pl-3 text-right text-secondary select-none border-r border-outline-variant">50</td>
+<td class="py-0.5 px-3 whitespace-pre text-on-surface"> <span class="text-primary font-medium">return</span> <span class="text-primary font-medium">True</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Viewer Footer Actions -->
+<footer class="p-3 bg-surface-container-low border-t border-outline-variant flex items-center justify-between shrink-0">
+<span class="font-code-sm text-code-sm text-secondary">AST node: FunctionDef</span>
+<button class="px-3 py-1.5 bg-primary text-on-primary rounded font-ui-label-sm text-ui-label-sm hover:opacity-90" id="backToNotesBtn" type="button">
+        Back to notes
+      </button>
+</footer>
+</div>
+</div>
+<script>
+  (function () {
+    const fileDrawer = document.getElementById('fileDrawer');
+    const openDrawerBtn = document.getElementById('openDrawerBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+    const codeViewerModal = document.getElementById('codeViewerModal');
+    const openCodeBtn = document.getElementById('openCodeBtn');
+    const closeCodeBtn = document.getElementById('closeCodeBtn');
+    const backToNotesBtn = document.getElementById('backToNotesBtn');
+
+    function toggleDrawer(show) {
+      if (show) {
+        fileDrawer.classList.remove('hidden');
+        fileDrawer.setAttribute('aria-hidden', 'false');
+      } else {
+        fileDrawer.classList.add('hidden');
+        fileDrawer.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    function toggleCodeViewer(show) {
+      if (show) {
+        codeViewerModal.classList.remove('hidden');
+      } else {
+        codeViewerModal.classList.add('hidden');
+      }
+    }
+
+    if (openDrawerBtn) openDrawerBtn.addEventListener('click', () => toggleDrawer(true));
+    if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', () => toggleDrawer(false));
+    if (fileDrawer) {
+      fileDrawer.addEventListener('click', (e) => {
+        if (e.target === fileDrawer) toggleDrawer(false);
+      });
+    }
+
+    if (openCodeBtn) openCodeBtn.addEventListener('click', () => toggleCodeViewer(true));
+    if (closeCodeBtn) closeCodeBtn.addEventListener('click', () => toggleCodeViewer(false));
+    if (backToNotesBtn) backToNotesBtn.addEventListener('click', () => toggleCodeViewer(false));
+  })();
+</script></main></body></html>

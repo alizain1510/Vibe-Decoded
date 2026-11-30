@@ -1,0 +1,153 @@
+.tree__list {
+  list-style: none;
+}
+
+.tree__root {
+  padding: var(--space-1) 0 var(--space-4);
+}
+
+.tree__count {
+  color: var(--ink-soft);
+}
+
+.tree__item,
+.tree__dir,
+.tree__symbol {
+  display: flex;
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.tree__item {
+  flex-direction: column;
+  gap: 2px;
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+  padding-right: var(--space-4);
+  border-left: var(--rule-active) solid transparent;
+}
+
+.tree__item:hover,
+.tree__dir:hover,
+.tree__symbol:hover {
+  background: var(--page);
+}
+
+.tree__item[aria-current="true"] {
+  border-left-color: var(--accent);
+  background: var(--page);
+}
+
+.tree__item[aria-current="true"] .tree__path {
+  font-weight: var(--weight-medium);
+}
+
+.tree__item:focus-visible,
+.tree__dir:focus-visible,
+.tree__symbol:focus-visible {
+  outline-offset: -2px;
+}
+
+.tree__path {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+}
+
+.tree__meta {
+  color: var(--ink-soft);
+  font-size: var(--text-14);
+  line-height: 1.3;
+}
+
+.tree__dir {
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+}
+
+.tree__caret {
+  width: 1ch;
+}
+
+/* Outline of the open file: indented under it, separated by a rule on the left. */
+.tree__outline {
+  list-style: none;
+  margin: 0 0 var(--space-2) calc(var(--space-4) + var(--space-2));
+  border-left: var(--rule-width) solid var(--rule);
+}
+
+.tree__symbol {
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 3px var(--space-3) 3px calc(var(--space-3) - var(--rule-active));
+  border-left: var(--rule-active) solid transparent;
+}
+
+.tree__symbol--nested {
+  padding-left: calc(var(--space-3) + var(--space-4) - var(--rule-active));
+}
+
+.tree__symbol[aria-current="true"] {
+  border-left-color: var(--accent);
+  background: var(--page);
+}
+
+.tree__symbol-kind {
+  flex: none;
+  color: var(--ink-soft);
+  font-size: var(--text-14);
+}
+
+.tree__symbol-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+}
+
+/* Desktop shows a heading; mobile swaps it for a toggle so the tree does not push the code away. */
+.tree__toggle {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .tree__heading,
+  .tree__count {
+    display: none;
+  }
+
+  .tree__toggle {
+    display: block;
+    width: 100%;
+    min-height: var(--control-height);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    text-align: left;
+  }
+
+  .tree .pane__bar {
+    border-bottom: 0;
+  }
+
+  .tree__body[data-open="false"] {
+    display: none;
+  }
+
+  .tree__body[data-open="true"] {
+    border-top: var(--rule-width) solid var(--rule);
+  }
+}

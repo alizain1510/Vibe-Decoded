@@ -1,0 +1,92 @@
+/*
+  Vibe Decoded design tokens (build guide, Section 2.8).
+
+  Design plan
+  - Subject: an annotated textbook for source code. Code is the text; notes sit in the margin.
+  - Boldness goes to one element only: the line reference chip and the marker highlight.
+  - Everything else is flat: 1px rules, no shadows, no gradients, panes with square corners,
+    controls with a 4px radius, sentence case.
+  - Type: Newsreader for titles and prose, IBM Plex Sans for UI, IBM Plex Mono for code,
+    file paths, and line references only.
+
+  Rules for anyone editing this file: never add gradients, shadows, glows, or new hues.
+  The marker color is reserved for highlighted code lines and chip hover/focus.
+*/
+
+:root {
+  /* Palette */
+  --page: #edf0f2;
+  --sheet: #ffffff;
+  --ink: #18232d;
+  --ink-soft: #5a6772;
+  --rule: #d0d7dd;
+  --rule-strong: #7d8892; /* form field borders: 3:1 against sheet and page (WCAG 1.4.11) */
+  --accent: #1d6b61;
+  --accent-hover: #15524a; /* darker pine for primary button hover; same hue */
+  --marker: #f7e08a;
+  --marker-60: rgb(247 224 138 / 0.6); /* highlighted code ranges */
+  --selection: rgb(29 107 97 / 0.18); /* text selection in the code viewer (accent at low alpha) */
+  --danger: #b42318;
+
+  /* Font families */
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* Type scale: 14 / 17 / 22 / 30 / 40 */
+  --text-14: 14px;
+  --text-17: 17px;
+  --text-22: 22px;
+  --text-30: 30px;
+  --text-40: 40px;
+  --text-code: 13px;
+
+  --leading-ui: 1.45;
+  --leading-prose: 1.6;
+  --leading-code: 1.55;
+  --leading-title: 1.2;
+  --measure-prose: 66ch;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Shape and rules */
+  --radius-control: 4px;
+  --rule-width: 1px;
+  --rule-severity: 4px; /* thicker left rule for Health severity */
+  --rule-active: 3px; /* selected row in the project tree */
+  --tab-underline: 2px;
+
+  /* Layout */
+  --header-height: 52px;
+  --tabs-height: 44px;
+  --pane-tree: 240px;
+  --pane-notes: 360px;
+  --control-height: 40px;
+
+  /* Focus */
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --focus-color: var(--accent);
+
+  /* Motion: only the marker fade answering a chip click */
+  --motion-marker: 200ms;
+  --motion-ease: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-marker: 0ms;
+  }
+}

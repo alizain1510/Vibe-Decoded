@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed-variant":"#544600","secondary-fixed-dim":"#bbc8d5","on-secondary-fixed":"#101d26","on-surface-variant":"#3f4946","error":"#ba1a1a","on-secondary-fixed-variant":"#3c4853","surface-bright":"#f7f9ff","surface-container":"#e4effd","primary-fixed":"#a7f0e3","surface-container-lowest":"#ffffff","surface-container-low":"#ecf4ff","primary-container":"#1d6b61","surface-container-high":"#dee9f7","on-secondary":"#ffffff","background":"#f7f9ff","on-surface":"#121d26","on-primary-fixed":"#00201c","secondary-container":"#d4e1ee","on-primary":"#ffffff","on-background":"#121d26","surface":"#f7f9ff","tertiary":"#6e5d14","tertiary-fixed":"#f9e28c","tertiary-fixed-dim":"#dcc673","primary-fixed-dim":"#8cd4c7","on-error":"#ffffff","error-container":"#ffdad6","tertiary-container":"#bfab5b","surface-container-highest":"#d8e4f2","surface-tint":"#1b695f","on-primary-fixed-variant":"#005048","on-tertiary-fixed":"#221b00","primary":"#005249","secondary-fixed":"#d7e4f1","on-tertiary":"#ffffff","outline":"#6f7977","outline-variant":"#bec9c5","on-error-container":"#93000a","surface-dim":"#d0dbe9","inverse-on-surface":"#e7f2ff","on-tertiary-container":"#4c3f00","inverse-primary":"#8cd4c7","on-secondary-container":"#57646f","on-primary-container":"#a0e9dc","surface-variant":"#d8e4f2","secondary":"#53606b","inverse-surface":"#27323c"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2rem","space-xs":"0.25rem",margin:"1.5rem","space-md":"1rem","space-lg":"1.5rem",gutter:"1rem","space-sm":"0.5rem"},fontFamily:{"body-sm":["Newsreader"],"ui-label-lg":["IBM Plex Sans"],"body-md":["Newsreader"],"code-md":["JetBrains Mono"],"headline-lg-mobile":["Newsreader"],"headline-xl-mobile":["Newsreader"],"ui-label-sm":["IBM Plex Sans"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"ui-label-md":["IBM Plex Sans"],"headline-xl":["Newsreader"],"body-lg":["Newsreader"],"headline-md":["Newsreader"],"code-sm":["JetBrains Mono"]},fontSize:{"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"ui-label-lg":["15px",{lineHeight:"20px",fontWeight:"500"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"code-md":["13px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["24px",{lineHeight:"32px",fontWeight:"400"}],"headline-xl-mobile":["28px",{lineHeight:"36px",fontWeight:"400"}],"ui-label-sm":["11px",{lineHeight:"16px",fontWeight:"400"}],"headline-lg":["28px",{lineHeight:"36px",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"500"}],"ui-label-md":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",fontWeight:"500"}],"code-sm":["11px",{lineHeight:"16px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-ui-label-md text-ui-label-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-40 bg-surface-dim border-b border-outline-variant"><div class="h-12 w-full px-margin flex items-center justify-between border-b border-outline-variant"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">Vibe Decoded</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-sm py-space-xs rounded border border-outline-variant"><span class="font-ui-label-sm text-ui-label-sm text-secondary">Project:</span><span class="font-code-sm text-code-sm text-on-surface font-medium">library-manager</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm text-secondary font-code-sm text-code-sm"><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">6 files</span><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">24 functions</span><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">4 classes</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="h-10 w-full px-margin flex items-center justify-between bg-surface-container-lowest"><nav class="flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-primary-container text-on-surface font-medium"><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="overview" href="#">Overview</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="map" href="#">Map</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="concepts" href="#">Concepts</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="flow" href="#">Flow</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="health" href="#">Health</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="practice" href="#">Practice</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="export" href="#">Export</a></nav><div class="flex items-center gap-space-sm font-code-sm text-code-sm text-secondary"><span class="inline-block w-2 h-2 rounded-full bg-primary-container"></span><span>Analysis verified</span></div></div></header><main class="w-full pt-[88px] min-h-screen bg-surface"><div class="flex flex-col w-full text-on-surface">
+<!-- Active Tab Highlight Verification Script Hook -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tabLinks = document.querySelectorAll('header nav a[data-path]');
+      tabLinks.forEach(link => {
+        if (link.getAttribute('data-path') === 'concepts') {
+          link.classList.remove('text-secondary');
+          link.classList.add('border-b-2', 'border-primary-container', 'text-on-surface', 'font-medium');
+        } else {
+          link.classList.remove('border-b-2', 'border-primary-container', 'font-medium');
+          link.classList.add('text-secondary');
+        }
+      });
+    });
+  </script>
+<!-- Collapsible Summary Bar -->
+<section class="w-full bg-surface-container-low border-b border-outline-variant px-margin py-space-xs flex items-center justify-between text-ui-label-sm font-ui-label-sm text-secondary select-none">
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface font-medium">Files:</span>
+<span class="font-code-sm text-code-sm text-on-surface">6</span>
+</div>
+<div class="h-3 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface font-medium">Functions:</span>
+<span class="font-code-sm text-code-sm text-on-surface">24</span>
+</div>
+<div class="h-3 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface font-medium">Classes:</span>
+<span class="font-code-sm text-code-sm text-on-surface">4</span>
+</div>
+<div class="h-3 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface font-medium">Inheritance chains:</span>
+<span class="font-code-sm text-code-sm text-on-surface">2</span>
+</div>
+<div class="h-3 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface font-medium">Dictionaries:</span>
+<span class="font-code-sm text-code-sm text-on-surface">7</span>
+</div>
+<div class="h-3 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-space-xs">
+<span class="text-on-surface font-medium">Entry points:</span>
+<span class="font-code-sm text-code-sm text-on-surface">1</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm font-code-sm text-code-sm text-secondary">
+<span>AST parsed</span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<button class="hover:text-on-surface ml-space-sm" title="Toggle summary details">
+<span class="material-symbols-outlined text-[16px] leading-none">unfold_less</span>
+</button>
+</div>
+</section>
+<!-- Workspace Container: 3-Pane Structural Split -->
+<div class="w-full flex flex-1 min-h-[calc(100vh-124px)] bg-surface">
+<!-- LEFT PANE: Project File Tree (240px Fixed) -->
+<aside class="w-[240px] shrink-0 border-r border-outline-variant bg-surface-container-lowest flex flex-col justify-between select-none">
+<div class="flex flex-col">
+<!-- Tree Header -->
+<div class="h-9 px-space-md flex items-center justify-between border-b border-outline-variant bg-surface-container-low">
+<span class="font-ui-label-sm text-ui-label-sm uppercase tracking-wider text-secondary font-medium">Project files</span>
+<span class="font-code-sm text-code-sm text-secondary">6 items</span>
+</div>
+<!-- File List -->
+<nav aria-label="Project Structure" class="flex flex-col py-space-xs">
+<!-- app.py -->
+<button class="w-full px-space-md py-1.5 flex items-center justify-between hover:bg-surface-container transition-colors text-left group">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0">draft</span>
+<span class="font-code-md text-code-md text-on-surface truncate">app.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary shrink-0">4 funcs</span>
+</button>
+<!-- config.py -->
+<button class="w-full px-space-md py-1.5 flex items-center justify-between hover:bg-surface-container transition-colors text-left group">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0">draft</span>
+<span class="font-code-md text-code-md text-on-surface truncate">config.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary shrink-0">1 func</span>
+</button>
+<!-- library.py (Selected / Active) -->
+<button class="w-full px-space-md py-1.5 flex items-center justify-between bg-surface-container border-l-2 border-primary-container text-left group">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-primary-container text-[16px] shrink-0">description</span>
+<span class="font-code-md text-code-md text-on-surface font-medium truncate">library.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-primary-container font-medium shrink-0">7 funcs</span>
+</button>
+<!-- models.py -->
+<button class="w-full px-space-md py-1.5 flex items-center justify-between hover:bg-surface-container transition-colors text-left group">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0">draft</span>
+<span class="font-code-md text-code-md text-on-surface truncate">models.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary shrink-0">5 funcs, 4 cls</span>
+</button>
+<!-- search.py -->
+<button class="w-full px-space-md py-1.5 flex items-center justify-between hover:bg-surface-container transition-colors text-left group">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0">draft</span>
+<span class="font-code-md text-code-md text-on-surface truncate">search.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary shrink-0">3 funcs</span>
+</button>
+<!-- utils.py -->
+<button class="w-full px-space-md py-1.5 flex items-center justify-between hover:bg-surface-container transition-colors text-left group">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-secondary text-[16px] shrink-0">draft</span>
+<span class="font-code-md text-code-md text-on-surface truncate">utils.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary shrink-0">4 funcs</span>
+</button>
+</nav>
+</div>
+<!-- Bottom System Metadata -->
+<div class="border-t border-outline-variant p-space-md bg-surface-container-low flex flex-col gap-1 text-ui-label-sm font-ui-label-sm text-secondary">
+<div class="flex justify-between">
+<span>Repository</span>
+<span class="font-code-sm text-code-sm text-on-surface">local-git</span>
+</div>
+<div class="flex justify-between">
+<span>Encoding</span>
+<span class="font-code-sm text-code-sm text-on-surface">UTF-8</span>
+</div>
+<div class="flex justify-between">
+<span>Syntax</span>
+<span class="font-code-sm text-code-sm text-on-surface">Python 3.11</span>
+</div>
+</div>
+</aside>
+<!-- CENTER PANE: Concepts Catalog / Index (Fluid & Wide) -->
+<main class="flex-1 min-w-0 bg-surface-container-lowest flex flex-col overflow-y-auto">
+<!-- Catalog Top Filter / Sub-header Bar -->
+<div class="h-12 px-space-lg border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest sticky top-0 z-10">
+<div class="flex items-center gap-space-md min-w-0">
+<span class="font-headline-sm text-headline-sm text-on-surface truncate">Concepts identified from static analysis</span>
+<span class="font-code-sm text-code-sm text-secondary shrink-0">(21 total)</span>
+</div>
+<div class="flex items-center gap-space-md shrink-0">
+<div class="relative w-64">
+<input class="w-full h-8 pl-8 pr- space-xs bg-surface-container-lowest border border-outline-variant rounded font-ui-label-md text-ui-label-md text-on-surface placeholder:text-secondary focus:outline-none focus:border-primary-container" placeholder="Filter concepts..." type="text"/>
+<span class="material-symbols-outlined text-secondary absolute left-2 top-2 text-[16px]">filter_list</span>
+</div>
+<div class="h-4 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-space-xs font-code-sm text-code-sm text-secondary">
+<span>Show references</span>
+<input checked="" class="w-3.5 h-3.5 rounded-sm border-outline text-primary-container focus:ring-0 cursor-pointer" type="checkbox"/>
+</div>
+</div>
+</div>
+<!-- Concepts Sections Container -->
+<div class="p-space-lg flex flex-col gap-space-xl">
+<!-- SECTION 1: Data Structures (Expanded) -->
+<section class="border border-outline-variant bg-surface-container-lowest" id="section-data-structures">
+<!-- Section Header -->
+<div class="h-10 px-space-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between cursor-pointer select-none" onclick="document.getElementById('content-ds').classList.toggle('hidden');">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm text-secondary font-semibold">−</span>
+<h2 class="font-ui-label-lg text-ui-label-lg font-medium text-on-surface">Data structures</h2>
+<span class="font-code-sm text-code-sm text-secondary">(11 uses)</span>
+</div>
+<span class="font-ui-label-sm text-ui-label-sm text-secondary">Click to collapse</span>
+</div>
+<!-- Section Rows -->
+<div class="flex flex-col divide-y divide-outline-variant" id="content-ds">
+<!-- Row 1: Dictionary -->
+<div class="p-space-md flex flex-col gap-space-sm hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Dictionary</span>
+<span class="font-body-md text-body-md text-secondary">— a key-value lookup table providing fast hash-indexed storage</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<!-- Signature Line Reference Chips with inferred role -->
+<div class="inline-flex items-center border border-primary-container bg-tertiary-fixed text-on-secondary-fixed rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer">
+<span class="font-medium mr-1.5">library.py 55–61:</span>
+<span class="text-secondary">book catalog</span>
+</div>
+<div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-secondary rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer transition-colors">
+<span class="font-medium mr-1.5">search.py 12–20:</span>
+<span class="text-secondary">results cache</span>
+</div>
+<div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-secondary rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer transition-colors">
+<span class="font-medium mr-1.5">config.py 8–15:</span>
+<span class="text-secondary">app settings</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Stack -->
+<div class="p-space-md flex flex-col gap-space-sm hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Stack</span>
+<span class="font-body-md text-body-md text-secondary">— last in, first out (LIFO), built from a mutable sequence</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-secondary rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer transition-colors">
+<span class="font-medium mr-1.5">library.py 98–104:</span>
+<span class="text-secondary">undo history</span>
+</div>
+</div>
+</div>
+<!-- Row 3: Queue -->
+<div class="p-space-md flex flex-col gap-space-sm hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Queue (deque)</span>
+<span class="font-body-md text-body-md text-secondary">— first in, first out (FIFO) with constant-time appends/pops</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-secondary rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer transition-colors">
+<span class="font-medium mr-1.5">models.py 70–76:</span>
+<span class="text-secondary">waitlist</span>
+</div>
+</div>
+</div>
+<!-- Row 4: Set -->
+<div class="p-space-md flex flex-col gap-space-sm hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Set</span>
+<span class="font-body-md text-body-md text-secondary">— unique unordered elements for membership validation</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-secondary rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer transition-colors">
+<span class="font-medium mr-1.5">search.py 34–40:</span>
+<span class="text-secondary">stop words</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Object-Oriented Concepts (Partially Summary) -->
+<section class="border border-outline-variant bg-surface-container-lowest" id="section-oop">
+<!-- Section Header -->
+<div class="h-10 px-space-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between cursor-pointer select-none" onclick="document.getElementById('content-oop').classList.toggle('hidden');">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm text-secondary font-semibold">−</span>
+<h2 class="font-ui-label-lg text-ui-label-lg font-medium text-on-surface">Object-oriented concepts</h2>
+<span class="font-code-sm text-code-sm text-secondary">(6)</span>
+</div>
+<span class="font-ui-label-sm text-ui-label-sm text-secondary">Click to collapse</span>
+</div>
+<!-- Section Rows -->
+<div class="flex flex-col divide-y divide-outline-variant" id="content-oop">
+<!-- Inheritance -->
+<div class="p-space-md flex flex-col gap-space-sm hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Inheritance</span>
+<span class="font-body-md text-body-md text-secondary">— subclassing to share attributes and behavior; Member inherits Person</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-secondary rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer transition-colors">
+<span class="font-medium mr-1.5">models.py 24–61:</span>
+<span class="text-secondary">Member &lt; Person</span>
+</div>
+</div>
+</div>
+<!-- Encapsulation -->
+<div class="p-space-md flex flex-col gap-space-sm hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Encapsulation</span>
+<span class="font-body-md text-body-md text-secondary">— bundling state with internal access restrictions</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-secondary rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer transition-colors">
+<span class="font-medium mr-1.5">models.py 12–22:</span>
+<span class="text-secondary">LibraryItem._id</span>
+</div>
+</div>
+</div>
+<!-- Polymorphism -->
+<div class="p-space-md flex flex-col gap-space-sm hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Polymorphism</span>
+<span class="font-body-md text-body-md text-secondary">— uniform interface across distinct subclasses</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-secondary rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer transition-colors">
+<span class="font-medium mr-1.5">models.py 80–96:</span>
+<span class="text-secondary">item.calculate_due_date()</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Algorithms and Patterns (Collapsed/Summary) -->
+<section class="border border-outline-variant bg-surface-container-lowest" id="section-algo">
+<!-- Section Header -->
+<div class="h-10 px-space-md bg-surface-container-low border-b border-outline-variant flex items-center justify-between cursor-pointer select-none" onclick="document.getElementById('content-algo').classList.toggle('hidden');">
+<div class="flex items-center gap-space-sm">
+<span class="font-code-sm text-code-sm text-secondary font-semibold">+</span>
+<h2 class="font-ui-label-lg text-ui-label-lg font-medium text-on-surface">Algorithms and patterns</h2>
+<span class="font-code-sm text-code-sm text-secondary">(4)</span>
+</div>
+<span class="font-ui-label-sm text-ui-label-sm text-secondary">Click to expand</span>
+</div>
+<!-- Section Rows (Hidden initially or expandable) -->
+<div class="flex flex-col divide-y divide-outline-variant" id="content-algo">
+<!-- Binary Search -->
+<div class="p-space-md flex flex-col gap-space-sm hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Binary search</span>
+<span class="font-body-md text-body-md text-secondary">— logarithmic search over sorted ISBN list</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-secondary rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer transition-colors">
+<span class="font-medium mr-1.5">search.py 45–68:</span>
+<span class="text-secondary">isbn_bsearch</span>
+</div>
+</div>
+</div>
+<!-- Factory Pattern -->
+<div class="p-space-md flex flex-col gap-space-sm hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Factory pattern</span>
+<span class="font-body-md text-body-md text-secondary">— dynamic instance creation based on media parameters</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm pt-1">
+<div class="inline-flex items-center border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-secondary rounded px-2 py-0.5 font-code-sm text-code-sm cursor-pointer transition-colors">
+<span class="font-medium mr-1.5">models.py 100–118:</span>
+<span class="text-secondary">create_catalog_item</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- RIGHT PANE: Narrow Marginalia & Code Preview Strip (380px Fixed) -->
+<aside class="w-[380px] shrink-0 border-l border-outline-variant bg-surface-container-lowest flex flex-col justify-between overflow-y-auto">
+<div>
+<!-- Source Context Strip Header -->
+<div class="h-12 px-space-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="material-symbols-outlined text-[16px] text-primary-container">code</span>
+<span class="font-code-md text-code-md font-medium text-on-surface truncate">library.py</span>
+<span class="font-code-sm text-code-sm text-secondary">52–65</span>
+</div>
+<span class="border border-outline-variant bg-surface-container-lowest px-1.5 py-0.5 font-code-sm text-code-sm rounded text-secondary">
+            55–61 active
+          </span>
+</div>
+<!-- Code Snippet Canvas -->
+<div class="bg-surface-container-lowest font-code-md text-code-md border-b border-outline-variant overflow-x-auto select-text">
+<div class="py-space-sm min-w-[340px]">
+<!-- Line 52 -->
+<div class="flex items-center h-6 hover:bg-surface-container-low">
+<span class="w-10 pr-3 text-right text-secondary select-none font-code-sm text-code-sm">52</span>
+<span class="text-on-surface pl-2">    def register_item(self, title, author, isbn, copies):</span>
+</div>
+<!-- Line 53 -->
+<div class="flex items-center h-6 hover:bg-surface-container-low">
+<span class="w-10 pr-3 text-right text-secondary select-none font-code-sm text-code-sm">53</span>
+<span class="text-on-surface pl-2">        normalized_isbn = self._sanitize(isbn)</span>
+</div>
+<!-- Line 54 -->
+<div class="flex items-center h-6 hover:bg-surface-container-low">
+<span class="w-10 pr-3 text-right text-secondary select-none font-code-sm text-code-sm">54</span>
+<span class="text-on-surface pl-2"> </span>
+</div>
+<!-- Line 55 (Highlighted Band) -->
+<div class="flex items-center h-6 bg-tertiary-fixed border-l-2 border-primary-container">
+<span class="w-10 pr-3 text-right text-on-surface-variant font-medium select-none font-code-sm text-code-sm">55</span>
+<span class="text-on-surface font-medium pl-2">        record = {</span>
+</div>
+<!-- Line 56 (Highlighted Band) -->
+<div class="flex items-center h-6 bg-tertiary-fixed border-l-2 border-primary-container">
+<span class="w-10 pr-3 text-right text-on-surface-variant font-medium select-none font-code-sm text-code-sm">56</span>
+<span class="text-on-surface font-medium pl-2"> <span class="text-primary-container">"title"</span>: title.strip(),</span>
+</div>
+<!-- Line 57 (Highlighted Band) -->
+<div class="flex items-center h-6 bg-tertiary-fixed border-l-2 border-primary-container">
+<span class="w-10 pr-3 text-right text-on-surface-variant font-medium select-none font-code-sm text-code-sm">57</span>
+<span class="text-on-surface font-medium pl-2"> <span class="text-primary-container">"author"</span>: author.strip(),</span>
+</div>
+<!-- Line 58 (Highlighted Band) -->
+<div class="flex items-center h-6 bg-tertiary-fixed border-l-2 border-primary-container">
+<span class="w-10 pr-3 text-right text-on-surface-variant font-medium select-none font-code-sm text-code-sm">58</span>
+<span class="text-on-surface font-medium pl-2"> <span class="text-primary-container">"isbn"</span>: normalized_isbn,</span>
+</div>
+<!-- Line 59 (Highlighted Band) -->
+<div class="flex items-center h-6 bg-tertiary-fixed border-l-2 border-primary-container">
+<span class="w-10 pr-3 text-right text-on-surface-variant font-medium select-none font-code-sm text-code-sm">59</span>
+<span class="text-on-surface font-medium pl-2"> <span class="text-primary-container">"copies"</span>: int(copies),</span>
+</div>
+<!-- Line 60 (Highlighted Band) -->
+<div class="flex items-center h-6 bg-tertiary-fixed border-l-2 border-primary-container">
+<span class="w-10 pr-3 text-right text-on-surface-variant font-medium select-none font-code-sm text-code-sm">60</span>
+<span class="text-on-surface font-medium pl-2"> <span class="text-primary-container">"added_at"</span>: self._timestamp()</span>
+</div>
+<!-- Line 61 (Highlighted Band) -->
+<div class="flex items-center h-6 bg-tertiary-fixed border-l-2 border-primary-container">
+<span class="w-10 pr-3 text-right text-on-surface-variant font-medium select-none font-code-sm text-code-sm">61</span>
+<span class="text-on-surface font-medium pl-2">        }</span>
+</div>
+<!-- Line 62 -->
+<div class="flex items-center h-6 hover:bg-surface-container-low">
+<span class="w-10 pr-3 text-right text-secondary select-none font-code-sm text-code-sm">62</span>
+<span class="text-on-surface pl-2">        self.catalog[normalized_isbn] = record</span>
+</div>
+<!-- Line 63 -->
+<div class="flex items-center h-6 hover:bg-surface-container-low">
+<span class="w-10 pr-3 text-right text-secondary select-none font-code-sm text-code-sm">63</span>
+<span class="text-on-surface pl-2">        return record</span>
+</div>
+<!-- Line 64 -->
+<div class="flex items-center h-6 hover:bg-surface-container-low">
+<span class="w-10 pr-3 text-right text-secondary select-none font-code-sm text-code-sm">64</span>
+<span class="text-on-surface pl-2"></span>
+</div>
+<!-- Line 65 -->
+<div class="flex items-center h-6 hover:bg-surface-container-low">
+<span class="w-10 pr-3 text-right text-secondary select-none font-code-sm text-code-sm">65</span>
+<span class="text-on-surface pl-2">    def find_by_isbn(self, isbn):</span>
+</div>
+</div>
+</div>
+<!-- Analytical Marginalia / Explanation Section -->
+<div class="p-space-md flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-ui-label-sm text-ui-label-sm uppercase tracking-wider text-secondary font-medium">Inferred concept role</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-medium">Role: book catalog lookup</h3>
+</div>
+<div class="font-body-md text-body-md text-on-surface leading-relaxed border-l-2 border-outline-variant pl-space-sm">
+            Here, a native Python dict acts as an in-memory index keyed by ISBN string, giving O(1) retrieval time for book records.
+          </div>
+<div class="bg-surface-container-low p-space-sm border border-outline-variant flex flex-col gap-space-xs text-ui-label-sm font-ui-label-sm">
+<div class="flex justify-between text-secondary">
+<span>Time complexity</span>
+<span class="font-code-sm text-code-sm text-on-surface font-medium">O(1) average lookup</span>
+</div>
+<div class="flex justify-between text-secondary">
+<span>Memory overhead</span>
+<span class="font-code-sm text-code-sm text-on-surface font-medium">240 bytes + payload</span>
+</div>
+<div class="flex justify-between text-secondary">
+<span>Mutability</span>
+<span class="font-code-sm text-code-sm text-on-surface font-medium">Dynamic mutable hash</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action & Controls Strip -->
+<div class="p-space-md border-t border-outline-variant bg-surface-container-low flex flex-col gap-space-md">
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-1">
+<label class="font-ui-label-sm text-ui-label-sm text-secondary">Explanation depth</label>
+<select class="h-8 bg-surface-container-lowest border border-outline-variant rounded px-2 font-ui-label-md text-ui-label-md text-on-surface focus:outline-none focus:border-primary-container">
+<option selected="">Beginner</option>
+<option>Intermediate</option>
+<option>Systems architect</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-ui-label-sm text-ui-label-sm text-secondary">Language</label>
+<select class="h-8 bg-surface-container-lowest border border-outline-variant rounded px-2 font-ui-label-md text-ui-label-md text-on-surface focus:outline-none focus:border-primary-container">
+<option selected="">English</option>
+<option>Spanish</option>
+<option>Japanese</option>
+</select>
+</div>
+</div>
+<button class="w-full h-9 bg-primary-container text-on-primary font-ui-label-md text-ui-label-md font-medium rounded border border-primary-container hover:bg-primary transition-colors flex items-center justify-center gap-space-xs">
+<span>Explain this concept</span>
+</button>
+</div>
+</aside>
+</div>
+</div></main></body></html>

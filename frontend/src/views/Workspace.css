@@ -1,0 +1,181 @@
+.workspace {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--page);
+}
+
+/* Three panes, separated by 1px rules. No shadows, no radius. */
+.workspace__panes {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--pane-tree) minmax(0, 1fr) var(--pane-notes);
+}
+
+.pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--sheet);
+}
+
+/* Scroll containers are positioned so screen-reader-only text (position: absolute) stays
+   inside them; otherwise it stretches the document and the whole page starts to scroll. */
+.pane__body,
+.workspace__view {
+  position: relative;
+}
+
+.pane + .pane {
+  border-left: var(--rule-width) solid var(--rule);
+}
+
+.pane__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border-bottom: var(--rule-width) solid var(--rule);
+}
+
+.pane__title {
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: var(--weight-regular);
+  color: var(--ink-soft);
+  line-height: var(--leading-ui);
+}
+
+.pane__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.pane__empty {
+  padding: var(--space-5) var(--space-4);
+  color: var(--ink-soft);
+}
+
+.pane__error {
+  color: var(--danger);
+}
+
+/* Center column: the active view on top, the code viewer below, split by a rule. */
+.workspace__main {
+  display: grid;
+  /* An explicit 0-min column: without it the grid sizes to the longest code line and the
+     viewer spills over the Notes pane instead of scrolling inside its own box. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.workspace__main > * {
+  min-width: 0;
+}
+
+/* The map needs more room than lists do. */
+.workspace__main[data-tab="map"] {
+  grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+/* Code hidden: the view takes the column and only the code bar stays, to show it again. */
+.workspace__main[data-code="closed"] {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.workspace__view {
+  min-height: 0;
+  overflow: auto;
+  border-bottom: var(--rule-width) solid var(--rule);
+  /* Views adapt to the room they have, not the viewport (the centre pane is narrow on tablets). */
+  container: view / inline-size;
+}
+
+.workspace__view:focus-visible {
+  outline-offset: -2px;
+}
+
+.view {
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+
+.view__heading {
+  font-size: var(--text-22);
+  margin-bottom: var(--space-3);
+}
+
+.view__count {
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: var(--text-17);
+}
+
+.view__lede {
+  max-width: var(--measure-prose);
+  font-family: var(--font-serif);
+  font-size: var(--text-17);
+  line-height: var(--leading-prose);
+}
+
+.view__empty {
+  margin-top: var(--space-4);
+  color: var(--ink-soft);
+}
+
+.workspace__status {
+  padding: var(--space-6) var(--space-5);
+}
+
+.workspace__error {
+  max-width: var(--measure-prose);
+  margin-bottom: var(--space-3);
+  color: var(--danger);
+}
+
+@media (max-width: 1199px) {
+  .workspace__panes {
+    grid-template-columns: 200px minmax(0, 1fr) 300px;
+  }
+}
+
+/* Mobile: panes stack and the page scrolls vertically; the code keeps its own scroll box. */
+@media (max-width: 767px) {
+  .workspace {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .workspace__panes {
+    display: block;
+  }
+
+  .pane + .pane {
+    border-left: 0;
+    border-top: var(--rule-width) solid var(--rule);
+  }
+
+  .pane__body {
+    overflow: visible;
+  }
+
+  .workspace__main {
+    display: block;
+  }
+
+  .workspace__view {
+    overflow: visible;
+  }
+
+  .view {
+    padding: var(--space-5) var(--space-4);
+  }
+}

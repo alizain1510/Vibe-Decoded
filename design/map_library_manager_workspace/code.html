@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed-variant":"#544600","secondary-fixed-dim":"#bbc8d5","on-secondary-fixed":"#101d26","on-surface-variant":"#3f4946","error":"#ba1a1a","on-secondary-fixed-variant":"#3c4853","surface-bright":"#f7f9ff","surface-container":"#e4effd","primary-fixed":"#a7f0e3","surface-container-lowest":"#ffffff","surface-container-low":"#ecf4ff","primary-container":"#1d6b61","surface-container-high":"#dee9f7","on-secondary":"#ffffff","background":"#f7f9ff","on-surface":"#121d26","on-primary-fixed":"#00201c","secondary-container":"#d4e1ee","on-primary":"#ffffff","on-background":"#121d26","surface":"#f7f9ff","tertiary":"#6e5d14","tertiary-fixed":"#f9e28c","tertiary-fixed-dim":"#dcc673","primary-fixed-dim":"#8cd4c7","on-error":"#ffffff","error-container":"#ffdad6","tertiary-container":"#bfab5b","surface-container-highest":"#d8e4f2","surface-tint":"#1b695f","on-primary-fixed-variant":"#005048","on-tertiary-fixed":"#221b00","primary":"#005249","secondary-fixed":"#d7e4f1","on-tertiary":"#ffffff","outline":"#6f7977","outline-variant":"#bec9c5","on-error-container":"#93000a","surface-dim":"#d0dbe9","inverse-on-surface":"#e7f2ff","on-tertiary-container":"#4c3f00","inverse-primary":"#8cd4c7","on-secondary-container":"#57646f","on-primary-container":"#a0e9dc","surface-variant":"#d8e4f2","secondary":"#53606b","inverse-surface":"#27323c"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2rem","space-xs":"0.25rem",margin:"1.5rem","space-md":"1rem","space-lg":"1.5rem",gutter:"1rem","space-sm":"0.5rem"},fontFamily:{"body-sm":["Newsreader"],"ui-label-lg":["IBM Plex Sans"],"body-md":["Newsreader"],"code-md":["JetBrains Mono"],"headline-lg-mobile":["Newsreader"],"headline-xl-mobile":["Newsreader"],"ui-label-sm":["IBM Plex Sans"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"ui-label-md":["IBM Plex Sans"],"headline-xl":["Newsreader"],"body-lg":["Newsreader"],"headline-md":["Newsreader"],"code-sm":["JetBrains Mono"]},fontSize:{"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"ui-label-lg":["15px",{lineHeight:"20px",fontWeight:"500"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"code-md":["13px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["24px",{lineHeight:"32px",fontWeight:"400"}],"headline-xl-mobile":["28px",{lineHeight:"36px",fontWeight:"400"}],"ui-label-sm":["11px",{lineHeight:"16px",fontWeight:"400"}],"headline-lg":["28px",{lineHeight:"36px",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"500"}],"ui-label-md":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",fontWeight:"500"}],"code-sm":["11px",{lineHeight:"16px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-ui-label-md text-ui-label-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-40 bg-surface-dim border-b border-outline-variant"><div class="h-12 w-full px-margin flex items-center justify-between border-b border-outline-variant"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">Vibe Decoded</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-sm py-space-xs rounded border border-outline-variant"><span class="font-ui-label-sm text-ui-label-sm text-secondary">Project:</span><span class="font-code-sm text-code-sm text-on-surface font-medium">library-manager</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm text-secondary font-code-sm text-code-sm"><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">6 files</span><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">24 functions</span><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">4 classes</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="h-10 w-full px-margin flex items-center justify-between bg-surface-container-lowest"><nav class="flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-primary-container text-on-surface font-medium"><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="overview" href="#">Overview</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="map" href="#">Map</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="concepts" href="#">Concepts</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="flow" href="#">Flow</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="health" href="#">Health</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="practice" href="#">Practice</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="export" href="#">Export</a></nav><div class="flex items-center gap-space-sm font-code-sm text-code-sm text-secondary"><span class="inline-block w-2 h-2 rounded-full bg-primary-container"></span><span>Analysis verified</span></div></div></header><main class="w-full pt-[88px] min-h-screen bg-surface"><div class="flex flex-col w-full text-on-surface bg-[#EDF0F2] font-ui-label-md antialiased select-none">
+<!-- Script for tab visual alignment and interactions -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const tabs = document.querySelectorAll('header nav a[data-path]');
+      tabs.forEach(tab => {
+        if (tab.getAttribute('data-path') === 'map') {
+          tab.classList.remove('text-secondary');
+          tab.classList.add('border-b-2', 'border-[#1D6B61]', 'text-[#18232D]', 'font-medium');
+        } else {
+          tab.classList.remove('border-b-2', 'border-[#1D6B61]', 'text-[#18232D]', 'font-medium');
+          tab.classList.add('text-secondary');
+        }
+      });
+    });
+  </script>
+<!-- Collapsible Metadata Strip Directly Below Top Tabs -->
+<div class="w-full bg-[#FFFFFF] border-b border-[#D0D7DD] px-margin py-2 flex items-center justify-between text-xs text-[#5A6772] font-ui-label-sm">
+<div class="flex items-center gap-space-md">
+<span class="inline-flex items-center gap-1.5"><span class="text-[#18232D] font-medium font-code-sm">Files:</span> 6</span>
+<span class="text-[#D0D7DD]">|</span>
+<span class="inline-flex items-center gap-1.5"><span class="text-[#18232D] font-medium font-code-sm">Functions:</span> 24</span>
+<span class="text-[#D0D7DD]">|</span>
+<span class="inline-flex items-center gap-1.5"><span class="text-[#18232D] font-medium font-code-sm">Classes:</span> 4</span>
+<span class="text-[#D0D7DD]">|</span>
+<span class="inline-flex items-center gap-1.5"><span class="text-[#18232D] font-medium font-code-sm">Inheritance chains:</span> 2</span>
+<span class="text-[#D0D7DD]">|</span>
+<span class="inline-flex items-center gap-1.5"><span class="text-[#18232D] font-medium font-code-sm">Dictionaries:</span> 7</span>
+<span class="text-[#D0D7DD]">|</span>
+<span class="inline-flex items-center gap-1.5"><span class="text-[#18232D] font-medium font-code-sm">Entry points:</span> 1</span>
+</div>
+<div class="flex items-center gap-space-sm text-xs font-code-sm">
+<span class="text-[#1D6B61] cursor-pointer hover:underline">Graph projection: directed acyclic</span>
+<span class="text-[#D0D7DD]">•</span>
+<span>Depth: 3 levels</span>
+</div>
+</div>
+<!-- Three-Pane Map Interface -->
+<div class="flex flex-row w-full h-[calc(100vh-125px)] min-h-[720px] bg-[#EDF0F2]">
+<!-- Pane 1: Project File Tree (240px wide) -->
+<aside class="w-[240px] shrink-0 bg-[#FFFFFF] border-r border-[#D0D7DD] flex flex-col justify-between">
+<div class="flex flex-col w-full">
+<!-- Pane Header -->
+<div class="h-12 border-b border-[#D0D7DD] px-4 flex items-center justify-between">
+<span class="font-ui-label-md text-ui-label-md font-medium text-[#18232D]">Project files</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">6 total</span>
+</div>
+<!-- File List -->
+<div class="p-2 space-y-0.5">
+<!-- app.py -->
+<button class="w-full text-left px-2.5 py-1.5 rounded-[4px] hover:bg-[#EDF0F2] flex items-center justify-between group transition-colors">
+<span class="font-code-sm text-code-sm text-[#18232D] group-hover:text-[#1D6B61]">app.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">4 funcs</span>
+</button>
+<!-- config.py -->
+<button class="w-full text-left px-2.5 py-1.5 rounded-[4px] hover:bg-[#EDF0F2] flex items-center justify-between group transition-colors">
+<span class="font-code-sm text-code-sm text-[#18232D] group-hover:text-[#1D6B61]">config.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">1 func</span>
+</button>
+<!-- library.py (Active / Context of selection) -->
+<button class="w-full text-left px-2.5 py-1.5 rounded-[4px] bg-[#EDF0F2] flex items-center justify-between group border-l-2 border-[#1D6B61]">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="font-code-sm text-code-sm text-[#1D6B61] font-medium truncate">library.py</span>
+</div>
+<span class="font-ui-label-sm text-ui-label-sm text-[#18232D] font-medium">7 funcs</span>
+</button>
+<!-- models.py -->
+<button class="w-full text-left px-2.5 py-1.5 rounded-[4px] hover:bg-[#EDF0F2] flex items-center justify-between group transition-colors">
+<span class="font-code-sm text-code-sm text-[#18232D] group-hover:text-[#1D6B61]">models.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">5 funcs, 4 classes</span>
+</button>
+<!-- search.py -->
+<button class="w-full text-left px-2.5 py-1.5 rounded-[4px] hover:bg-[#EDF0F2] flex items-center justify-between group transition-colors">
+<span class="font-code-sm text-code-sm text-[#18232D] group-hover:text-[#1D6B61]">search.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">3 funcs</span>
+</button>
+<!-- utils.py -->
+<button class="w-full text-left px-2.5 py-1.5 rounded-[4px] hover:bg-[#EDF0F2] flex items-center justify-between group transition-colors">
+<span class="font-code-sm text-code-sm text-[#18232D] group-hover:text-[#1D6B61]">utils.py</span>
+<span class="font-ui-label-sm text-ui-label-sm text-[#5A6772]">4 funcs</span>
+</button>
+</div>
+</div>
+<!-- Left Bottom Status -->
+<div class="border-t border-[#D0D7DD] p-3 text-xs font-code-sm text-[#5A6772] space-y-1 bg-[#FFFFFF]">
+<div class="flex items-center justify-between">
+<span>Repository</span>
+<span class="text-[#18232D]">local-git</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Encoding</span>
+<span class="text-[#18232D]">UTF-8 (LF)</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Syntax</span>
+<span class="text-[#18232D]">Python 3.11</span>
+</div>
+</div>
+</aside>
+<!-- Pane 2: Map Graph Viewer (flex-1) -->
+<main class="flex-1 bg-[#FFFFFF] border-r border-[#D0D7DD] flex flex-col relative overflow-hidden">
+<!-- Top Control Strip (48px) -->
+<div class="h-12 border-b border-[#D0D7DD] px-4 flex items-center justify-between bg-[#FFFFFF] shrink-0 z-10">
+<div class="flex items-center gap-space-md">
+<!-- Toggle Group -->
+<div class="inline-flex rounded-[4px] border border-[#D0D7DD] p-0.5 bg-[#FFFFFF]">
+<button class="px-3 py-1 text-xs font-medium rounded-[3px] bg-[#1D6B61] text-white">Calls</button>
+<button class="px-3 py-1 text-xs font-normal text-[#5A6772] hover:text-[#18232D]">Imports</button>
+</div>
+<!-- Search function input -->
+<div class="relative w-64">
+<input class="w-full h-8 pl-3 pr-8 rounded-[4px] border border-[#D0D7DD] text-xs font-ui-label-md text-[#18232D] placeholder-[#5A6772] focus:outline-none focus:border-[#1D6B61] transition-colors" placeholder="Find a function..." type="text" value="add_book"/>
+<span class="material-symbols-outlined absolute right-2.5 top-2 text-[#5A6772] text-[16px] pointer-events-none">search</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-xs font-ui-label-md text-[#1D6B61] hover:underline">Show all nodes</button>
+</div>
+</div>
+<!-- Interactive / Visual SVG Graph Canvas Area -->
+<div class="flex-1 relative overflow-hidden bg-[#FFFFFF]" style="background-image: radial-gradient(#D0D7DD 1.25px, transparent 1.25px); background-size: 24px 24px;">
+<svg class="w-full h-full cursor-crosshair" fill="none" viewbox="0 0 840 580" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#8493A2"></path>
+</marker>
+<marker id="arrow-active" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="8" refy="5" viewbox="0 0 10 10">
+<path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1D6B61"></path>
+</marker>
+</defs>
+<!-- BOUNDING CLUSTERS / SYSTEM SUB-GRAPHS (Delicate 1px outlines) -->
+<!-- app.py Cluster -->
+<rect fill="#FFFFFF" fill-opacity="0.85" height="230" stroke="#D0D7DD" stroke-dasharray="3 3" stroke-width="1" width="180" x="30" y="50"></rect>
+<text fill="#5A6772" font-family="JetBrains Mono" font-size="11" font-weight="500" x="42" y="72">app.py</text>
+<!-- library.py Cluster -->
+<rect fill="#FFFFFF" fill-opacity="0.9" height="340" stroke="#D0D7DD" stroke-dasharray="3 3" stroke-width="1" width="310" x="260" y="40"></rect>
+<text fill="#5A6772" font-family="JetBrains Mono" font-size="11" font-weight="500" x="272" y="62">library.py</text>
+<!-- utils.py Cluster -->
+<rect fill="#FFFFFF" fill-opacity="0.85" height="210" stroke="#D0D7DD" stroke-dasharray="3 3" stroke-width="1" width="190" x="620" y="60"></rect>
+<text fill="#5A6772" font-family="JetBrains Mono" font-size="11" font-weight="500" x="632" y="82">utils.py</text>
+<!-- models.py Cluster -->
+<rect fill="#FFFFFF" fill-opacity="0.85" height="140" stroke="#D0D7DD" stroke-dasharray="3 3" stroke-width="1" width="310" x="260" y="410"></rect>
+<text fill="#5A6772" font-family="JetBrains Mono" font-size="11" font-weight="500" x="272" y="432">models.py</text>
+<!-- EDGES (Dependencies and Calls) -->
+<!-- main -> Library.add_book -->
+<path d="M 160 170 C 230 170, 260 170, 360 170" marker-end="url(#arrow-active)" stroke="#1D6B61" stroke-width="1.5"></path>
+<!-- Library.add_book -> validate_isbn -->
+<path d="M 440 170 C 530 170, 560 130, 660 130" marker-end="url(#arrow-active)" stroke="#1D6B61" stroke-width="1.5"></path>
+<!-- Library.add_book -> save_catalog -->
+<path d="M 400 195 C 400 230, 400 250, 400 276" marker-end="url(#arrow-active)" stroke="#1D6B61" stroke-width="1.5"></path>
+<!-- Library.add_book -> Book model instantiation -->
+<path d="M 400 195 C 400 320, 360 410, 360 440" marker-end="url(#arrow)" stroke="#8493A2" stroke-dasharray="4 4" stroke-width="1.5"></path>
+<!-- search_title -> Library -->
+<path d="M 160 230 C 220 230, 240 140, 320 120" marker-end="url(#arrow)" stroke="#8493A2" stroke-width="1.5"></path>
+<!-- validate_isbn -> hash_isbn -->
+<path d="M 710 152 C 710 170, 710 180, 710 198" marker-end="url(#arrow)" stroke="#8493A2" stroke-width="1.5"></path>
+<!-- bootstrap_env -> load_config -->
+<path d="M 120 125 C 120 135, 120 140, 120 150" marker-end="url(#arrow)" stroke="#8493A2" stroke-width="1.5"></path>
+<!-- NODES -->
+<!-- FILE NODES (Squares, 0px radius) -->
+<!-- models.py file node -->
+<rect fill="#FFFFFF" height="48" stroke="#18232D" stroke-width="1.5" width="48" x="280" y="445"></rect>
+<text fill="#18232D" font-family="IBM Plex Sans" font-size="11" text-anchor="middle" x="304" y="473">File</text>
+<!-- CLASS NODES (Rounded rects, 6px radius) -->
+<!-- Library Class -->
+<rect fill="#FFFFFF" height="34" rx="6" stroke="#18232D" stroke-width="1.5" width="120" x="340" y="90"></rect>
+<text fill="#18232D" font-family="IBM Plex Sans" font-size="12" font-weight="500" text-anchor="middle" x="400" y="112">Class: Library</text>
+<!-- Book Class -->
+<rect fill="#FFFFFF" height="34" rx="6" stroke="#18232D" stroke-width="1.5" width="100" x="360" y="452"></rect>
+<text fill="#18232D" font-family="IBM Plex Sans" font-size="12" font-weight="500" text-anchor="middle" x="410" y="474">Class: Book</text>
+<!-- CatalogIndex Class -->
+<rect fill="#FFFFFF" height="34" rx="6" stroke="#5A6772" stroke-width="1.5" width="80" x="475" y="452"></rect>
+<text fill="#5A6772" font-family="IBM Plex Sans" font-size="11" text-anchor="middle" x="515" y="474">Index</text>
+<!-- FUNCTION NODES (Circles, r=24) -->
+<!-- app.py: main -->
+<circle cx="120" cy="170" fill="#FFFFFF" r="24" stroke="#18232D" stroke-width="1.5"></circle>
+<text fill="#18232D" font-family="IBM Plex Sans" font-size="11" text-anchor="middle" x="120" y="174">main</text>
+<!-- app.py: bootstrap_env -->
+<circle cx="120" cy="105" fill="#FFFFFF" r="20" stroke="#5A6772" stroke-width="1.2"></circle>
+<text fill="#5A6772" font-family="IBM Plex Sans" font-size="10" text-anchor="middle" x="120" y="109">boot</text>
+<!-- app.py: search_title -->
+<circle cx="120" cy="230" fill="#FFFFFF" r="22" stroke="#5A6772" stroke-width="1.2"></circle>
+<text fill="#5A6772" font-family="IBM Plex Sans" font-size="11" text-anchor="middle" x="120" y="234">search</text>
+<!-- utils.py: validate_isbn -->
+<circle cx="710" cy="130" fill="#FFFFFF" r="24" stroke="#18232D" stroke-width="1.5"></circle>
+<text fill="#18232D" font-family="IBM Plex Sans" font-size="10" text-anchor="middle" x="710" y="133">validate</text>
+<text fill="#5A6772" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="710" y="143">_isbn</text>
+<!-- utils.py: hash_isbn -->
+<circle cx="710" cy="220" fill="#FFFFFF" r="22" stroke="#5A6772" stroke-width="1.2"></circle>
+<text fill="#5A6772" font-family="IBM Plex Sans" font-size="10" text-anchor="middle" x="710" y="224">hash_id</text>
+<!-- library.py: save_catalog -->
+<circle cx="400" cy="300" fill="#FFFFFF" r="24" stroke="#18232D" stroke-width="1.5"></circle>
+<text fill="#18232D" font-family="IBM Plex Sans" font-size="10" text-anchor="middle" x="400" y="303">save_</text>
+<text fill="#5A6772" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="400" y="313">catalog</text>
+<!-- library.py: remove_book -->
+<circle cx="490" cy="200" fill="#FFFFFF" r="22" stroke="#5A6772" stroke-width="1.2"></circle>
+<text fill="#5A6772" font-family="IBM Plex Sans" font-size="10" text-anchor="middle" x="490" y="204">remove</text>
+<!-- library.py: find_by_author -->
+<circle cx="490" cy="280" fill="#FFFFFF" r="22" stroke="#5A6772" stroke-width="1.2"></circle>
+<text fill="#5A6772" font-family="IBM Plex Sans" font-size="10" text-anchor="middle" x="490" y="284">author</text>
+<!-- PRIMARY SELECTED NODE: Library.add_book -->
+<g class="cursor-pointer">
+<circle cx="400" cy="170" fill="#1D6B61" r="26" stroke="#18232D" stroke-width="2"></circle>
+<text fill="#FFFFFF" font-family="IBM Plex Sans" font-size="11" font-weight="600" text-anchor="middle" x="400" y="174">add_book</text>
+</g>
+</svg>
+<!-- Floating Selection Focus indicator -->
+<div class="absolute top-4 left-4 bg-[#FFFFFF] border border-[#D0D7DD] px-2.5 py-1 text-xs font-code-sm text-[#5A6772] pointer-events-none">
+          Active target: <span class="text-[#1D6B61] font-medium">Library.add_book</span>
+</div>
+</div>
+<!-- Bottom Legend Strip (px-4 py-2, bg #FFFFFF) -->
+<div class="border-t border-[#D0D7DD] px-4 py-2.5 bg-[#FFFFFF] flex items-center justify-between text-xs text-[#5A6772] font-ui-label-sm shrink-0">
+<!-- Left: Legend -->
+<div class="flex items-center gap-space-lg">
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-2.5 h-2.5 border border-[#18232D] bg-[#FFFFFF]"></span>
+<span>File</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-3 h-2 rounded-[2px] border border-[#18232D] bg-[#FFFFFF]"></span>
+<span>Class</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-2.5 h-2.5 rounded-full border border-[#18232D] bg-[#FFFFFF]"></span>
+<span>Function</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="inline-block w-2.5 h-2.5 rounded-full bg-[#1D6B61]"></span>
+<span class="text-[#18232D] font-medium">Selected node</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="font-code-sm text-xs">→</span>
+<span>Call dependency</span>
+</div>
+</div>
+<!-- Right: Zoom Controls -->
+<div class="flex items-center gap-space-md font-code-sm">
+<span>Zoom: 100%</span>
+<span class="text-[#D0D7DD]">|</span>
+<button class="text-[#18232D] hover:text-[#1D6B61] transition-colors">Reset view</button>
+<span class="text-[#D0D7DD]">|</span>
+<button class="text-[#18232D] hover:text-[#1D6B61] transition-colors">Fit to screen</button>
+</div>
+</div>
+</main>
+<!-- Pane 3: Notes Inspector (360px wide) -->
+<aside class="w-[360px] shrink-0 bg-[#FFFFFF] flex flex-col overflow-y-auto">
+<div class="p-6 space-y-6">
+<!-- Header Area -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between">
+<span class="text-xs font-ui-label-sm text-[#5A6772]">Method inspector</span>
+<a class="text-xs font-ui-label-md text-[#1D6B61] hover:underline" href="#">View as list</a>
+</div>
+<h2 class="font-headline-lg text-headline-lg font-normal text-[#18232D] tracking-tight leading-tight">add_book</h2>
+</div>
+<!-- Structured Facts List with 1px border dividers -->
+<div class="border-t border-[#D0D7DD] divide-y divide-[#D0D7DD] text-xs font-ui-label-md">
+<div class="py-2.5 flex items-baseline justify-between">
+<span class="text-[#5A6772] w-24 shrink-0">Class</span>
+<span class="text-[#18232D] font-code-sm text-right font-medium">Library</span>
+</div>
+<div class="py-2.5 flex items-center justify-between">
+<span class="text-[#5A6772] w-24 shrink-0">Lines</span>
+<button class="inline-flex items-center px-2 py-0.5 rounded-[4px] border border-[#D0D7DD] bg-[#FFFFFF] font-code-sm text-code-sm text-[#18232D] hover:border-[#5A6772] transition-colors">
+              library.py 42-87
+            </button>
+</div>
+<div class="py-2.5 flex items-baseline justify-between">
+<span class="text-[#5A6772] w-24 shrink-0">Parameters</span>
+<span class="text-[#18232D] font-code-sm text-right">title, author, isbn, copies</span>
+</div>
+<div class="py-2.5 flex items-start justify-between">
+<span class="text-[#5A6772] w-24 shrink-0 pt-1">Calls</span>
+<div class="flex flex-col items-end gap-1.5">
+<button class="inline-flex items-center px-2 py-0.5 rounded-[4px] border border-[#D0D7DD] bg-[#FFFFFF] font-code-sm text-code-sm text-[#18232D] hover:border-[#5A6772] transition-colors">
+                validate_isbn <span class="text-[#5A6772] ml-1">utils.py 15-29</span>
+</button>
+<button class="inline-flex items-center px-2 py-0.5 rounded-[4px] border border-[#D0D7DD] bg-[#FFFFFF] font-code-sm text-code-sm text-[#18232D] hover:border-[#5A6772] transition-colors">
+                save_catalog <span class="text-[#5A6772] ml-1">library.py 120-138</span>
+</button>
+</div>
+</div>
+<div class="py-2.5 flex items-start justify-between">
+<span class="text-[#5A6772] w-24 shrink-0 pt-1">Called by</span>
+<button class="inline-flex items-center px-2 py-0.5 rounded-[4px] border border-[#D0D7DD] bg-[#FFFFFF] font-code-sm text-code-sm text-[#18232D] hover:border-[#5A6772] transition-colors">
+              main <span class="text-[#5A6772] ml-1">app.py 20-34</span>
+</button>
+</div>
+</div>
+<!-- Action Strip -->
+<div class="border-t border-[#D0D7DD] pt-4 space-y-3">
+<button class="w-full bg-[#1D6B61] text-white py-2 px-4 rounded-[4px] text-xs font-medium hover:bg-[#16564e] transition-colors text-center">
+            Explain this function
+          </button>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<div class="flex flex-col gap-1">
+<span class="text-[#5A6772]">Target depth</span>
+<select class="w-full h-8 px-2 rounded-[4px] border border-[#D0D7DD] bg-[#FFFFFF] text-[#18232D] focus:outline-none focus:border-[#1D6B61]">
+<option selected="">Beginner</option>
+<option>Intermediate</option>
+<option>Formal spec</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-[#5A6772]">Output language</span>
+<select class="w-full h-8 px-2 rounded-[4px] border border-[#D0D7DD] bg-[#FFFFFF] text-[#18232D] focus:outline-none focus:border-[#1D6B61]">
+<option selected="">English</option>
+<option>French</option>
+<option>German</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Explanation Section -->
+<div class="border-t border-[#D0D7DD] pt-4 space-y-2">
+<span class="text-xs font-medium text-[#5A6772] uppercase tracking-wider font-ui-label-sm">Explanation</span>
+<p class="font-body-md text-body-md text-[#18232D] leading-relaxed">
+            This method adds a new book to the catalog. It first checks the ISBN 
+            <button class="inline-flex items-center px-1.5 py-0.5 rounded-[4px] border border-[#D0D7DD] bg-[#F7E08A] font-code-sm text-code-sm text-[#18232D] mx-1 align-baseline hover:border-[#18232D] transition-colors">library.py 44-48</button>, 
+            then stores the book in a dictionary keyed by ISBN so lookups are instant 
+            <button class="inline-flex items-center px-1.5 py-0.5 rounded-[4px] border border-[#D0D7DD] bg-[#F7E08A] font-code-sm text-code-sm text-[#18232D] mx-1 align-baseline hover:border-[#18232D] transition-colors">library.py 55-61</button>. 
+            If the ISBN is already present, the copy count is updated without creating a duplicate record 
+            <button class="inline-flex items-center px-1.5 py-0.5 rounded-[4px] border border-[#D0D7DD] bg-[#F7E08A] font-code-sm text-code-sm text-[#18232D] mx-1 align-baseline hover:border-[#18232D] transition-colors">library.py 49-52</button>.
+          </p>
+</div>
+<!-- Static Analysis Footer Metrics -->
+<div class="border-t border-[#D0D7DD] pt-4 space-y-2 text-xs font-code-sm text-[#5A6772]">
+<div class="flex items-center justify-between">
+<span>Complexity</span>
+<span class="text-[#18232D] font-medium">O(1) average lookup</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Side effects</span>
+<span class="text-[#18232D]">write catalog to disk</span>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-[#EDF0F2]">
+<span>In-degree: 1 caller</span>
+<span>Out-degree: 2 calls</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div></main></body></html>

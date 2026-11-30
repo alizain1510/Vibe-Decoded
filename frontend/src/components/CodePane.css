@@ -1,0 +1,52 @@
+.code-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--sheet);
+}
+
+.code-pane__path {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-code);
+}
+
+.code-pane__actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.code-pane__meta {
+  color: var(--ink-soft);
+}
+
+.code-pane__toggle {
+  min-height: var(--control-height);
+  white-space: nowrap;
+}
+
+.code-pane__body[hidden] {
+  display: none;
+}
+
+/* The viewer scrolls inside its own box, horizontally and vertically, never the page. */
+.code-pane__body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .code-pane__body {
+    flex: none;
+    height: 60vh;
+    height: 60dvh;
+  }
+}

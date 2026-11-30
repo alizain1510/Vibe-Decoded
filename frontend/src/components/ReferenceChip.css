@@ -1,0 +1,33 @@
+/* The signature element. Everything else in the app stays quiet so this can be loud. */
+.ref-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: 26px;
+  padding: 0 var(--space-2);
+  border: var(--rule-width) solid var(--rule);
+  border-radius: var(--radius-control);
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+  line-height: var(--leading-code);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: baseline;
+}
+
+.ref-chip:hover,
+.ref-chip:focus-visible,
+.ref-chip[aria-current="true"] {
+  background: var(--marker);
+}
+
+.ref-chip:hover {
+  border-color: var(--ink-soft);
+}
+
+.ref-chip:focus-visible {
+  outline-offset: 1px;
+}

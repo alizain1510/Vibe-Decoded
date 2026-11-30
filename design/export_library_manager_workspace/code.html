@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary-fixed-variant":"#544600","secondary-fixed-dim":"#bbc8d5","on-secondary-fixed":"#101d26","on-surface-variant":"#3f4946","error":"#ba1a1a","on-secondary-fixed-variant":"#3c4853","surface-bright":"#f7f9ff","surface-container":"#e4effd","primary-fixed":"#a7f0e3","surface-container-lowest":"#ffffff","surface-container-low":"#ecf4ff","primary-container":"#1d6b61","surface-container-high":"#dee9f7","on-secondary":"#ffffff","background":"#f7f9ff","on-surface":"#121d26","on-primary-fixed":"#00201c","secondary-container":"#d4e1ee","on-primary":"#ffffff","on-background":"#121d26","surface":"#f7f9ff","tertiary":"#6e5d14","tertiary-fixed":"#f9e28c","tertiary-fixed-dim":"#dcc673","primary-fixed-dim":"#8cd4c7","on-error":"#ffffff","error-container":"#ffdad6","tertiary-container":"#bfab5b","surface-container-highest":"#d8e4f2","surface-tint":"#1b695f","on-primary-fixed-variant":"#005048","on-tertiary-fixed":"#221b00","primary":"#005249","secondary-fixed":"#d7e4f1","on-tertiary":"#ffffff","outline":"#6f7977","outline-variant":"#bec9c5","on-error-container":"#93000a","surface-dim":"#d0dbe9","inverse-on-surface":"#e7f2ff","on-tertiary-container":"#4c3f00","inverse-primary":"#8cd4c7","on-secondary-container":"#57646f","on-primary-container":"#a0e9dc","surface-variant":"#d8e4f2","secondary":"#53606b","inverse-surface":"#27323c"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-xl":"2rem","space-xs":"0.25rem",margin:"1.5rem","space-md":"1rem","space-lg":"1.5rem",gutter:"1rem","space-sm":"0.5rem"},fontFamily:{"body-sm":["Newsreader"],"ui-label-lg":["IBM Plex Sans"],"body-md":["Newsreader"],"code-md":["JetBrains Mono"],"headline-lg-mobile":["Newsreader"],"headline-xl-mobile":["Newsreader"],"ui-label-sm":["IBM Plex Sans"],"headline-lg":["Newsreader"],"headline-sm":["Newsreader"],"ui-label-md":["IBM Plex Sans"],"headline-xl":["Newsreader"],"body-lg":["Newsreader"],"headline-md":["Newsreader"],"code-sm":["JetBrains Mono"]},fontSize:{"body-sm":["14px",{lineHeight:"20px",fontWeight:"400"}],"ui-label-lg":["15px",{lineHeight:"20px",fontWeight:"500"}],"body-md":["16px",{lineHeight:"24px",fontWeight:"400"}],"code-md":["13px",{lineHeight:"20px",fontWeight:"400"}],"headline-lg-mobile":["24px",{lineHeight:"32px",fontWeight:"400"}],"headline-xl-mobile":["28px",{lineHeight:"36px",fontWeight:"400"}],"ui-label-sm":["11px",{lineHeight:"16px",fontWeight:"400"}],"headline-lg":["28px",{lineHeight:"36px",fontWeight:"400"}],"headline-sm":["18px",{lineHeight:"24px",fontWeight:"500"}],"ui-label-md":["13px",{lineHeight:"18px",fontWeight:"400"}],"headline-xl":["36px",{lineHeight:"44px",fontWeight:"400"}],"body-lg":["18px",{lineHeight:"28px",fontWeight:"400"}],"headline-md":["22px",{lineHeight:"28px",fontWeight:"500"}],"code-sm":["11px",{lineHeight:"16px",fontWeight:"400"}]}}}}</script></head><body class="bg-surface font-ui-label-md text-ui-label-md text-on-surface antialiased"><header class="fixed top-0 left-0 w-full z-40 bg-surface-dim border-b border-outline-variant"><div class="h-12 w-full px-margin flex items-center justify-between border-b border-outline-variant"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">Vibe Decoded</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-sm py-space-xs rounded border border-outline-variant"><span class="font-ui-label-sm text-ui-label-sm text-secondary">Project:</span><span class="font-code-sm text-code-sm text-on-surface font-medium">library-manager</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-sm text-secondary font-code-sm text-code-sm"><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">6 files</span><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">24 functions</span><span class="bg-surface-container-lowest px-space-xs py-0.5 rounded border border-outline-variant text-on-surface">4 classes</span></div><div class="h-4 w-px bg-outline-variant"></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="h-10 w-full px-margin flex items-center justify-between bg-surface-container-lowest"><nav class="flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-primary-container text-on-surface font-medium"><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="overview" href="#">Overview</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="map" href="#">Map</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="concepts" href="#">Concepts</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="flow" href="#">Flow</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="health" href="#">Health</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="practice" href="#">Practice</a><a class="inline-flex items-center h-full px-space-xs font-ui-label-md text-ui-label-md text-secondary hover:text-on-surface transition-colors" data-path="export" href="#">Export</a></nav><div class="flex items-center gap-space-sm font-code-sm text-code-sm text-secondary"><span class="inline-block w-2 h-2 rounded-full bg-primary-container"></span><span>Analysis verified</span></div></div></header><main class="w-full pt-[88px] min-h-screen bg-surface"><div class="flex flex-col w-full">
+<!-- Collapsible Facts Summary Strip -->
+<section class="w-full bg-surface-container-low px-margin py-space-xs transition-all duration-150" id="facts-strip">
+<div class="flex flex-wrap items-center justify-between gap-space-sm font-code-sm text-code-sm text-secondary">
+<div class="flex flex-wrap items-center gap-space-md text-on-surface">
+<span class="inline-flex items-center gap-1.5">
+<span class="text-secondary font-ui-label-sm text-ui-label-sm uppercase">Files</span>
+<span class="font-medium">6</span>
+</span>
+<span class="text-outline-variant select-none">|</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="text-secondary font-ui-label-sm text-ui-label-sm uppercase">Functions</span>
+<span class="font-medium">24</span>
+</span>
+<span class="text-outline-variant select-none">|</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="text-secondary font-ui-label-sm text-ui-label-sm uppercase">Classes</span>
+<span class="font-medium">4</span>
+</span>
+<span class="text-outline-variant select-none">|</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="text-secondary font-ui-label-sm text-ui-label-sm uppercase">Inheritance Chains</span>
+<span class="font-medium">2</span>
+</span>
+<span class="text-outline-variant select-none">|</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="text-secondary font-ui-label-sm text-ui-label-sm uppercase">Dictionaries</span>
+<span class="font-medium">7</span>
+</span>
+<span class="text-outline-variant select-none">|</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="text-secondary font-ui-label-sm text-ui-label-sm uppercase">Entry Points</span>
+<span class="font-medium">1</span>
+</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="inline-flex items-center gap-1.5 text-primary">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-ui-label-sm text-ui-label-sm text-on-surface">Analysis verified</span>
+</div>
+<button class="font-ui-label-sm text-ui-label-sm text-secondary hover:text-on-surface transition-colors cursor-pointer inline-flex items-center gap-1 bg-surface-container-lowest px-2 py-0.5 rounded" id="summary-toggle-btn" onclick="toggleSummaryStrip()">
+<span id="summary-toggle-label">Hide summary</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Three-Pane Academic Functionalist Split Workspace -->
+<div class="flex flex-col lg:flex-row w-full flex-1">
+<!-- Left Pane: Project Files Sidebar (Fixed Boundary) -->
+<aside class="w-full lg:w-72 shrink-0 bg-surface-container-lowest flex flex-col justify-between">
+<div class="flex flex-col">
+<!-- Sidebar Section Header -->
+<div class="px-space-md py-space-sm bg-surface-container-low flex items-center justify-between">
+<span class="font-ui-label-sm text-ui-label-sm uppercase tracking-wider text-secondary font-medium">Project files</span>
+<span class="font-code-sm text-code-sm text-secondary">6 units</span>
+</div>
+<!-- File Tree / Listing -->
+<nav class="flex flex-col py-1">
+<div class="flex items-center justify-between px-space-md py-2 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-2">
+<span class="font-code-md text-code-md text-on-surface group-hover:text-primary">app.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary">4 funcs</span>
+</div>
+<div class="flex items-center justify-between px-space-md py-2 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-2">
+<span class="font-code-md text-code-md text-on-surface group-hover:text-primary">config.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary">1 func</span>
+</div>
+<div class="flex items-center justify-between px-space-md py-2 bg-surface-container-high transition-colors cursor-pointer">
+<div class="flex items-center gap-2">
+<span class="font-code-md text-code-md text-primary font-medium">library.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-on-surface">7 funcs</span>
+</div>
+<div class="flex items-center justify-between px-space-md py-2 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-2">
+<span class="font-code-md text-code-md text-on-surface group-hover:text-primary">models.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary">5 funcs, 4 cls</span>
+</div>
+<div class="flex items-center justify-between px-space-md py-2 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-2">
+<span class="font-code-md text-code-md text-on-surface group-hover:text-primary">search.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary">3 funcs</span>
+</div>
+<div class="flex items-center justify-between px-space-md py-2 hover:bg-surface-container-low transition-colors cursor-pointer group">
+<div class="flex items-center gap-2">
+<span class="font-code-md text-code-md text-on-surface group-hover:text-primary">utils.py</span>
+</div>
+<span class="font-code-sm text-code-sm text-secondary">4 funcs</span>
+</div>
+</nav>
+</div>
+<!-- Bottom Static Metadata Panel -->
+<div class="p-space-md bg-surface-container-lowest">
+<div class="space-y-1.5 font-code-sm text-code-sm text-secondary">
+<div class="flex justify-between items-baseline">
+<span class="text-on-surface-variant font-ui-label-sm text-ui-label-sm">Repository:</span>
+<span class="text-on-surface font-medium">local-git</span>
+</div>
+<div class="flex justify-between items-baseline">
+<span class="text-on-surface-variant font-ui-label-sm text-ui-label-sm">Encoding:</span>
+<span class="text-on-surface">UTF-8 (LF)</span>
+</div>
+<div class="flex justify-between items-baseline">
+<span class="text-on-surface-variant font-ui-label-sm text-ui-label-sm">Syntax:</span>
+<span class="text-on-surface">Python 3.11</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Center Pane: Export Configuration (Form Controls) -->
+<section class="w-full lg:w-96 shrink-0 bg-surface p-space-lg flex flex-col justify-between">
+<div class="space-y-space-lg">
+<!-- Heading & Editorial Lead -->
+<div class="space-y-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Export docs</h1>
+<p class="font-body-sm text-body-sm text-secondary">
+            Synthesize static documentation directly from verified abstract syntax tree data, class hierarchies, and invocation graphs.
+          </p>
+</div>
+<!-- Section Inclusions Checklist -->
+<div class="space-y-space-sm">
+<span class="font-ui-label-sm text-ui-label-sm uppercase tracking-wider text-secondary font-medium block">
+            Document Sections
+          </span>
+<div class="space-y-space-xs">
+<label class="flex items-start gap-space-sm p-2 rounded hover:bg-surface-container-low transition-colors cursor-pointer select-none">
+<input checked="" class="mt-0.5 w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-ui-label-md text-ui-label-md text-on-surface">Project overview</span>
+<span class="font-body-sm text-body-sm text-secondary">High-level architectural summary and design choices</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-2 rounded hover:bg-surface-container-low transition-colors cursor-pointer select-none">
+<input checked="" class="mt-0.5 w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-ui-label-md text-ui-label-md text-on-surface">Architecture summary</span>
+<span class="font-body-sm text-body-sm text-secondary">Verified module graph, call trees, and execution boundaries</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-2 rounded hover:bg-surface-container-low transition-colors cursor-pointer select-none">
+<input checked="" class="mt-0.5 w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-ui-label-md text-ui-label-md text-on-surface">Concepts and data structures</span>
+<span class="font-body-sm text-body-sm text-secondary">Class hierarchy trees, catalog dictionaries, and invariants</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-2 rounded hover:bg-surface-container-low transition-colors cursor-pointer select-none">
+<input checked="" class="mt-0.5 w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-ui-label-md text-ui-label-md text-on-surface">Line reference appendix</span>
+<span class="font-body-sm text-body-sm text-secondary">Exhaustive source line coordinate indexing for citations</span>
+</div>
+</label>
+<label class="flex items-start gap-space-sm p-2 rounded hover:bg-surface-container-low transition-colors cursor-pointer select-none">
+<input class="mt-0.5 w-4 h-4 rounded text-primary-container accent-primary-container cursor-pointer" type="checkbox"/>
+<div class="flex flex-col">
+<span class="font-ui-label-md text-ui-label-md text-on-surface">One-page cheat sheet</span>
+<span class="font-body-sm text-body-sm text-secondary">Dense tabular cheat sheet for routine terminal operation</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Format Selector Toggle -->
+<div class="space-y-space-xs">
+<span class="font-ui-label-sm text-ui-label-sm uppercase tracking-wider text-secondary font-medium block">
+            Target Format
+          </span>
+<div class="grid grid-cols-2 p-0.5 bg-surface-container-lowest rounded">
+<button class="py-1.5 px-space-sm font-ui-label-md text-ui-label-md rounded transition-colors text-center font-medium bg-primary-container text-on-primary" id="format-md-btn" onclick="selectFormat('md')" type="button">
+              Markdown
+            </button>
+<button class="py-1.5 px-space-sm font-ui-label-md text-ui-label-md rounded transition-colors text-center text-secondary hover:text-on-surface" id="format-pdf-btn" onclick="selectFormat('pdf')" type="button">
+              PDF
+            </button>
+</div>
+</div>
+</div>
+<!-- Actions Stack -->
+<div class="pt-space-lg space-y-space-sm">
+<button class="w-full h-10 px-space-md bg-primary-container text-on-primary font-ui-label-md text-ui-label-md font-medium rounded hover:opacity-95 active:opacity-90 transition-opacity flex items-center justify-center gap-2" onclick="triggerExport()" type="button">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export docs</span>
+</button>
+<div class="flex flex-col gap-2 pt-1">
+<button class="w-full h-9 px-space-md bg-surface-container-lowest text-on-surface hover:text-primary font-ui-label-md text-ui-label-md rounded transition-colors flex items-center justify-center gap-2" onclick="copyMarkdownClipboard(this)" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">content_copy</span>
+<span id="copy-btn-text">Copy markdown to clipboard</span>
+</button>
+<button class="w-full text-center font-code-sm text-code-sm text-secondary hover:text-on-surface py-1 transition-colors" type="button">
+            Download raw AST bundle (.json)
+          </button>
+</div>
+</div>
+</section>
+<!-- Right Pane: Academic Live Document Preview (Fluid Viewport) -->
+<main class="flex-1 bg-surface-container-lowest flex flex-col min-w-0">
+<!-- Preview Header Bar -->
+<div class="px-space-lg py-space-sm bg-surface-container-low flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm min-w-0">
+<span class="font-ui-label-sm text-ui-label-sm uppercase tracking-wider text-secondary font-medium shrink-0">Live document preview</span>
+<span class="text-outline-variant select-none">/</span>
+<span class="font-code-sm text-code-sm text-on-surface font-medium truncate" id="preview-filename">library-manager-docs.md</span>
+<span class="bg-surface-container-lowest px-1.5 py-0.5 rounded font-code-sm text-code-sm text-secondary" id="preview-badge">Markdown</span>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-code-sm text-code-sm text-secondary">Generated from static AST analysis</span>
+</div>
+</div>
+<!-- Scholarly Reading Plane -->
+<div class="flex-1 p-space-xl overflow-y-auto max-w-4xl">
+<article class="space-y-space-xl">
+<!-- Document Title & Header Meta -->
+<header class="space-y-space-sm">
+<h1 class="font-headline-xl text-headline-xl text-on-surface leading-tight">
+              # library-manager — Architectural Reference &amp; Verified Facts
+            </h1>
+<div class="flex items-center gap-space-md font-code-sm text-code-sm text-secondary">
+<span>Revision 1.4-ast</span>
+<span>Compiled from 6 source files</span>
+<span>Python 3.11</span>
+</div>
+</header>
+<!-- Executive Prose Analysis -->
+<section class="space-y-space-md font-body-md text-body-md text-on-surface leading-relaxed">
+<p>
+              The <code class="font-code-sm text-code-sm bg-surface-container-low px-1.5 py-0.5 rounded text-on-surface">library-manager</code> system implements an in-memory document lending engine paired with disk-backed JSON persistence. Static evaluation identifies six independent source modules governed by single-entry orchestration inside <code class="font-code-sm text-code-sm bg-surface-container-low px-1.5 py-0.5 rounded text-on-surface">app.py</code>. Control loops decouple catalog mutations from persistence routines through explicit method boundaries across the domain partition.
+            </p>
+<h2 class="font-headline-md text-headline-md text-on-surface pt-space-sm">
+              Static Structure &amp; Invariant Properties
+            </h2>
+<p>
+              Domain entities preserve rigid encapsulation through a dual-level class hierarchy rooted in <code class="font-code-sm text-code-sm bg-surface-container-low px-1.5 py-0.5 rounded text-on-surface">models.Person</code>. Mutation of catalog records relies on four isolated validator methods within <code class="font-code-sm text-code-sm bg-surface-container-low px-1.5 py-0.5 rounded text-on-surface">utils.py</code> to ensure ISBN validity prior to dictionary registration.
+            </p>
+<p>
+              Execution tracing isolates exactly seven dictionary instantiations, two of which act as mutable operational registries maintaining active loans and outstanding hold queues. Persistence invocations guarantee atomic write integrity via synchronous serialization to underlying storage.
+            </p>
+</section>
+<!-- Citation / Line Reference Appendix -->
+<section class="space-y-space-md pt-space-sm">
+<div class="space-y-space-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">
+                Line Reference Appendix
+              </h3>
+<p class="font-body-sm text-body-sm text-secondary">
+                Verified coordinate mapping between high-level architectural constructs and source AST ranges.
+              </p>
+</div>
+<!-- Appendix Table -->
+<div class="w-full bg-surface-container-lowest overflow-hidden">
+<table class="w-full text-left font-ui-label-md text-ui-label-md">
+<thead>
+<tr class="bg-surface-container-low font-ui-label-sm text-ui-label-sm uppercase tracking-wider text-secondary">
+<th class="py-2.5 px-space-md font-medium">Identifier / Concept</th>
+<th class="py-2.5 px-space-md font-medium">File &amp; Line Range</th>
+<th class="py-2.5 px-space-md font-medium">Role</th>
+</tr>
+</thead>
+<tbody class="text-on-surface">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2.5 px-space-md font-medium">
+                      Book catalog dictionary
+                    </td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low font-code-sm text-code-sm text-on-surface font-medium">
+                        library.py 55–61
+                      </span>
+</td>
+<td class="py-2.5 px-space-md font-body-sm text-body-sm text-secondary">
+                      In-memory storage for active inventory units
+                    </td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2.5 px-space-md font-medium">
+                      Hardcoded secret / env setting
+                    </td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low font-code-sm text-code-sm text-on-surface font-medium">
+                        config.py 7
+                      </span>
+</td>
+<td class="py-2.5 px-space-md font-body-sm text-body-sm text-secondary">
+                      Global configuration constant fallback
+                    </td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2.5 px-space-md font-medium">
+                      Member &lt; Person inheritance
+                    </td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low font-code-sm text-code-sm text-on-surface font-medium">
+                        models.py 24–61
+                      </span>
+</td>
+<td class="py-2.5 px-space-md font-body-sm text-body-sm text-secondary">
+                      Specialized member authorization &amp; borrowing quotas
+                    </td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2.5 px-space-md font-medium">
+                      validate_isbn routine
+                    </td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low font-code-sm text-code-sm text-on-surface font-medium">
+                        utils.py 15–29
+                      </span>
+</td>
+<td class="py-2.5 px-space-md font-body-sm text-body-sm text-secondary">
+                      Checksum integrity check for incoming book records
+                    </td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-2.5 px-space-md font-medium">
+                      save_catalog disk persistence
+                    </td>
+<td class="py-2.5 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low font-code-sm text-code-sm text-on-surface font-medium">
+                        library.py 120–138
+                      </span>
+</td>
+<td class="py-2.5 px-space-md font-body-sm text-body-sm text-secondary">
+                      Atomic disk-flush serialization routine
+                    </td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Signature Colophon Footer inside Scholarly Viewport -->
+<footer class="pt-space-lg flex items-center justify-between font-code-sm text-code-sm text-secondary">
+<span>Static verification run #8120 · Vibe Decoded</span>
+<span>Deterministic SHA-256 AST hash verified</span>
+</footer>
+</article>
+</div>
+</main>
+</div>
+</div>
+<script>
+  function toggleSummaryStrip() {
+    const strip = document.getElementById('facts-strip');
+    const label = document.getElementById('summary-toggle-label');
+    if (strip.classList.contains('hidden')) {
+      strip.classList.remove('hidden');
+      label.textContent = 'Hide summary';
+    } else {
+      strip.classList.add('hidden');
+      label.textContent = 'Show summary';
+    }
+  }
+
+  function selectFormat(fmt) {
+    const mdBtn = document.getElementById('format-md-btn');
+    const pdfBtn = document.getElementById('format-pdf-btn');
+    const previewFilename = document.getElementById('preview-filename');
+    const previewBadge = document.getElementById('preview-badge');
+
+    if (fmt === 'md') {
+      mdBtn.className = "py-1.5 px-space-sm font-ui-label-md text-ui-label-md rounded transition-colors text-center font-medium bg-primary-container text-on-primary";
+      pdfBtn.className = "py-1.5 px-space-sm font-ui-label-md text-ui-label-md rounded transition-colors text-center text-secondary hover:text-on-surface";
+      previewFilename.textContent = "library-manager-docs.md";
+      previewBadge.textContent = "Markdown";
+    } else {
+      pdfBtn.className = "py-1.5 px-space-sm font-ui-label-md text-ui-label-md rounded transition-colors text-center font-medium bg-primary-container text-on-primary";
+      mdBtn.className = "py-1.5 px-space-sm font-ui-label-md text-ui-label-md rounded transition-colors text-center text-secondary hover:text-on-surface";
+      previewFilename.textContent = "library-manager-docs.pdf";
+      previewBadge.textContent = "PDF";
+    }
+  }
+
+  function copyMarkdownClipboard(btn) {
+    const label = document.getElementById('copy-btn-text');
+    const originalText = label.textContent;
+    navigator.clipboard.writeText("# library-manager — Architectural Reference & Verified Facts\n\nGenerated from static AST analysis.").then(() => {
+      label.textContent = "Copied to clipboard";
+      setTimeout(() => {
+        label.textContent = originalText;
+      }, 2000);
+    });
+  }
+
+  function triggerExport() {
+    const previewFilename = document.getElementById('preview-filename').textContent;
+    const alertBox = document.createElement('div');
+    alertBox.className = "fixed bottom-6 right-6 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded font-ui-label-md text-ui-label-md z-50 transition-opacity duration-200";
+    alertBox.textContent = `Compiling export bundle: ${previewFilename}`;
+    document.body.appendChild(alertBox);
+    setTimeout(() => {
+      alertBox.style.opacity = '0';
+      setTimeout(() => alertBox.remove(), 250);
+    }, 2400);
+  }
+</script></main></body></html>

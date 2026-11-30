@@ -1,0 +1,61 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+  padding: 0 var(--space-5);
+  border-bottom: var(--rule-width) solid var(--rule);
+  background: var(--sheet);
+}
+
+.app-header__wordmark {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--text-22);
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.app-header__project {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-14);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-ui);
+  min-width: 0;
+  padding-left: var(--space-4);
+  border-left: var(--rule-width) solid var(--rule);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A project name is a folder name, so it is set like a path. */
+.app-header__project-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-code);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  background: var(--sheet);
+  border: var(--rule-width) solid var(--accent);
+}
+
+.skip-link:focus {
+  top: var(--space-2);
+}
+
+@media (max-width: 767px) {
+  .app-header {
+    padding: 0 var(--space-4);
+  }
+}
